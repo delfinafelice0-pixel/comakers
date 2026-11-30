@@ -272,11 +272,23 @@
   const { createClient } = supabase;
   const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+  // ── VOLVER A LA PÁGINA DE ORIGEN ─────────────────────
+  // ?volver=puente.html → después de entrar, vuelve ahí. Solo se aceptan
+  // estas páginas propias, comparadas tal cual (sin URLs absolutas, otros
+  // dominios, "//", "javascript:" ni rutas): cualquier otra cosa se
+  // ignora y sigue el camino de siempre. Los permisos los resuelve la
+  // página de destino, como cuando se entra directo.
+  const VOLVER_PERMITIDAS = ['puente.html', 'panel.html', 'crm.html', 'administracion.html'];
+  const _volver = _query.get('volver');
+  const volverA = VOLVER_PERMITIDAS.indexOf(_volver) !== -1 ? _volver : null;
+
   // ── A DÓNDE VA CADA UNO ──────────────────────────────
+  // Con ?volver= válido → esa página.
   // Agencia (o super admin) → panel interno.
   // Cliente → su panel de reportes.
   // Si el perfil no se puede leer, cae al panel de cliente (lo más restrictivo).
   async function irAlPanel(session) {
+    if (volverA) { window.location.href = volverA; return; }
     let destino = 'panel.html';
     try {
       const { data: perfil } = await sb
