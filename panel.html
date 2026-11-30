@@ -844,7 +844,7 @@
   // ── Arranque ────────────────────────────────────────────────
   async function init() {
     const { data: { session } } = await SB.auth.getSession();
-    if (!session) { location.replace(LOGIN + '?next=' + encodeURIComponent(location.pathname + location.search)); return; }
+    if (!session) { location.replace(LOGIN + '?volver=panel.html'); return; }
 
     const { data: perfil } = await SB.from('profiles').select('id, nombre, tipo, super_admin').eq('id', session.user.id).single();
     YO = perfil || { id: session.user.id, nombre: '' };
