@@ -7773,6 +7773,26 @@
     await guardarPersona(id, 'activo', baja);
   }
 
+  // El error de `invitar-equipo`, en castellano. Con un status no-2xx el SDK
+  // deja `data` en null y pone en `error.message` un genérico ("Edge Function
+  // returned a non-2xx status code"); el motivo real viene en el cuerpo de la
+  // respuesta (`error.context`), así que se lee de ahí. null = salió bien.
+  async function errorDeInvitar(data, error) {
+    if (data && data.error) return data.error;
+    if (!error) return null;
+    const res = error.context;
+    if (res && typeof res.json === 'function') {
+      let cuerpo = null;
+      try { cuerpo = await res.clone().json(); } catch (e) { /* no era JSON */ }
+      if (cuerpo && cuerpo.error) return cuerpo.error;
+      if (res.status === 404) return 'No encontramos la función invitar-equipo en Supabase. ¿La desplegaste?';
+      if (res.status) return (error.message || 'Error') + ' (HTTP ' + res.status + ')';
+    }
+    const m = error.message || String(error);
+    if (m.indexOf('Failed to send') !== -1) return 'No encontramos la función invitar-equipo en Supabase. ¿La desplegaste?';
+    return m;
+  }
+
   // Ponerle (o cambiarle) la contraseña a alguien del equipo, sin mail.
   // La cuenta la toca la Edge Function `invitar-equipo` con la service_role:
   // si la persona ya existe le resetea la contraseña, si no, la da de alta.
@@ -7791,13 +7811,8 @@
       const { data, error } = await SB.functions.invoke('invitar-equipo', {
         body: { email: p.email, nombre: p.nombre, rol: p.rol, password: pass }
       });
-      const msg = (data && data.error) || (error && error.message);
-      if (msg) {
-        toast(msg.indexOf('Failed to send') !== -1 || msg.indexOf('404') !== -1
-          ? 'No encontramos la función invitar-equipo en Supabase. ¿La desplegaste?'
-          : msg, 'warn');
-        return;
-      }
+      const msg = await errorDeInvitar(data, error);
+      if (msg) { toast(msg, 'warn'); return; }
       toast('Listo. ' + n + ' ya puede entrar con esa contraseña.');
     } catch (e) {
       toast('No se pudo: ' + (e.message || e), 'warn');
@@ -7886,13 +7901,8 @@
       const { data, error } = await SB.functions.invoke('invitar-equipo', {
         body: { email: u.email, nombre: u.nombre, tipo: 'cliente', password: pass, clientes }
       });
-      const msg = (data && data.error) || (error && error.message);
-      if (msg) {
-        toast(msg.indexOf('Failed to send') !== -1 || msg.indexOf('404') !== -1
-          ? 'No encontramos la función invitar-equipo en Supabase. ¿La desplegaste?'
-          : msg, 'warn');
-        return;
-      }
+      const msg = await errorDeInvitar(data, error);
+      if (msg) { toast(msg, 'warn'); return; }
       toast('Listo. ' + n + ' ya puede entrar con esa contraseña.');
     } catch (e) {
       toast('No se pudo: ' + (e.message || e), 'warn');
@@ -7919,13 +7929,8 @@
       const { data, error } = await SB.functions.invoke('invitar-equipo', {
         body: { accion: 'cambiar-mail', id: id, email_nuevo: mail }
       });
-      const msg = (data && data.error) || (error && error.message);
-      if (msg) {
-        toast(msg.indexOf('Failed to send') !== -1 || msg.indexOf('404') !== -1
-          ? 'No encontramos la función invitar-equipo en Supabase. ¿La desplegaste?'
-          : msg, 'warn');
-        return;
-      }
+      const msg = await errorDeInvitar(data, error);
+      if (msg) { toast(msg, 'warn'); return; }
       toast('Listo. ' + n + ' ahora entra con ' + mail + '.');
       USUARIOS_CLI = null;   // se relee la lista
       render();
@@ -8001,13 +8006,8 @@
     $('#invBtn').disabled = true;
     try {
       const { data, error } = await SB.functions.invoke('invitar-equipo', { body });
-      const msg = (data && data.error) || (error && error.message);
-      if (msg) {
-        decir(msg.indexOf('Failed to send') !== -1 || msg.indexOf('404') !== -1
-          ? 'No encontramos la función `invitar-equipo` en Supabase. ¿La desplegaste?'
-          : msg);
-        return;
-      }
+      const msg = await errorDeInvitar(data, error);
+      if (msg) { decir(msg); return; }
       $('#invNombre').value = ''; $('#invEmail').value = '';
       if ($('#invPass')) $('#invPass').value = '';
       await cargarPersonas();
