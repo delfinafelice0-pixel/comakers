@@ -303,10 +303,6 @@
   .chip-origen { background: var(--bg); border: 1px solid var(--border); color: var(--text-soft); font-weight: 500; }
   .chip-origen.pauta { background: var(--cm-orange); border-color: var(--cm-orange); color: var(--accent-contrast); }
 
-  /* Costo */
-  .costo { padding: 11px 14px; border-top: 1px solid var(--border); background: var(--success-bg); font-size: 11px; color: var(--success-text); line-height: 1.45; }
-  .costo b { font-weight: 600; }
-
   /* Hilo */
   .hilo { display: flex; flex-direction: column; height: calc(100vh - 120px); position: sticky; top: 20px; }
   .hilo-head { padding: 15px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; }
@@ -327,25 +323,7 @@
     padding: 14px 18px; border-top: 1px solid var(--border);
     display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
   }
-  .responder-txt { font-size: 12px; color: var(--text-soft); line-height: 1.45; max-width: 46ch; }
-  .btn-wa {
-    display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px;
-    background: var(--primary); color: var(--primary-contrast); border-radius: 9px;
-    font-size: 13px; font-weight: 600; white-space: nowrap; transition: opacity 0.12s;
-  }
-  .btn-wa:hover { opacity: 0.88; }
-  .btn-wa svg { width: 15px; height: 15px; }
-
-  /* Caja de respuesta (solo dentro de la ventana gratis de 72 h) */
-  .resp-caja { width: 100%; }
-  .resp-top { margin-bottom: 7px; }
-  .resp-ventana { font-size: 11px; font-weight: 600; color: var(--success-text); background: var(--success-bg); padding: 3px 9px; border-radius: 6px; display: inline-block; }
-  .resp-row { display: flex; gap: 8px; align-items: flex-end; }
-  .resp-txt { flex: 1; min-width: 0; padding: 9px 11px; border: 1px solid var(--border); border-radius: 9px; background: var(--bg); font-family: var(--font); font-size: 13px; resize: vertical; min-height: 42px; line-height: 1.4; }
-  .resp-enviar { background: var(--primary); color: var(--primary-contrast); border-radius: 9px; padding: 10px 18px; font-size: 13px; font-weight: 600; white-space: nowrap; transition: opacity 0.12s; }
-  .resp-enviar:hover { opacity: 0.88; }
-  .resp-enviar:disabled { opacity: 0.5; cursor: default; }
-  .resp-hint { font-size: 11px; color: var(--text-soft); margin-top: 7px; line-height: 1.4; }
+  .resp-cel { font-size: 12px; color: var(--text-soft); background: var(--surface-2); border: 1px solid var(--border); border-radius: 9px; padding: 9px 13px; }
   .msg.pendiente { opacity: 0.55; }
 
   /* Ficha */
@@ -588,10 +566,6 @@
             <button class="filtro" data-f="no">No reservó</button>
           </div>
           <div class="lista" id="lista"></div>
-          <div class="costo">
-            <b>Respondés gratis dentro de la ventana de 72 h.</b>
-            Fuera de ella, contestá desde el celular.
-          </div>
         </div>
       </div>
 
@@ -694,14 +668,6 @@
   const LOGIN = 'login-comakers.html';
   const PUBLISHABLE = 'sb_publishable_XQsl345-6ALOLuHksEpeJA_7hxfr9LO';
   const SB = supabase.createClient('https://ggcstolnadkkqhsqpzql.supabase.co', PUBLISHABLE);
-
-  // Para llamar a wa-enviar: el token ES256 del usuario NO puede ir en
-  // Authorization (el edge-runtime lo verifica con el secreto legacy
-  // HS256 y lo rechaza). Va en x-user-token; en Authorization mandamos
-  // el anon legacy (HS256), que el runtime sí acepta. La función valida
-  // al usuario con x-user-token. Las dos keys son públicas.
-  const ANON_LEGACY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdnY3N0b2xuYWRra3Foc3FwenFsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA1NzM0MjQsImV4cCI6MjA5NjE0OTQyNH0.iUipHKX0AcSLVrEvQOLEHqVJlDq_rTEyBTRR1tDBjEs';
-  const WA_ENVIAR_URL = 'https://ggcstolnadkkqhsqpzql.supabase.co/functions/v1/wa-enviar';
 
   // ── Estado ──────────────────────────────────────────────────
   var YO = null, AGENCIA = false;
@@ -891,7 +857,6 @@
       $('nota').value = '';
       $('senal').innerHTML = '';
       $('responder').innerHTML = '';
-      limpiarCuenta();
       Array.prototype.forEach.call(document.querySelectorAll('.estado-btn'), function (b) { b.classList.remove('on'); });
       return;
     }
@@ -912,7 +877,7 @@
       b.classList.toggle('on', b.dataset.e === c.estado);
     });
 
-    actualizarResponder(c);
+    renderResponder();
   }
 
   function pintarMensajes(c) {
@@ -958,177 +923,11 @@
       '<p class="senal-txt">Se encolará atribuido a “' + esc(c.campana || 'la campaña') + '”, para que el anuncio busque gente parecida. El envío a Meta todavía no está conectado: cuando lo esté, sale solo.</p>';
   }
 
-  // ── Caja de respuesta ────────────────────────────────────────
-  // Solo se puede responder GRATIS dentro de la ventana de 72 h (RPC
-  // ventana_crm, migración 53). La caja es una pista + el contador;
-  // wa-enviar revalida la ventana en el servidor en cada envío, así que
-  // esto nunca decide solo si se manda.
-  var ICONO_WA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>';
-  var cuentaT = null;
-
-  function limpiarCuenta() { if (cuentaT) { clearInterval(cuentaT); cuentaT = null; } }
-
-  function linkWa(c) {
-    return '<a class="btn-wa" href="https://wa.me/' + esc(c.telDigits) + '" target="_blank" rel="noopener">' +
-      ICONO_WA + 'Abrir en WhatsApp</a>';
-  }
-
-  function fmtRestante(ms) {
-    var min = Math.floor(ms / 60000);
-    var h = Math.floor(min / 60); min = min % 60;
-    return h > 0 ? (h + ' h ' + min + ' min') : (min + ' min');
-  }
-
-  // Pregunta la ventana al RPC y dibuja la caja según el estado. Si
-  // cambió la conversación mientras respondía el RPC, no pisa nada.
-  async function actualizarResponder(c) {
-    limpiarCuenta();
-    $('responder').innerHTML = '<p class="responder-txt">Comprobando la ventana…</p>' + linkWa(c);
-    var abierta = false, venceEn = null;
-    try {
-      var r = await SB.rpc('ventana_crm', { c_id: c.id });
-      var v = r.data && r.data[0];
-      if (v) { abierta = !!v.abierta; venceEn = v.vence_en; }
-    } catch (e) { /* queda cerrada */ }
-    if (actual() !== c) return;
-    renderResponder(c, abierta, venceEn);
-  }
-
-  function renderResponder(c, abierta, venceEn) {
-    limpiarCuenta();
-    var box = $('responder');
-    if (abierta) {
-      box.innerHTML =
-        '<div class="resp-caja">' +
-          '<div class="resp-top"><span class="resp-ventana" id="respVentana"></span></div>' +
-          '<div class="resp-row">' +
-            '<textarea class="resp-txt" id="respTxt" placeholder="Escribí tu respuesta…" rows="2"></textarea>' +
-            '<button class="resp-enviar" id="respEnviar" type="button">Enviar</button>' +
-          '</div>' +
-          '<p class="resp-hint">Gratis dentro de la ventana de 72 h. El cliente también puede contestar desde el celular.</p>' +
-        '</div>';
-      $('respEnviar').addEventListener('click', function () { enviar(c); });
-      $('respTxt').addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); enviar(c); }
-      });
-      arrancarCuenta(c, venceEn);
-    } else {
-      var motivo = venceEn
-        ? 'La ventana gratis de 72 h se cerró. Responder ahora tendría costo, así que el panel no lo hace — contestá desde el celular.'
-        : 'Esta conversación no entró por un anuncio, así que no hay ventana gratis. Contestá desde el celular.';
-      box.innerHTML = '<p class="responder-txt">' + esc(motivo) + '</p>' + linkWa(c);
-    }
-  }
-
-  // Contador que deshabilita la caja sola al llegar a las 72 h: que no
-  // sea una sorpresa si vence mientras el usuario escribe.
-  function arrancarCuenta(c, venceEn) {
-    if (!venceEn) return;
-    function tick() {
-      if (actual() !== c) { limpiarCuenta(); return; }
-      var restante = new Date(venceEn).getTime() - Date.now();
-      if (restante <= 0) { limpiarCuenta(); renderResponder(c, false, venceEn); return; }
-      var el = $('respVentana');
-      if (el) el.textContent = 'Ventana gratis: quedan ' + fmtRestante(restante);
-    }
-    tick();
-    cuentaT = setInterval(tick, 30000);
-  }
-
-  function uuidv4() {
-    if (crypto.randomUUID) return crypto.randomUUID();
-    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (ch) {
-      var r = Math.random() * 16 | 0;
-      return (ch === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
-    });
-  }
-
-  // Saca el error REAL de la respuesta de wa-enviar. supabase-js, cuando
-  // la función responde non-2xx, deja un error genérico ("Authentication
-  // Error", "non-2xx status code") que no dice nada. El error de verdad
-  // está en el body { error: { code, message } } que devuelve la función.
-  async function leerError(resultado) {
-    var data = resultado && resultado.data;
-    var error = resultado && resultado.error;
-    if (data && data.error) return data.error;                 // body ya parseado
-    if (error && error.context && typeof error.context.clone === 'function') {
-      try { var b = await error.context.clone().json(); if (b && b.error) return b.error; } catch (e) {}
-    }
-    return {};   // nada legible: NO devolvemos el mensaje crudo de supabase-js
-  }
-
-  // Envío: burbuja optimista "enviando", idem_key por intento, botón
-  // deshabilitado en vuelo. wa-enviar revalida la ventana y deduplica.
-  async function enviar(c) {
-    var ta = $('respTxt'), btn = $('respEnviar');
-    if (!ta || !btn) return;
-    var texto = ta.value.trim();
-    if (!texto) { ta.focus(); return; }
-
-    btn.disabled = true; btn.textContent = 'Enviando…';
-    var burbuja = { t: 'out', x: texto, h: 'enviando…', pendiente: true };
-    c.msgs.push(burbuja);
-    pintarMensajes(c);
-
-    // fetch directo (no functions.invoke): el ES256 del usuario NO puede
-    // ir en Authorization (el edge-runtime lo rechaza). Va en
-    // x-user-token; en Authorization mandamos el anon legacy, que el
-    // runtime acepta. wa-enviar valida al usuario con x-user-token.
-    var resultado;
-    try {
-      var rs = await SB.auth.getSession();
-      var sess = rs.data && rs.data.session;
-      if (!sess) {
-        var k = c.msgs.indexOf(burbuja); if (k >= 0) c.msgs.splice(k, 1);
-        if (actual() === c) pintarMensajes(c);
-        toast('Tu sesión expiró. Volvé a entrar.');
-        if ($('respEnviar')) { $('respEnviar').disabled = false; $('respEnviar').textContent = 'Enviar'; }
-        return;
-      }
-      var resp = await fetch(WA_ENVIAR_URL, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'apikey': PUBLISHABLE,
-          'Authorization': 'Bearer ' + ANON_LEGACY,
-          'x-user-token': sess.access_token,
-        },
-        body: JSON.stringify({ conversacion_id: c.id, texto: texto, idem_key: uuidv4() }),
-      });
-      var cuerpo = await resp.json().catch(function () { return null; });
-      resultado = resp.ok ? { data: cuerpo } : { data: cuerpo, error: { status: resp.status } };
-    } catch (e) { resultado = { error: e }; }
-
-    var data = resultado && resultado.data;
-    var error = resultado && resultado.error;
-
-    if (!error && data && data.ok) {
-      burbuja.pendiente = false;
-      burbuja.h = fmtHora(new Date().toISOString());
-      c.ultimo_en = new Date().toISOString();
-      ta.value = '';
-      if (actual() === c) pintarMensajes(c);
-      renderLista();
-      toast('Mensaje enviado');
-    } else {
-      var i = c.msgs.indexOf(burbuja); if (i >= 0) c.msgs.splice(i, 1);
-      if (actual() === c) pintarMensajes(c);
-
-      var info = await leerError(resultado);
-      console.error('wa-enviar falló:', info, resultado && resultado.error);
-
-      if (info.code === 'ventana_vencida' || info.code === 'sin_ventana') {
-        // Motivo claro y accionable: lo mostramos tal cual y redibujamos
-        // la caja (pasa a cerrada).
-        toast(info.message || 'La ventana gratis se cerró.');
-        actualizarResponder(c);
-        return;
-      }
-      // Cualquier otro fallo (incluido un 502 de Meta): mensaje simple.
-      // El detalle queda en consola, no en la cara del cliente.
-      toast('No se pudo enviar. Probá desde el celular.');
-    }
-    if ($('respEnviar')) { $('respEnviar').disabled = false; $('respEnviar').textContent = 'Enviar'; }
+  // ── Responder ────────────────────────────────────────────────
+  // El panel no manda mensajes: el hilo es solo lectura y se contesta
+  // desde el celular (Coexistence).
+  function renderResponder() {
+    $('responder').innerHTML = '<p class="resp-cel">Respondé desde el celular 📱</p>';
   }
 
   // ── KPIs y embudo ────────────────────────────────────────────
