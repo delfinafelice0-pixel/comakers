@@ -653,12 +653,8 @@
 
     <label class="cliente-caja" id="clienteCaja"></label>
 
-    <nav class="nav-group" id="navGrupo">
-      <button type="button" class="nav-item active" data-seccion="reportes">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg>
-        Reportes
-      </button>
-    </nav>
+    <!-- El menú lo dibuja panel-menu.js (compartido con crm.html). -->
+    <nav class="nav-group" id="navGrupo"></nav>
 
     <div class="sidebar-footer">
       <!-- PUENTE ZERNIO: cuando Meta apruebe, este link pasa a crm.html -->
@@ -693,6 +689,8 @@
      window.PANEL (abajo) y se registra en window.PanelModulos. -->
 <!-- El editor con formato de /interno (lo genera fuente/build.py). -->
 <script src="editor-texto.js"></script>
+<!-- El menú: el mismo archivo lo usa crm.html. -->
+<script src="panel-menu.js"></script>
 <script src="panel-modulos.js"></script>
 <script>
 (function () {
@@ -747,7 +745,14 @@
   // 'objetivos' se sacó el 11/10/2026 (los objetivos viven en Estrategia).
   // La tabla `objetivo` y su código en panel-modulos.js quedan, ocultos.
   const MODULOS_PANEL = ['calendario', 'estrategia', 'one_shot', 'servicio'];
-  let SECCION = 'reportes'; // ítem del menú abierto: 'reportes' o un módulo de MODULOS_PANEL
+  // ítem del menú abierto: 'reportes' o un módulo de MODULOS_PANEL.
+  // Arranca en ?seccion= si viene en la URL (los links del menú de
+  // crm.html). Si el cliente no tiene ese módulo, cargarCliente vuelve
+  // a 'reportes'.
+  let SECCION = (function () {
+    const s = new URLSearchParams(location.search).get('seccion');
+    return MODULOS_PANEL.indexOf(s) !== -1 ? s : 'reportes';
+  })();
   // Indice del bloque que se esta editando, o {nuevo: modulo}.
   let BEDIT = null;
   let REPORTES = [];        // [{id, mes:'YYYY-MM', estado, resumen, proximos_pasos, metricas:[], destacados:[]}]
@@ -1237,21 +1242,11 @@
     conectarNavMes();
   }
 
-  // El menú: Reportes siempre, y un ítem por cada módulo prendido.
+  // El menú: un ítem por cada módulo prendido y Reportes al final.
+  // Los ítems salen de panel-menu.js, el mismo que usa crm.html.
   function pintarNav() {
-    const nav = $('#navGrupo');
-    nav.querySelectorAll('.nav-item:not([data-seccion="reportes"])').forEach(b => b.remove());
-    if (window.PanelModulos) PanelModulos.NAV.forEach(([clave, nombre, svg]) => {
-      if (!MODULOS[clave]) return;
-      const b = document.createElement('button');
-      b.type = 'button'; b.className = 'nav-item'; b.dataset.seccion = clave;
-      b.innerHTML = svg + esc(nombre);
-      nav.appendChild(b);
-    });
-    // Reportes va último (orden pedido el 22/10/2026), igual para todos.
-    const rep = nav.querySelector('.nav-item[data-seccion="reportes"]');
-    if (rep) nav.appendChild(rep);
-    nav.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.seccion === SECCION));
+    PanelMenu.pintar($('#navGrupo'), { modulos: MODULOS, actual: SECCION });
+    if (SECCION !== 'reportes') $('#bmTitulo').textContent = PanelMenu.nombre(SECCION);
   }
   $('#navGrupo').addEventListener('click', e => {
     const b = e.target.closest('.nav-item');
