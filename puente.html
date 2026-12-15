@@ -433,6 +433,7 @@
   // ── Estado ────────────────────────────────────────────────────
   var YO = null, AGENCIA = false;
   var CUENTAS = [], CONVS = [], cuentaSel = '', origenSel = 'todos', anuncioSel = '';
+  var ANUNCIOS = {}, anunciosCargados = false;   // ad_id → {nombre,conjunto,campania}
   var cierreId = null, sincronizando = false;
   var linkActual = null, linkVenceISO = null;
   var RUBROS = {};            // rubro -> { interesado, cerro, no_cerro, sin_responder }
@@ -569,6 +570,15 @@
     var r = await q.limit(500);
     if (r.error) { toast('No se pudieron leer las conversaciones: ' + r.error.message); CONVS = []; }
     else CONVS = r.data || [];
+    if (!anunciosCargados) {
+      anunciosCargados = true;
+      // Nombres reales de los anuncios (anuncio_meta, por ad_id = ctwa_source_id).
+      // La RLS limita a los clientes que ve el usuario; si no está poblada, cae al headline.
+      var ra = await SB.from('anuncio_meta').select('ad_id, nombre, conjunto, campania');
+      if (ra && ra.data) ra.data.forEach(function (a) {
+        if (a.ad_id && !ANUNCIOS[a.ad_id]) ANUNCIOS[a.ad_id] = { nombre: a.nombre, conjunto: a.conjunto, campania: a.campania };
+      });
+    }
     poblarAnuncios();
     render();
     cargarMetricas();
@@ -724,9 +734,34 @@
     cargarMetricas();
   }
 
-  // Llena el selector con los anuncios (ctwa_source_id) de las consultas
-  // de pauta. Etiqueta con el headline que ya guarda la sync. Se muestra
-  // si hay anuncios y el filtro de origen no es "No pauta".
+  // Nombre corto del anuncio: el real de anuncio_meta por ctwa_source_id;
+  // si no está, el headline que guarda la sync.
+  function nombreAnuncioP(c) {
+    var a = c.ctwa_source_id ? ANUNCIOS[c.ctwa_source_id] : null;
+    return (a && (a.nombre || a.campania)) || c.ctwa_headline || '—';
+  }
+
+  // Celda "Anuncio" de la tabla: nombre del anuncio + campaña · conjunto debajo.
+  function celdaAnuncioP(c) {
+    if (!c.es_pauta) return '—';
+    var a = c.ctwa_source_id ? ANUNCIOS[c.ctwa_source_id] : null;
+    var nom = esc(nombreAnuncioP(c));
+    if (a && (a.campania || a.conjunto)) {
+      var sub = [a.campania, a.conjunto].filter(Boolean).join(' · ');
+      return '<div class="nom">' + nom + '</div><div class="clid" style="color:var(--text-soft)">' + esc(sub) + '</div>';
+    }
+    return nom;
+  }
+
+  // ¿Vemos una sola cuenta? El selector de anuncios solo tiene sentido ahí:
+  // con "Todas las cuentas" mezclaría anuncios de varios clientes.
+  function unaCuentaEnVista() {
+    return !!cuentaSel || !AGENCIA || CUENTAS.length <= 1;
+  }
+
+  // Llena el selector con los anuncios de las consultas de pauta en vista,
+  // con el nombre real. Se muestra solo si miramos una cuenta sola, hay
+  // anuncios, y el filtro de origen no es "No pauta".
   function poblarAnuncios() {
     var sel = $('filtroAnuncio');
     if (!sel) return;
@@ -734,7 +769,7 @@
     CONVS.forEach(function (c) {
       if (c.es_pauta && c.ctwa_source_id && !vistos[c.ctwa_source_id]) {
         vistos[c.ctwa_source_id] = true;
-        opts.push({ id: c.ctwa_source_id, nom: c.ctwa_headline || 'Anuncio' });
+        opts.push({ id: c.ctwa_source_id, nom: nombreAnuncioP(c) });
       }
     });
     opts.sort(function (a, b) { return a.nom.localeCompare(b.nom, 'es'); });
@@ -742,7 +777,7 @@
       opts.map(function (o) { return '<option value="' + esc(o.id) + '">' + esc(o.nom) + '</option>'; }).join('');
     if (anuncioSel && vistos[anuncioSel]) sel.value = anuncioSel;
     else { anuncioSel = ''; sel.value = ''; }
-    sel.style.display = (opts.length && origenSel !== 'nopauta') ? '' : 'none';
+    sel.style.display = (unaCuentaEnVista() && opts.length && origenSel !== 'nopauta') ? '' : 'none';
   }
 
   // ── Render ────────────────────────────────────────────────────
@@ -794,7 +829,7 @@
       return '<tr class="' + (fin ? 'resuelta' : '') + '">' +
         '<td class="contacto"><div class="nom">' + esc(c.nombre || 'Sin nombre') + '</div>' +
           '<div class="tel">' + esc(c.phone_e164 || '—') + '</div></td>' +
-        '<td>' + esc(c.ctwa_headline || '—') + '</td>' +
+        '<td>' + celdaAnuncioP(c) + '</td>' +
         '<td class="ctx" title="' + esc(c.primer_mensaje || '') + '">' + esc(c.primer_mensaje || '—') + '</td>' +
         '<td>' + origen + '</td>' +
         '<td><span class="pill ' + c.estado + '">' + esc(nombreEstado(c)) + '</span>' +
