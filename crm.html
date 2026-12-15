@@ -279,11 +279,36 @@
   }
   .filtro:hover { border-color: var(--text-soft); }
   .filtro.on { background: var(--primary); color: var(--primary-contrast); border-color: var(--primary); }
-  .filtro-select {
-    font: inherit; font-size: 12px; padding: 5px 8px; border-radius: 10px;
-    border: 1px solid var(--border); background: var(--surface); color: var(--text);
-    max-width: 200px; margin-left: auto;
+  .barra-filtros { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--border); }
+  .btn-filtros {
+    display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px;
+    border-radius: 999px; border: 1px solid var(--border); background: var(--bg);
+    color: var(--text); font-size: 12.5px; font-weight: 500;
   }
+  .btn-filtros svg { width: 15px; height: 15px; }
+  .btn-filtros:hover { border-color: var(--text-soft); }
+  .btn-filtros.activo { border-color: var(--primary); color: var(--primary-strong); }
+  .filtros-badge {
+    background: var(--primary); color: var(--primary-contrast); border-radius: 999px;
+    min-width: 16px; height: 16px; font-size: 10px; font-weight: 600;
+    display: inline-flex; align-items: center; justify-content: center; padding: 0 4px;
+  }
+  .filtros-panel {
+    padding: 13px 14px; border-bottom: 1px solid var(--border); background: var(--surface-2);
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .fp-grupo { display: flex; flex-direction: column; gap: 7px; }
+  .fp-label { font-size: 11px; font-weight: 600; color: var(--text-soft); text-transform: uppercase; letter-spacing: 0.03em; }
+  .fp-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .fp-select, .fp-fechas input {
+    font: inherit; font-size: 12.5px; padding: 6px 8px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  }
+  .fp-select { max-width: 100%; }
+  .fp-fechas { display: flex; align-items: center; gap: 6px; }
+  .fp-fechas span { font-size: 12px; color: var(--text-soft); }
+  .fp-acciones { display: flex; justify-content: flex-end; }
+  .fp-limpiar { font-size: 12px; color: var(--text-soft); background: none; border: none; text-decoration: underline; cursor: pointer; }
   .lista { overflow-y: auto; flex: 1; }
   .conv {
     width: 100%; text-align: left; padding: 13px 14px;
@@ -563,18 +588,46 @@
           <div class="buscador">
             <input type="search" id="buscar" placeholder="Buscar por nombre o teléfono" aria-label="Buscar conversaciones">
           </div>
-          <div class="filtros" id="filtros" role="group" aria-label="Filtrar por estado">
-            <button class="filtro on" data-f="todas">Todas</button>
-            <button class="filtro" data-f="sin">Sin responder</button>
-            <button class="filtro" data-f="interesado">Interesados</button>
-            <button class="filtro" data-f="reservo">Reservó</button>
-            <button class="filtro" data-f="no">No reservó</button>
+          <div class="barra-filtros">
+            <button class="btn-filtros" id="btnFiltros" type="button" aria-expanded="false" aria-controls="filtrosPanel">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+              Filtros <span class="filtros-badge" id="filtrosBadge" hidden>0</span>
+            </button>
           </div>
-          <div class="filtros" id="filtrosOrigen" role="group" aria-label="Filtrar por origen">
-            <button class="filtro on" data-o="todas">Todas</button>
-            <button class="filtro" data-o="pauta">Pauta</button>
-            <button class="filtro" data-o="organico">Llegaron solos</button>
-            <select id="filtroAnuncio" class="filtro-select" aria-label="Filtrar por anuncio" hidden></select>
+          <div class="filtros-panel" id="filtrosPanel" hidden>
+            <div class="fp-grupo">
+              <div class="fp-label">Estado</div>
+              <div class="fp-chips" id="fpEstado" role="group" aria-label="Filtrar por estado">
+                <button class="filtro on" data-f="todas">Todas</button>
+                <button class="filtro" data-f="sin">Sin responder</button>
+                <button class="filtro" data-f="interesado">Interesados</button>
+                <button class="filtro" data-f="reservo">Reservó</button>
+                <button class="filtro" data-f="no">No reservó</button>
+              </div>
+            </div>
+            <div class="fp-grupo">
+              <div class="fp-label">Origen</div>
+              <div class="fp-chips" id="fpOrigen" role="group" aria-label="Filtrar por origen">
+                <button class="filtro on" data-o="todas">Todas</button>
+                <button class="filtro" data-o="pauta">Pauta</button>
+                <button class="filtro" data-o="organico">Llegaron solos</button>
+              </div>
+            </div>
+            <div class="fp-grupo" id="fpGrupoAnuncio" hidden>
+              <div class="fp-label">Anuncio</div>
+              <select id="filtroAnuncio" class="fp-select" aria-label="Filtrar por anuncio"></select>
+            </div>
+            <div class="fp-grupo">
+              <div class="fp-label">Fecha de último cambio</div>
+              <div class="fp-fechas">
+                <input type="date" id="fDesde" aria-label="Desde">
+                <span>a</span>
+                <input type="date" id="fHasta" aria-label="Hasta">
+              </div>
+            </div>
+            <div class="fp-acciones">
+              <button class="fp-limpiar" id="fpLimpiar" type="button">Limpiar filtros</button>
+            </div>
           </div>
           <div class="lista" id="lista"></div>
         </div>
@@ -686,8 +739,8 @@
   var MES = null;              // 'YYYY-MM'
   var CONVS = [];              // conversaciones mapeadas del cliente+mes
   var filtro = 'todas', busqueda = '', selId = null;
-  var filtroOrigen = 'todas', filtroAnuncio = '';
-  var ANUNCIOS = {};           // ad_id → { nombre, campania } (anuncio_meta)
+  var filtroOrigen = 'todas', filtroAnuncio = '', fDesde = '', fHasta = '';
+  var ANUNCIOS = {};           // ad_id → { nombre, conjunto, campania } (anuncio_meta)
 
   var TZ = 'America/Argentina/Buenos_Aires';
   var MESES_ES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
@@ -803,6 +856,7 @@
       origen: c.origen,
       ad_id: c.ad_id,
       campana: c.campana,
+      ultimo_cambio: c.actualizado_en,
       valor: c.valor == null ? null : Number(c.valor),
       nota: c.nota || '',
       creado_en: c.creado_en,
@@ -821,16 +875,32 @@
       if (filtroOrigen === 'pauta' && c.origen !== 'pauta') return false;
       if (filtroOrigen === 'organico' && c.origen === 'pauta') return false;
       if (filtroAnuncio && c.ad_id !== filtroAnuncio) return false;
+      if ((fDesde || fHasta) && c.ultimo_cambio) {
+        var d = diaBA(c.ultimo_cambio);
+        if (fDesde && d < fDesde) return false;
+        if (fHasta && d > fHasta) return false;
+      }
       if (!q) return true;
       return (c.nom + ' ' + c.tel).toLowerCase().indexOf(q) !== -1;
     });
   }
 
-  // Nombre del anuncio: el real de anuncio_meta (nombre o campaña) si el
-  // pull-ads lo trajo; si no, el headline que guardó el webhook; si no, genérico.
+  // Nombre corto del anuncio (chip y selector): el nombre real de
+  // anuncio_meta si el pull-ads lo trajo; si no, el headline del webhook.
   function nombreAnuncio(c) {
     var a = c.ad_id ? ANUNCIOS[c.ad_id] : null;
     return (a && (a.nombre || a.campania)) || c.campana || 'Anuncio';
+  }
+
+  // Jerarquía completa para la ficha: Campaña › Conjunto › Anuncio, con
+  // las partes que haya. Cae al headline guardado si no está en anuncio_meta.
+  function jerarquiaAnuncio(c) {
+    var a = c.ad_id ? ANUNCIOS[c.ad_id] : null;
+    if (a) {
+      var partes = [a.campania, a.conjunto, a.nombre].filter(Boolean);
+      if (partes.length) return partes.join(' › ');
+    }
+    return c.campana || 'Anuncio';
   }
 
   function etiquetaOrigen(c) {
@@ -839,7 +909,7 @@
   }
 
   // Llena el selector con los anuncios que aparecen en las consultas de
-  // pauta del mes. Se muestra solo en el modo "Pauta" y si hay alguno.
+  // pauta del mes. El grupo se muestra solo en modo "Pauta" y si hay alguno.
   function poblarAnuncios() {
     var sel = $('filtroAnuncio');
     if (!sel) return;
@@ -855,7 +925,19 @@
       opts.map(function (o) { return '<option value="' + esc(o.id) + '">' + esc(o.nom) + '</option>'; }).join('');
     if (filtroAnuncio && vistos[filtroAnuncio]) sel.value = filtroAnuncio;
     else { filtroAnuncio = ''; sel.value = ''; }
-    sel.hidden = !(filtroOrigen === 'pauta' && opts.length > 0);
+    $('fpGrupoAnuncio').hidden = !(filtroOrigen === 'pauta' && opts.length > 0);
+  }
+
+  // Contador de filtros activos en el botón "Filtros".
+  function actualizarBadge() {
+    var n = 0;
+    if (filtro !== 'todas') n++;
+    if (filtroOrigen !== 'todas') n++;
+    if (filtroAnuncio) n++;
+    if (fDesde || fHasta) n++;
+    var b = $('filtrosBadge');
+    b.textContent = n; b.hidden = n === 0;
+    $('btnFiltros').classList.toggle('activo', n > 0);
   }
 
   function renderLista() {
@@ -910,7 +992,7 @@
 
     pintarMensajes(c);
 
-    $('dOrigen').textContent = etiquetaOrigen(c);
+    $('dOrigen').textContent = c.origen === 'pauta' ? jerarquiaAnuncio(c) : etiquetaOrigen(c);
     renderSenal(c);
     $('dPrimera').textContent = fmtFechaCorta(c.creado_en);
     $('dFecha').textContent = fmtFechaCorta(c.ultimo_en);
@@ -1047,7 +1129,7 @@
     $('embudoSub').textContent = 'Esto es lo que va al reporte de ' + mesLabel(MES) + '.';
   }
 
-  function renderTodo() { renderLista(); renderHilo(); renderNumeros(); }
+  function renderTodo() { renderLista(); renderHilo(); renderNumeros(); actualizarBadge(); }
 
   // ── Carga de datos ───────────────────────────────────────────
   async function cargarCliente() {
@@ -1057,7 +1139,7 @@
 
     var rango = rangoMes(MES);
     var res = await SB.from('conversacion')
-      .select('id, telefono, nombre, estado, origen, ad_id, campana, valor, nota, ultimo_en, creado_en')
+      .select('id, telefono, nombre, estado, origen, ad_id, campana, valor, nota, ultimo_en, actualizado_en, creado_en')
       .eq('cliente_id', CLIENTE.id)
       .gte('creado_en', rango[0]).lt('creado_en', rango[1])
       .order('ultimo_en', { ascending: false, nullsFirst: false });
@@ -1084,10 +1166,10 @@
 
     // Nombres reales de los anuncios (anuncio_meta). Si la tabla no está
     // poblada o no hay acceso, queda vacío y se cae al headline guardado.
-    var ra = await SB.from('anuncio_meta').select('ad_id, nombre, campania').eq('cliente_id', CLIENTE.id);
+    var ra = await SB.from('anuncio_meta').select('ad_id, nombre, conjunto, campania').eq('cliente_id', CLIENTE.id);
     ANUNCIOS = {};
     if (ra && ra.data) ra.data.forEach(function (a) {
-      if (a.ad_id && !ANUNCIOS[a.ad_id]) ANUNCIOS[a.ad_id] = { nombre: a.nombre, campania: a.campania };
+      if (a.ad_id && !ANUNCIOS[a.ad_id]) ANUNCIOS[a.ad_id] = { nombre: a.nombre, conjunto: a.conjunto, campania: a.campania };
     });
 
     CONVS = convs.map(function (c) { return mapConv(c, porConv[c.id] || []); });
@@ -1152,31 +1234,48 @@
     $('crm').classList.remove('viendo-hilo');
   });
 
-  $('filtros').addEventListener('click', function (e) {
-    var b = e.target.closest('.filtro');
-    if (!b) return;
-    filtro = b.dataset.f;
-    Array.prototype.forEach.call($('filtros').querySelectorAll('.filtro'), function (x) {
-      x.classList.toggle('on', x === b);
-    });
-    renderLista();
+  // ── Panel de filtros ─────────────────────────────────────────
+  $('btnFiltros').addEventListener('click', function (e) {
+    e.stopPropagation();
+    var p = $('filtrosPanel');
+    p.hidden = !p.hidden;
+    $('btnFiltros').setAttribute('aria-expanded', String(!p.hidden));
+  });
+  document.addEventListener('click', function (e) {
+    var p = $('filtrosPanel');
+    if (p.hidden || e.target.closest('#filtrosPanel') || e.target.closest('#btnFiltros')) return;
+    p.hidden = true;
+    $('btnFiltros').setAttribute('aria-expanded', 'false');
   });
 
-  $('filtrosOrigen').addEventListener('click', function (e) {
-    var b = e.target.closest('.filtro');
-    if (!b) return;
+  $('fpEstado').addEventListener('click', function (e) {
+    var b = e.target.closest('.filtro'); if (!b) return;
+    filtro = b.dataset.f;
+    Array.prototype.forEach.call($('fpEstado').querySelectorAll('.filtro'), function (x) { x.classList.toggle('on', x === b); });
+    actualizarBadge(); renderLista();
+  });
+
+  $('fpOrigen').addEventListener('click', function (e) {
+    var b = e.target.closest('.filtro'); if (!b) return;
     filtroOrigen = b.dataset.o;
-    Array.prototype.forEach.call($('filtrosOrigen').querySelectorAll('.filtro'), function (x) {
-      x.classList.toggle('on', x === b);
-    });
+    Array.prototype.forEach.call($('fpOrigen').querySelectorAll('.filtro'), function (x) { x.classList.toggle('on', x === b); });
     if (filtroOrigen !== 'pauta') filtroAnuncio = '';
-    poblarAnuncios();
-    renderLista();
+    poblarAnuncios(); actualizarBadge(); renderLista();
   });
 
   $('filtroAnuncio').addEventListener('change', function (e) {
-    filtroAnuncio = e.target.value;
-    renderLista();
+    filtroAnuncio = e.target.value; actualizarBadge(); renderLista();
+  });
+
+  $('fDesde').addEventListener('change', function (e) { fDesde = e.target.value; actualizarBadge(); renderLista(); });
+  $('fHasta').addEventListener('change', function (e) { fHasta = e.target.value; actualizarBadge(); renderLista(); });
+
+  $('fpLimpiar').addEventListener('click', function () {
+    filtro = 'todas'; filtroOrigen = 'todas'; filtroAnuncio = ''; fDesde = ''; fHasta = '';
+    $('fDesde').value = ''; $('fHasta').value = '';
+    Array.prototype.forEach.call($('fpEstado').querySelectorAll('.filtro'), function (x) { x.classList.toggle('on', x.dataset.f === 'todas'); });
+    Array.prototype.forEach.call($('fpOrigen').querySelectorAll('.filtro'), function (x) { x.classList.toggle('on', x.dataset.o === 'todas'); });
+    poblarAnuncios(); actualizarBadge(); renderLista();
   });
 
   $('buscar').addEventListener('input', function (e) {
