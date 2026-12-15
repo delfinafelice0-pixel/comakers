@@ -290,6 +290,9 @@
   .btn-filtros.activo { border-color: var(--primary); color: var(--primary-strong); }
   .btn-filtros .chev { width: 13px; height: 13px; margin-left: 1px; transition: transform 0.15s; }
   .btn-filtros[aria-expanded="true"] .chev { transform: rotate(180deg); }
+  /* El atributo hidden tiene que ganarle a los display: flex de abajo
+     (panel, grupo de anuncio, badge), si no nunca se ocultan. */
+  [hidden] { display: none !important; }
   .filtros-badge {
     background: var(--primary); color: var(--primary-contrast); border-radius: 999px;
     min-width: 16px; height: 16px; font-size: 10px; font-weight: 600;
