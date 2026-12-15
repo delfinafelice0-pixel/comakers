@@ -288,6 +288,8 @@
   .btn-filtros svg { width: 15px; height: 15px; }
   .btn-filtros:hover { border-color: var(--text-soft); }
   .btn-filtros.activo { border-color: var(--primary); color: var(--primary-strong); }
+  .btn-filtros .chev { width: 13px; height: 13px; margin-left: 1px; transition: transform 0.15s; }
+  .btn-filtros[aria-expanded="true"] .chev { transform: rotate(180deg); }
   .filtros-badge {
     background: var(--primary); color: var(--primary-contrast); border-radius: 999px;
     min-width: 16px; height: 16px; font-size: 10px; font-weight: 600;
@@ -592,6 +594,7 @@
             <button class="btn-filtros" id="btnFiltros" type="button" aria-expanded="false" aria-controls="filtrosPanel">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
               Filtros <span class="filtros-badge" id="filtrosBadge" hidden>0</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </button>
           </div>
           <div class="filtros-panel" id="filtrosPanel" hidden>
