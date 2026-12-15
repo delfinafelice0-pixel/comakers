@@ -279,6 +279,11 @@
   }
   .filtro:hover { border-color: var(--text-soft); }
   .filtro.on { background: var(--primary); color: var(--primary-contrast); border-color: var(--primary); }
+  .filtro-select {
+    font: inherit; font-size: 12px; padding: 5px 8px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    max-width: 200px; margin-left: auto;
+  }
   .lista { overflow-y: auto; flex: 1; }
   .conv {
     width: 100%; text-align: left; padding: 13px 14px;
@@ -565,6 +570,12 @@
             <button class="filtro" data-f="reservo">Reservó</button>
             <button class="filtro" data-f="no">No reservó</button>
           </div>
+          <div class="filtros" id="filtrosOrigen" role="group" aria-label="Filtrar por origen">
+            <button class="filtro on" data-o="todas">Todas</button>
+            <button class="filtro" data-o="pauta">Pauta</button>
+            <button class="filtro" data-o="organico">Llegaron solos</button>
+            <select id="filtroAnuncio" class="filtro-select" aria-label="Filtrar por anuncio" hidden></select>
+          </div>
           <div class="lista" id="lista"></div>
         </div>
       </div>
@@ -675,6 +686,8 @@
   var MES = null;              // 'YYYY-MM'
   var CONVS = [];              // conversaciones mapeadas del cliente+mes
   var filtro = 'todas', busqueda = '', selId = null;
+  var filtroOrigen = 'todas', filtroAnuncio = '';
+  var ANUNCIOS = {};           // ad_id → { nombre, campania } (anuncio_meta)
 
   var TZ = 'America/Argentina/Buenos_Aires';
   var MESES_ES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
@@ -788,6 +801,7 @@
       telDigits: String(c.telefono || '').replace(/\D/g, ''),
       estado: c.estado,
       origen: c.origen,
+      ad_id: c.ad_id,
       campana: c.campana,
       valor: c.valor == null ? null : Number(c.valor),
       nota: c.nota || '',
@@ -804,14 +818,44 @@
     var q = busqueda.trim().toLowerCase();
     return CONVS.filter(function (c) {
       if (filtro !== 'todas' && c.estado !== filtro) return false;
+      if (filtroOrigen === 'pauta' && c.origen !== 'pauta') return false;
+      if (filtroOrigen === 'organico' && c.origen === 'pauta') return false;
+      if (filtroAnuncio && c.ad_id !== filtroAnuncio) return false;
       if (!q) return true;
       return (c.nom + ' ' + c.tel).toLowerCase().indexOf(q) !== -1;
     });
   }
 
+  // Nombre del anuncio: el real de anuncio_meta (nombre o campaña) si el
+  // pull-ads lo trajo; si no, el headline que guardó el webhook; si no, genérico.
+  function nombreAnuncio(c) {
+    var a = c.ad_id ? ANUNCIOS[c.ad_id] : null;
+    return (a && (a.nombre || a.campania)) || c.campana || 'Anuncio';
+  }
+
   function etiquetaOrigen(c) {
-    if (c.origen === 'pauta') return c.campana || 'Anuncio de Instagram';
+    if (c.origen === 'pauta') return nombreAnuncio(c);
     return ORIGENES[c.origen] || c.origen;
+  }
+
+  // Llena el selector con los anuncios que aparecen en las consultas de
+  // pauta del mes. Se muestra solo en el modo "Pauta" y si hay alguno.
+  function poblarAnuncios() {
+    var sel = $('filtroAnuncio');
+    if (!sel) return;
+    var vistos = {}, opts = [];
+    CONVS.forEach(function (c) {
+      if (c.origen === 'pauta' && c.ad_id && !vistos[c.ad_id]) {
+        vistos[c.ad_id] = true;
+        opts.push({ id: c.ad_id, nom: nombreAnuncio(c) });
+      }
+    });
+    opts.sort(function (a, b) { return a.nom.localeCompare(b.nom, 'es'); });
+    sel.innerHTML = '<option value="">Todos los anuncios</option>' +
+      opts.map(function (o) { return '<option value="' + esc(o.id) + '">' + esc(o.nom) + '</option>'; }).join('');
+    if (filtroAnuncio && vistos[filtroAnuncio]) sel.value = filtroAnuncio;
+    else { filtroAnuncio = ''; sel.value = ''; }
+    sel.hidden = !(filtroOrigen === 'pauta' && opts.length > 0);
   }
 
   function renderLista() {
@@ -920,7 +964,7 @@
     box.className = 'senal';
     box.innerHTML = '<div class="senal-head">' + ICONO_ENVIAR + 'Se informará a Meta</div>' +
       '<div class="senal-evento">' + ev + monto + '</div>' +
-      '<p class="senal-txt">Se encolará atribuido a “' + esc(c.campana || 'la campaña') + '”, para que el anuncio busque gente parecida. El envío a Meta todavía no está conectado: cuando lo esté, sale solo.</p>';
+      '<p class="senal-txt">Se encolará atribuido a “' + esc(nombreAnuncio(c)) + '”, para que el anuncio busque gente parecida. El envío a Meta todavía no está conectado: cuando lo esté, sale solo.</p>';
   }
 
   // ── Responder ────────────────────────────────────────────────
@@ -1038,8 +1082,17 @@
       });
     }
 
+    // Nombres reales de los anuncios (anuncio_meta). Si la tabla no está
+    // poblada o no hay acceso, queda vacío y se cae al headline guardado.
+    var ra = await SB.from('anuncio_meta').select('ad_id, nombre, campania').eq('cliente_id', CLIENTE.id);
+    ANUNCIOS = {};
+    if (ra && ra.data) ra.data.forEach(function (a) {
+      if (a.ad_id && !ANUNCIOS[a.ad_id]) ANUNCIOS[a.ad_id] = { nombre: a.nombre, campania: a.campania };
+    });
+
     CONVS = convs.map(function (c) { return mapConv(c, porConv[c.id] || []); });
     selId = (CONVS.filter(function (c) { return c.id === selId; })[0] || CONVS[0] || {}).id || null;
+    poblarAnuncios();
     $('crm').classList.remove('viendo-hilo');
     renderTodo();
   }
@@ -1103,9 +1156,26 @@
     var b = e.target.closest('.filtro');
     if (!b) return;
     filtro = b.dataset.f;
-    Array.prototype.forEach.call(document.querySelectorAll('.filtro'), function (x) {
+    Array.prototype.forEach.call($('filtros').querySelectorAll('.filtro'), function (x) {
       x.classList.toggle('on', x === b);
     });
+    renderLista();
+  });
+
+  $('filtrosOrigen').addEventListener('click', function (e) {
+    var b = e.target.closest('.filtro');
+    if (!b) return;
+    filtroOrigen = b.dataset.o;
+    Array.prototype.forEach.call($('filtrosOrigen').querySelectorAll('.filtro'), function (x) {
+      x.classList.toggle('on', x === b);
+    });
+    if (filtroOrigen !== 'pauta') filtroAnuncio = '';
+    poblarAnuncios();
+    renderLista();
+  });
+
+  $('filtroAnuncio').addEventListener('change', function (e) {
+    filtroAnuncio = e.target.value;
     renderLista();
   });
 

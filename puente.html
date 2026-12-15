@@ -347,6 +347,7 @@
         <button class="chip" data-origen="nopauta">No pauta</button>
       </div>
       <select id="filtroCuenta" style="display:none"></select>
+      <select id="filtroAnuncio" style="display:none;max-width:220px" aria-label="Filtrar por anuncio"></select>
     </div>
     <div id="tabla"></div>
 
@@ -431,7 +432,7 @@
 
   // ── Estado ────────────────────────────────────────────────────
   var YO = null, AGENCIA = false;
-  var CUENTAS = [], CONVS = [], cuentaSel = '', origenSel = 'todos';
+  var CUENTAS = [], CONVS = [], cuentaSel = '', origenSel = 'todos', anuncioSel = '';
   var cierreId = null, sincronizando = false;
   var linkActual = null, linkVenceISO = null;
   var RUBROS = {};            // rubro -> { interesado, cerro, no_cerro, sin_responder }
@@ -563,11 +564,12 @@
   }
   async function cargarConvs() {
     var q = SB.from('zernio_conversacion')
-      .select('id, zernio_account_id, conversation_id, phone_e164, nombre, ctwa_clid, ctwa_headline, ctwa_captured_at, primer_mensaje, estado, es_pauta, valor, moneda, ultimo_mensaje_at');
+      .select('id, zernio_account_id, conversation_id, phone_e164, nombre, ctwa_clid, ctwa_source_id, ctwa_headline, ctwa_captured_at, primer_mensaje, estado, es_pauta, valor, moneda, ultimo_mensaje_at');
     if (cuentaSel) q = q.eq('zernio_account_id', cuentaSel);
     var r = await q.limit(500);
     if (r.error) { toast('No se pudieron leer las conversaciones: ' + r.error.message); CONVS = []; }
     else CONVS = r.data || [];
+    poblarAnuncios();
     render();
     cargarMetricas();
   }
@@ -722,11 +724,33 @@
     cargarMetricas();
   }
 
+  // Llena el selector con los anuncios (ctwa_source_id) de las consultas
+  // de pauta. Etiqueta con el headline que ya guarda la sync. Se muestra
+  // si hay anuncios y el filtro de origen no es "No pauta".
+  function poblarAnuncios() {
+    var sel = $('filtroAnuncio');
+    if (!sel) return;
+    var vistos = {}, opts = [];
+    CONVS.forEach(function (c) {
+      if (c.es_pauta && c.ctwa_source_id && !vistos[c.ctwa_source_id]) {
+        vistos[c.ctwa_source_id] = true;
+        opts.push({ id: c.ctwa_source_id, nom: c.ctwa_headline || 'Anuncio' });
+      }
+    });
+    opts.sort(function (a, b) { return a.nom.localeCompare(b.nom, 'es'); });
+    sel.innerHTML = '<option value="">Todos los anuncios</option>' +
+      opts.map(function (o) { return '<option value="' + esc(o.id) + '">' + esc(o.nom) + '</option>'; }).join('');
+    if (anuncioSel && vistos[anuncioSel]) sel.value = anuncioSel;
+    else { anuncioSel = ''; sel.value = ''; }
+    sel.style.display = (opts.length && origenSel !== 'nopauta') ? '' : 'none';
+  }
+
   // ── Render ────────────────────────────────────────────────────
   function render() {
     var lista = CONVS.filter(function (c) {
-      if (origenSel === 'pauta') return !!c.es_pauta;
-      if (origenSel === 'nopauta') return !c.es_pauta;
+      if (origenSel === 'pauta' && !c.es_pauta) return false;
+      if (origenSel === 'nopauta' && c.es_pauta) return false;
+      if (anuncioSel && c.ctwa_source_id !== anuncioSel) return false;
       return true;
     });
 
@@ -896,6 +920,8 @@
     var b = e.target.closest('[data-origen]'); if (!b) return;
     origenSel = b.getAttribute('data-origen');
     [].forEach.call(this.querySelectorAll('.chip'), function (ch) { ch.classList.toggle('on', ch === b); });
+    if (origenSel === 'nopauta') anuncioSel = '';
+    poblarAnuncios();
     render();
   });
   $('ventaCancelar').addEventListener('click', cerrarCierre);
@@ -910,6 +936,7 @@
   $('mesPrev').addEventListener('click', function () { cambiarMes(-1); });
   $('mesNext').addEventListener('click', function () { cambiarMes(1); });
   $('filtroCuenta').addEventListener('change', function () { cuentaSel = this.value; cargarConvs(); });
+  $('filtroAnuncio').addEventListener('change', function () { anuncioSel = this.value; render(); });
   $('btnLink').addEventListener('click', generarLink);
   $('btnCopiarLink').addEventListener('click', function () { if (linkActual) copiar(linkActual, 'Link copiado'); });
   $('btnCopiarMsg').addEventListener('click', function () { if (linkActual) copiar(mensajeCliente(linkActual, fmtHora(linkVenceISO)), 'Mensaje copiado'); });
