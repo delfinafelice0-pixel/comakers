@@ -158,7 +158,7 @@
   .nav-item {
     display: flex; align-items: center; gap: 10px; padding: 8px 10px;
     border-radius: 8px; color: var(--text-soft); font-size: 13px; font-weight: 500;
-    width: 100%; text-align: left; transition: background 0.12s, color 0.12s;
+    width: 100%; text-align: left; text-decoration: none; transition: background 0.12s, color 0.12s;
   }
   .nav-item:hover { background: var(--surface-2); color: var(--text); }
   .nav-item.active { background: var(--sidebar-active); color: var(--accent-contrast); }
@@ -474,13 +474,10 @@
     </button>
 
     <nav class="nav-group">
-      <div class="nav-label">Panel</div>
-      <button class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>Resumen</button>
-      <button class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line></svg>Contenido</button>
-      <button class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>Pauta</button>
+      <div id="navModulos"></div>
       <div class="nav-label" id="navLabelCliente">—</div>
       <button class="nav-item active" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>Consultas<span class="badge" id="navBadge">0</span></button>
-      <button class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>Reportes</button>
+      <a class="nav-item" id="navReportes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>Reportes</a>
     </nav>
 
     <div class="sidebar-footer">
@@ -1193,6 +1190,39 @@
   }
 
   // ── Sidebar ──────────────────────────────────────────────────
+  // Mismo menú que el panel: Reportes siempre, más los módulos que el
+  // cliente tenga prendidos (cliente_modulo). Mismo orden e íconos que
+  // panel-modulos.js. Cada ítem lleva a su sección del panel.
+  var NAV_PANEL = [
+    ['servicio', 'Servicio', '<path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line>'],
+    ['one_shot', 'One Shot', '<path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>'],
+    ['estrategia', 'Estrategia', '<circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle>'],
+    ['calendario', 'Calendario', '<rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line>']
+  ];
+
+  function icoNav(paths) {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + paths + '</svg>';
+  }
+
+  // Pinta el menú espejando el del panel y apunta cada ítem a su sección.
+  async function pintarNavPanel() {
+    var cont = $('navModulos');
+    if (!cont || !CLIENTE) return;
+    var slug = encodeURIComponent(CLIENTE.slug || '');
+    var on = {};
+    try {
+      var r = await SB.from('cliente_modulo').select('modulo, activo').eq('cliente_id', CLIENTE.id);
+      (r.data || []).forEach(function (m) { if (m.activo === true) on[m.modulo] = true; });
+    } catch (e) {}
+    var items = NAV_PANEL.filter(function (it) { return on[it[0]]; });
+    cont.innerHTML = (items.length ? '<div class="nav-label">Panel</div>' : '') +
+      items.map(function (it) {
+        return '<a class="nav-item" href="panel.html?c=' + slug + '&seccion=' + it[0] + '">' + icoNav(it[2]) + esc(it[1]) + '</a>';
+      }).join('');
+    var rep = $('navReportes');
+    if (rep) rep.href = 'panel.html?c=' + slug + '&seccion=reportes';
+  }
+
   function construirSidebar() {
     $('navLabelCliente').textContent = CLIENTE ? CLIENTE.nombre : '—';
     $('greeting').textContent = 'Todo lo que entró al número de ' + (CLIENTE ? CLIENTE.nombre : '—') + ', clasificado.';
@@ -1218,6 +1248,7 @@
     } else {
       $('swNombre').textContent = CLIENTE ? CLIENTE.nombre : '—';
     }
+    pintarNavPanel();
   }
 
   function mostrarAviso(titulo, sub) {

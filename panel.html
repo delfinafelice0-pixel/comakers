@@ -912,6 +912,9 @@
       if (MODULOS_PANEL.indexOf(m.modulo) !== -1) MODULOS[m.modulo] = m.activo === true;
       else if (m.modulo in MODULOS) MODULOS[m.modulo] = m.activo !== false;
     });
+    // Abrir directo en la sección que pide la URL (?seccion=), si es válida.
+    const secUrl = new URLSearchParams(location.search).get('seccion');
+    if (secUrl && (secUrl === 'reportes' || MODULOS_PANEL.indexOf(secUrl) !== -1)) SECCION = secUrl;
     if (SECCION !== 'reportes' && !MODULOS[SECCION]) SECCION = 'reportes';
     META = { ig: false, ads: false };
     if (AGENCIA) {
