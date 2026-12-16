@@ -745,14 +745,7 @@
   // 'objetivos' se sacó el 11/10/2026 (los objetivos viven en Estrategia).
   // La tabla `objetivo` y su código en panel-modulos.js quedan, ocultos.
   const MODULOS_PANEL = ['calendario', 'estrategia', 'one_shot', 'servicio'];
-  // ítem del menú abierto: 'reportes' o un módulo de MODULOS_PANEL.
-  // Arranca en ?seccion= si viene en la URL (los links del menú de
-  // crm.html). Si el cliente no tiene ese módulo, cargarCliente vuelve
-  // a 'reportes'.
-  let SECCION = (function () {
-    const s = new URLSearchParams(location.search).get('seccion');
-    return MODULOS_PANEL.indexOf(s) !== -1 ? s : 'reportes';
-  })();
+  let SECCION = 'reportes'; // ítem del menú abierto: 'reportes' o un módulo de MODULOS_PANEL
   // Indice del bloque que se esta editando, o {nuevo: modulo}.
   let BEDIT = null;
   let REPORTES = [];        // [{id, mes:'YYYY-MM', estado, resumen, proximos_pasos, metricas:[], destacados:[]}]
@@ -917,6 +910,9 @@
       if (MODULOS_PANEL.indexOf(m.modulo) !== -1) MODULOS[m.modulo] = m.activo === true;
       else if (m.modulo in MODULOS) MODULOS[m.modulo] = m.activo !== false;
     });
+    // Abrir directo en la sección que pide la URL (?seccion=), si es válida.
+    const secUrl = new URLSearchParams(location.search).get('seccion');
+    if (secUrl && (secUrl === 'reportes' || MODULOS_PANEL.indexOf(secUrl) !== -1)) SECCION = secUrl;
     if (SECCION !== 'reportes' && !MODULOS[SECCION]) SECCION = 'reportes';
     META = { ig: false, ads: false };
     if (AGENCIA) {
