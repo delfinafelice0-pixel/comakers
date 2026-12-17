@@ -2418,6 +2418,21 @@
   .kpi.verde .k-val { color: var(--success-text); }
   .kpi.rojo  .k-val { color: var(--danger-text); }
 
+  /* Plata en las cuentas: la caja arriba del dashboard de Contabilidad. */
+  .cu-card { margin-bottom: 20px; }
+  .cu-cab { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .cu-acc { display: flex; gap: 6px; }
+  .cu-acc .btn-ghost, .cu-acc .btn-primary { padding: 6px 12px; font-size: 12.5px; }
+  .cu-kpis { margin-bottom: 0; }
+  .cu-caja { background: var(--bg); }
+  .cu-total { background: var(--surface-2); }
+  .cu-inp {
+    width: 100%; margin-top: 7px; border: 1px solid var(--border); border-radius: 8px;
+    padding: 7px 9px; font-family: var(--font); font-size: 18px; color: var(--text);
+    background: var(--surface); outline: none; font-variant-numeric: tabular-nums;
+  }
+  .cu-inp:focus { border-color: var(--primary); }
+
   /* Filas de plata: contratos, cobros y movimientos comparten estilo */
   .prow {
     display: grid; gap: 10px; align-items: center;
@@ -9501,6 +9516,10 @@
   let FALTA_M16 = false, FALTA_M17 = false;
   // Fondo + Gastos (migración 48). FONDO_INI: el saldo inicial único.
   let GASTOS = [], FONDO_INI = null, FALTA_M48 = false;
+  // Saldos de las cuentas (migración saldo-cuentas): cuánta plata hay hoy
+  // en cada cuenta. Se cargan a mano; los movimientos no dicen de qué
+  // cuenta salen, así que no se pueden calcular solos.
+  let CUENTAS = [], FALTA_CUENTAS = false, CU_EDIT = false;
   let PERIODO = primerDelMes(new Date());
   let PLATA_TAB = 'dashboard', PL_RANGO = 'mes';
   let CT_EDIT = null, CT_EJECUTAN = [], CB_EDIT = null, CB_EJECUTAN = [], MV_EDIT = null;
@@ -9574,6 +9593,8 @@
     if (gg.error) { FALTA_M48 = faltaDeVerdad(gg.error); GASTOS = []; }
     else { FALTA_M48 = false; GASTOS = gg.data || []; }
     FONDO_INI = (fi && !fi.error) ? (fi.data || null) : null;
+
+    await recargarCuentas();
 
     PLATA_CARGADA = true;
   }
@@ -11682,7 +11703,89 @@
       kpi('Por cobrar', plata(porCobrar), 'Cobros pendientes del período', porCobrar ? 'rojo' : '') +
     '</div>';
 
-    return kpis + graficoMeses() + tablaReparto(r) + tablaCategorias(movs);
+    return vistaCuentas() + kpis + graficoMeses() + tablaReparto(r) + tablaCategorias(movs);
+  }
+
+  // ── Plata en las cuentas ─────────────────────────────────────
+  // Una caja con lo que hay hoy en cada cuenta de CoMakers (Marti, Lari,
+  // Delfi) y el total. El saldo se carga a mano con "Actualizar saldos":
+  // los movimientos no guardan de qué cuenta salen, así que no hay de
+  // dónde calcularlo. Cada cuenta muestra cuándo se actualizó.
+  async function recargarCuentas() {
+    const r = await SB.from('cuenta_banco').select('*').order('orden');
+    if (r.error) { FALTA_CUENTAS = faltaDeVerdad(r.error); CUENTAS = []; return; }
+    FALTA_CUENTAS = false;
+    CUENTAS = r.data || [];
+  }
+
+  function fechaLocal(ts) {
+    if (!ts) return '';
+    const d = new Date(ts);
+    if (isNaN(d)) return '';
+    return String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') +
+      '/' + String(d.getFullYear()).slice(2);
+  }
+
+  function vistaCuentas() {
+    if (FALTA_CUENTAS) {
+      return '<div class="res-falta">Falta correr <code>claude_migracion-interno-saldo-cuentas.sql</code> en Supabase. ' +
+        'Hasta que la corras, la caja de plata en las cuentas no tiene dónde guardar los saldos.</div>';
+    }
+    if (!CUENTAS.length) return '';
+
+    const total = CUENTAS.reduce((a, c) => a + Number(c.saldo || 0), 0);
+    const caja = c => {
+      const v = Number(c.saldo || 0);
+      return '<div class="kpi cu-caja' + (v < 0 ? ' rojo' : '') + '">' +
+        '<div class="k-lbl">' + esc(c.nombre) + '</div>' +
+        (CU_EDIT
+          ? '<input type="number" class="cu-inp" data-cuclave="' + esc(c.clave) + '" value="' +
+              esc(c.actualizado_en ? String(c.saldo) : '') + '" placeholder="Saldo ($)" inputmode="decimal">'
+          : '<div class="k-val">' + esc(plata(v)) + '</div>') +
+        '<div class="k-sub">' + (c.actualizado_en ? 'Actualizado el ' + esc(fechaLocal(c.actualizado_en)) : 'Sin cargar todavía') + '</div>' +
+      '</div>';
+    };
+    const cajaTotal = '<div class="kpi cu-caja cu-total' + (total < 0 ? ' rojo' : '') + '">' +
+      '<div class="k-lbl">Total</div>' +
+      '<div class="k-val">' + esc(plata(total)) + '</div>' +
+      '<div class="k-sub">Las ' + CUENTAS.length + ' cuentas juntas</div>' +
+    '</div>';
+
+    const botones = CU_EDIT
+      ? '<button class="btn-ghost" id="cuCancelar">Cancelar</button>' +
+        '<button class="btn-primary" id="cuGuardar">Guardar</button>'
+      : '<button class="btn-ghost" id="cuEditar">Actualizar saldos</button>';
+
+    return '<div class="res-card cu-card">' +
+      '<div class="cu-cab"><h4>Plata en las cuentas</h4><div class="cu-acc">' + botones + '</div></div>' +
+      '<div class="res-sub">' + (CU_EDIT
+        ? 'Poné lo que hay hoy en cada cuenta y tocá Guardar.'
+        : 'Lo que hay en cada cuenta de CoMakers. Se actualiza a mano con lo que muestra el banco.') + '</div>' +
+      '<div class="kpis cu-kpis">' + CUENTAS.map(caja).join('') + cajaTotal + '</div>' +
+    '</div>';
+  }
+
+  async function guardarCuentas() {
+    const inps = Array.from(document.querySelectorAll('#modPlata .cu-inp'));
+    const cambios = [];
+    for (const inp of inps) {
+      const c = CUENTAS.find(x => x.clave === inp.dataset.cuclave);
+      if (!c) continue;
+      if (inp.value.trim() === '') continue;            // vacío: no se toca
+      const v = Number(inp.value);
+      if (isNaN(v)) { toast('Ese saldo no es un número', 'warn'); inp.focus(); return; }
+      if (Number(c.saldo) !== v || !c.actualizado_en) cambios.push({ clave: c.clave, saldo: v });
+    }
+    const ahora = new Date().toISOString();
+    for (const ch of cambios) {
+      const { error } = await SB.from('cuenta_banco')
+        .update({ saldo: ch.saldo, actualizado_en: ahora }).eq('clave', ch.clave);
+      if (error) { toast('No se pudo guardar: ' + error.message, 'warn'); return; }
+    }
+    CU_EDIT = false;
+    await recargarCuentas();
+    toast(cambios.length ? 'Saldos guardados' : 'No cambió ningún saldo', 'ok');
+    renderPlata();
   }
 
   // Gráfico dibujado a mano en SVG: doce meses, dos barras por mes.
@@ -13155,6 +13258,9 @@
     const r = e.target.closest('[data-plrango]');
     if (r) { PL_RANGO = r.dataset.plrango; renderPlata(); return; }
     if (e.target.closest('#nuMovBtn')) { abrirMov(null); return; }
+    if (e.target.closest('#cuEditar')) { CU_EDIT = true; renderPlata(); const i = $('#modPlata .cu-inp'); if (i) i.focus(); return; }
+    if (e.target.closest('#cuCancelar')) { CU_EDIT = false; renderPlata(); return; }
+    if (e.target.closest('#cuGuardar')) { guardarCuentas().catch(err => toast('No se pudo: ' + (err.message || err), 'warn')); return; }
     if (e.target.closest('[data-nopropagar]')) return;
 
     const cb = e.target.closest('[data-cbabrir]');
@@ -13162,6 +13268,13 @@
 
     const mv = e.target.closest('[data-mvabrir]');
     if (mv) { abrirMov(MOVIMIENTOS.find(x => x.id === mv.dataset.mvabrir)); return; }
+  });
+
+  // Enter en un saldo guarda; Escape cancela.
+  on('#modPlata', 'keydown', e => {
+    if (!e.target.classList || !e.target.classList.contains('cu-inp')) return;
+    if (e.key === 'Enter') { e.preventDefault(); guardarCuentas().catch(err => toast('No se pudo: ' + (err.message || err), 'warn')); }
+    if (e.key === 'Escape') { CU_EDIT = false; renderPlata(); }
   });
 
   // Modal servicio
