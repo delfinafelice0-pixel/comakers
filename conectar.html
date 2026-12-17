@@ -166,8 +166,8 @@
   }
 
   const t = new URLSearchParams(location.search).get('t') || '';
-  // Que el token no quede en el historial ni en la barra.
-  if (t && history.replaceState) history.replaceState(null, '', location.pathname);
+  // El token queda en la barra a propósito: si el cliente recarga, el link
+  // sigue andando. Que no se filtre a otros sitios lo cubre no-referrer.
 
   async function llamar(payload) {
     const resp = await fetch(LINK_URL, {
