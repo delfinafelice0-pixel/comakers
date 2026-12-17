@@ -81,6 +81,14 @@
   .hide{display:none}
   .hint{font-size:12px;color:var(--text-soft);margin-top:8px;line-height:1.4}
   .paso{font-size:12px;color:var(--text-soft);margin-top:18px;border-top:1px solid var(--border);padding-top:14px;line-height:1.5}
+  /* Generar link para el cliente (botón secundario, debajo de Conectar). */
+  .btn-sec{background:var(--surface);color:var(--primary-strong);border:1.5px solid var(--primary);margin-top:12px}
+  .btn-sec:hover{background:var(--teal-50)}
+  .link-box{margin-top:14px;padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2)}
+  .link-url{font-size:13px;word-break:break-all;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:9px 11px;user-select:all}
+  .link-vence{font-size:13px;color:var(--text-soft);margin:8px 0 0}
+  .link-acciones{display:flex;gap:8px}
+  .link-acciones button{margin-top:10px;padding:10px;font-size:14px}
 </style>
 </head>
 <body>
@@ -110,6 +118,19 @@
       Conectar WhatsApp
     </button>
     <div id="msgConectar" class="msg"></div>
+
+    <!-- Generar link para el cliente: usa el mismo desplegable de arriba. -->
+    <button id="btnLink" class="btn-sec">Generar link para el cliente</button>
+    <div class="hint">El cliente lo abre sin login y conecta su WhatsApp solo. Vence a las 72 h y sirve una sola vez. Si generás otro link para el mismo cliente, el anterior deja de servir.</div>
+    <div id="msgLink" class="msg"></div>
+    <div id="linkBox" class="link-box hide">
+      <div id="linkUrl" class="link-url"></div>
+      <p id="linkVence" class="link-vence"></p>
+      <div class="link-acciones">
+        <button id="btnCopiarLink" class="btn-ink" type="button">Copiar link</button>
+        <button id="btnCopiarMsg" class="btn-sec" type="button">Copiar mensaje para el cliente</button>
+      </div>
+    </div>
     <div class="paso">
       Se va a abrir una ventana de Meta. Vas a iniciar sesión con la cuenta de Facebook que administra el negocio, elegir el número, y <b>confirmar la conexión desde la app de WhatsApp Business del celular</b>. El número NO deja de andar en el celular.
     </div>
@@ -125,6 +146,7 @@
   // función valida al usuario con x-user-token. Las dos keys son públicas.
   const ANON_LEGACY  = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdnY3N0b2xuYWRra3Foc3FwenFsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA1NzM0MjQsImV4cCI6MjA5NjE0OTQyNH0.iUipHKX0AcSLVrEvQOLEHqVJlDq_rTEyBTRR1tDBjEs';
   const CONECTAR_URL = SUPABASE_URL + '/functions/v1/wa-conectar';
+  const LINK_CREAR_URL = SUPABASE_URL + '/functions/v1/wa-link-crear';
 
   // ── Meta / Embedded Signup ───────────────────────────────────
   const META_APP_ID = '2055227465355347';   // CoMakers WS (público)
@@ -265,6 +287,82 @@
       m.className = 'msg err'; m.textContent = '❌ No se pudo contactar al servidor: ' + e.message;
     }
   }
+  // ── Generar link para el cliente (wa-link-crear) ─────────────
+  // Aditivo: no toca el flujo de Conectar de arriba.
+  let linkActual = { url: '', vence: '' };
+
+  function venceTexto(iso) {
+    const d = new Date(iso);
+    const tz = 'America/Argentina/Buenos_Aires';
+    const fecha = d.toLocaleDateString('es-AR', { day: '2-digit', month: '2-digit', timeZone: tz });
+    const hora  = d.toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: tz });
+    return { fecha, hora };
+  }
+
+  function mensajeCliente(url, vence) {
+    return '¡Hola! Te paso el link para conectar tu WhatsApp al CRM de CoMakers.\n'
+      + 'Abrilo desde una computadora (vence el ' + vence + '): ' + url + '\n'
+      + 'Vas a necesitar el celular con WhatsApp Business actualizado y la cuenta de '
+      + 'Facebook que administra tu negocio. Antes de empezar, fijate de tener '
+      + 'apagada "Actividad de tus clientes" en WhatsApp Business. Tu WhatsApp sigue '
+      + 'funcionando igual en el celular.';
+  }
+
+  async function copiar(texto, boton, etiqueta) {
+    try {
+      await navigator.clipboard.writeText(texto);
+    } catch {
+      const ta = document.createElement('textarea'); ta.value = texto;
+      ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta);
+      ta.select(); try { document.execCommand('copy'); } catch {} ta.remove();
+    }
+    boton.textContent = '¡Copiado!';
+    setTimeout(() => { boton.textContent = etiqueta; }, 1600);
+  }
+
+  $('btnLink').onclick = async () => {
+    const m = $('msgLink'); m.className = 'msg';
+    const clienteId = $('cliente').value;
+    if (!clienteId) { m.className = 'msg err'; m.textContent = 'Elegí un cliente primero.'; return; }
+    const sess = (await SB.auth.getSession()).data.session;
+    if (!sess) { m.className = 'msg err'; m.textContent = 'Tu sesión expiró, volvé a entrar.'; return; }
+
+    $('btnLink').disabled = true; $('btnLink').textContent = 'Generando…';
+    $('linkBox').classList.add('hide');
+    try {
+      const resp = await fetch(LINK_CREAR_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': PUBLISHABLE,
+          'Authorization': 'Bearer ' + ANON_LEGACY,
+          'x-user-token': sess.access_token,
+        },
+        body: JSON.stringify({ cliente_id: clienteId }),
+      });
+      const body = await resp.json().catch(() => null);
+      if (!resp.ok || !body || !body.ok) {
+        m.className = 'msg err';
+        m.textContent = (body && body.error) || ('Error ' + resp.status);
+        return;
+      }
+      const v = venceTexto(body.expira_at);
+      linkActual = { url: body.url, vence: v.fecha + ' a las ' + v.hora };
+      $('linkUrl').textContent = body.url;
+      $('linkVence').textContent = 'Link para ' + (body.cliente_nombre || 'el cliente') + '. Vence el ' + linkActual.vence + '.';
+      $('linkBox').classList.remove('hide');
+    } catch (e) {
+      m.className = 'msg err'; m.textContent = 'No se pudo contactar al servidor: ' + e.message;
+    } finally {
+      $('btnLink').disabled = false; $('btnLink').textContent = 'Generar link para el cliente';
+    }
+  };
+
+  $('btnCopiarLink').onclick = () => copiar(linkActual.url, $('btnCopiarLink'), 'Copiar link');
+  $('btnCopiarMsg').onclick  = () => copiar(mensajeCliente(linkActual.url, linkActual.vence), $('btnCopiarMsg'), 'Copiar mensaje para el cliente');
+
+  // Si cambian de cliente, el link de otro no queda a la vista.
+  $('cliente').addEventListener('change', () => { $('linkBox').classList.add('hide'); $('msgLink').className = 'msg'; });
 </script>
 </body>
 </html>

@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Conectá tu WhatsApp · CoMakers</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* Paleta: copia literal de paleta-nueva-tokens.css. */
+  :root{
+    /* ---- Marca (los 3 que pidió Delfi) ---- */
+    --cm-teal:#3D8078;        /* primario: nav activa, botones, títulos */
+    --cm-orange:#FFB040;      /* acento: CTAs, resaltados (NUNCA como texto) */
+    --cm-pink:#FFD0FC;        /* highlight suave: tags, fondos sutiles, pills */
+
+    /* ---- Derivados de teal (sidebars, hovers, fondos) ---- */
+    --teal-900:#20302E;       /* casi negro verdoso = color de texto principal */
+    --teal-700:#2E635C;       /* hover de botones teal, bordes fuertes */
+    --teal-50:#E3EFEC;        /* fondo teal muy claro (filas activas, chips) */
+
+    /* ---- Neutros ---- */
+    --bg:#FFF9F3;             /* fondo de página (crema) */
+    --surface:#FFFFFF;        /* tarjetas, tablas, modales */
+    --surface-2:#F6F1EA;      /* fondo alterno, encabezados de tabla */
+    --text:#20302E;           /* texto principal */
+    --text-soft:#5F726F;      /* texto secundario */
+    --text-mute:#8A968F;      /* placeholders, deshabilitado */
+    --border:#E7E2E8;         /* bordes y divisores */
+    --border-strong:#D6CEDA;
+
+    /* ---- Roles de uso (apuntá SIEMPRE a estos en los componentes) ---- */
+    --primary:var(--cm-teal);        --primary-contrast:#FFFFFF;
+    --primary-strong:#30675F;        /* SOLO texto chico teal sobre crema o fondos tintados claros
+                                        (--primary ahí da 4,41: no llega a AA). Botones, fills y
+                                        texto grande siguen en --primary. */
+    --accent:var(--cm-orange);       --accent-contrast:#3A2600; /* texto oscuro sobre naranja */
+    --highlight:var(--cm-pink);      --highlight-contrast:#20302E; /* texto verde oscuro sobre rosa */
+    --sidebar-bg:#23403B;            --sidebar-text:#E8F0ED; --sidebar-active:var(--cm-orange);
+
+    /* ---- Estados / semánticos (NO usar el trío de marca para esto) ---- */
+    --success:#2E9E6B;   --success-bg:#E4F4EC;   --success-text:#1C6B48;
+    --warning:#E0902A;   --warning-bg:#FBEDD7;   --warning-text:#8A5410;
+    --danger:#D8504F;    --danger-bg:#FBE6E6;    --danger-text:#9A2E2D;
+    --info:#3E7FB5;      --info-bg:#E4EFF8;      --info-text:#265A86;
+
+    /* ---- Data viz: paleta categórica para los gráficos de los reportes ---- */
+    --c1:#3D8078; --c2:#FFB040; --c3:#5B8DEF; --c4:#E07BC4; --c5:#8E7BD6; --c6:#58B98E;
+
+    /* ---- Tipografía ---- */
+    --font:'Poppins',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--font);background:var(--bg) url("paper-bg.jpg") center top/cover fixed;color:var(--text);
+       min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:18px;max-width:460px;width:100%;
+        padding:30px 28px;box-shadow:0 10px 30px rgba(32,48,46,.08)}
+  /* Logo de texto: "Co" teal, "Makers" naranja (decisión de marca). */
+  .marca{font-family:var(--font);font-weight:800;font-size:22px;letter-spacing:-.02em;line-height:1;margin-bottom:4px}
+  .marca .co{color:var(--primary)}
+  .marca .mk{color:var(--accent)}
+  h1{font-size:21px;font-weight:600;letter-spacing:-.02em;margin:16px 0 6px}
+  p.sub{color:var(--text-soft);font-size:14px;line-height:1.5;margin:0 0 20px}
+  label{display:block;font-size:11px;font-weight:600;color:var(--text-soft);margin:14px 0 6px;text-transform:uppercase;letter-spacing:.06em}
+  input,select{width:100%;padding:11px 13px;border:1px solid var(--border-strong);border-radius:10px;font-family:var(--font);font-size:15px;background:var(--bg);color:var(--text)}
+  input::placeholder{color:var(--text-mute)}
+  input:focus,select:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px var(--teal-50)}
+  button{width:100%;padding:13px;border:none;border-radius:11px;font-family:var(--font);font-size:15px;font-weight:600;cursor:pointer;margin-top:18px;transition:background .12s,opacity .12s}
+  button:disabled{opacity:.5;cursor:default}
+  button:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+  /* El verde de WhatsApp (#25D366) con texto blanco no llega a AA (2:1):
+     el botón va en el teal de la marca y el ícono dice "WhatsApp". */
+  .btn-wa{background:var(--primary);color:var(--primary-contrast);display:flex;align-items:center;justify-content:center;gap:8px}
+  .btn-wa:hover{background:var(--teal-700)}
+  .btn-ink{background:var(--primary);color:var(--primary-contrast)}
+  .btn-ink:hover{background:var(--teal-700)}
+  .msg{margin-top:16px;padding:12px 14px;border-radius:10px;font-size:14px;line-height:1.45;display:none}
+  .msg.ok{background:var(--success-bg);color:var(--success-text);display:block}
+  .msg.err{background:var(--danger-bg);color:var(--danger-text);display:block}
+  .msg.info{background:var(--info-bg);color:var(--info-text);display:block}
+  .hide{display:none}
+  .hint{font-size:12px;color:var(--text-soft);margin-top:8px;line-height:1.4}
+  .paso{font-size:12px;color:var(--text-soft);margin-top:18px;border-top:1px solid var(--border);padding-top:14px;line-height:1.5}
+  .checklist{list-style:none;padding:0;margin:4px 0 0}
+  .checklist li{position:relative;padding:9px 0 9px 28px;font-size:14px;line-height:1.45;border-bottom:1px solid var(--border)}
+  .checklist li:last-child{border-bottom:none}
+  .checklist li::before{content:"";position:absolute;left:2px;top:12px;width:14px;height:14px;border-radius:4px;border:2px solid var(--primary)}
+  .cliente{font-size:15px;font-weight:600;color:var(--primary-strong);margin:0 0 14px}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="marca"><span class="co">Co</span><span class="mk">Makers</span></div>
+
+  <!-- Cargando -->
+  <div id="vistaCargando">
+    <p class="sub" style="margin-top:16px">Revisando el link…</p>
+  </div>
+
+  <!-- Link válido -->
+  <div id="vistaValido" class="hide">
+    <h1>Conectá tu WhatsApp a CoMakers</h1>
+    <p class="cliente" id="nombreCliente"></p>
+    <p class="sub" style="margin-bottom:8px">Antes de empezar, fijate de tener esto:</p>
+    <ul class="checklist">
+      <li>WhatsApp Business actualizado en el celular, y el celular a mano.</li>
+      <li>La cuenta de Facebook que administra el negocio.</li>
+      <li>&laquo;Actividad de tus clientes&raquo; apagada en WhatsApp Business (Configuración → Herramientas para la empresa).</li>
+    </ul>
+    <button id="btnWA" class="btn-wa">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18a8 8 0 01-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1112 20z"/></svg>
+      Conectar WhatsApp
+    </button>
+    <div id="msgConectar" class="msg" role="status" aria-live="polite"></div>
+    <div class="paso">
+      Se va a abrir una ventana de Meta. Vas a entrar con la cuenta de Facebook que administra el negocio, elegir el número y <b>confirmar la conexión desde la app de WhatsApp Business del celular</b>. Tu WhatsApp sigue funcionando igual en el celular.
+    </div>
+  </div>
+
+  <!-- Listo -->
+  <div id="vistaListo" class="hide">
+    <h1>¡Listo!</h1>
+    <div class="msg ok">Tu WhatsApp quedó conectado con CoMakers. Ya podés cerrar esta ventana. Tu WhatsApp sigue funcionando igual en el celular.</div>
+  </div>
+
+  <!-- Link que no sirve (vencido, anulado, usado, inválido) -->
+  <div id="vistaEstado" class="hide">
+    <h1>Conectar WhatsApp</h1>
+    <div id="msgEstado" class="msg"></div>
+  </div>
+</div>
+
+<script>
+  // ── Config ───────────────────────────────────────────────────
+  // Página PÚBLICA: sin login y sin sesión de Supabase. La protección es
+  // el token del link, que valida wa-link-conectar en el servidor.
+  const SUPABASE_URL = 'https://ggcstolnadkkqhsqpzql.supabase.co';
+  const PUBLISHABLE  = 'sb_publishable_XQsl345-6ALOLuHksEpeJA_7hxfr9LO';
+  // anon legacy (HS256): solo para pasar el gateway. Las dos keys son públicas.
+  const ANON_LEGACY  = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdnY3N0b2xuYWRra3Foc3FwenFsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA1NzM0MjQsImV4cCI6MjA5NjE0OTQyNH0.iUipHKX0AcSLVrEvQOLEHqVJlDq_rTEyBTRR1tDBjEs';
+  const LINK_URL     = SUPABASE_URL + '/functions/v1/wa-link-conectar';
+
+  // ── Meta / Embedded Signup (igual que conectar-whatsapp.html) ──
+  const META_APP_ID    = '2055227465355347';   // CoMakers WS (público)
+  const META_CONFIG_ID = '1445667150514834';
+
+  const $ = id => document.getElementById(id);
+  const VISTAS = ['vistaCargando', 'vistaValido', 'vistaListo', 'vistaEstado'];
+  function ver(id) { for (const v of VISTAS) $(v).classList.toggle('hide', v !== id); }
+
+  const MENSAJES = {
+    vencido:     'Este link venció. Pedile a CoMakers uno nuevo.',
+    anulado:     'Este link venció. Pedile a CoMakers uno nuevo.',
+    usado:       'Este WhatsApp ya quedó conectado. No tenés que hacer nada más.',
+    inexistente: 'Link inválido. Pedile a CoMakers uno nuevo.',
+  };
+
+  // Todo lo que viene de Meta o de la base se muestra con textContent
+  // (nunca innerHTML), así que queda escapado.
+  function mostrarEstado(estado) {
+    const m = $('msgEstado');
+    m.className = 'msg ' + (estado === 'usado' ? 'ok' : 'err');
+    m.textContent = MENSAJES[estado] || MENSAJES.inexistente;
+    ver('vistaEstado');
+  }
+
+  const t = new URLSearchParams(location.search).get('t') || '';
+  // Que el token no quede en el historial ni en la barra.
+  if (t && history.replaceState) history.replaceState(null, '', location.pathname);
+
+  async function llamar(payload) {
+    const resp = await fetch(LINK_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'apikey': PUBLISHABLE,
+        'Authorization': 'Bearer ' + ANON_LEGACY,
+      },
+      body: JSON.stringify(payload),
+    });
+    const body = await resp.json().catch(() => null);
+    return { resp, body };
+  }
+
+  // ── Al cargar: validar el link ───────────────────────────────
+  (async () => {
+    if (!t) { mostrarEstado('inexistente'); return; }
+    try {
+      const { body } = await llamar({ accion: 'validar', t });
+      if (!body || !body.ok) {
+        const m = $('msgEstado'); m.className = 'msg err';
+        m.textContent = (body && body.error) || 'No pudimos revisar el link. Probá de nuevo en un rato.';
+        ver('vistaEstado'); return;
+      }
+      if (body.estado !== 'valido') { mostrarEstado(body.estado); return; }
+      $('nombreCliente').textContent = body.cliente_nombre || '';
+      ver('vistaValido');
+    } catch (e) {
+      const m = $('msgEstado'); m.className = 'msg err';
+      m.textContent = 'No pudimos revisar el link. Revisá tu conexión y recargá la página.';
+      ver('vistaEstado');
+    }
+  })();
+
+  // ── Facebook SDK + Embedded Signup ───────────────────────────
+  window.fbAsyncInit = function () {
+    FB.init({ appId: META_APP_ID, autoLogAppEvents: true, xfbml: false, version: 'v26.0' });
+  };
+  (function (d, s, id) {
+    let js, fjs = d.getElementsByTagName(s)[0];
+    if (d.getElementById(id)) return;
+    js = d.createElement(s); js.id = id; js.src = 'https://connect.facebook.net/en_US/sdk.js';
+    fjs.parentNode.insertBefore(js, fjs);
+  }(document, 'script', 'facebook-jssdk'));
+
+  // Datos que junta el Embedded Signup (llegan por postMessage).
+  let waData = { phone_number_id: '', waba_id: '' };
+
+  // Mismo listener que conectar-whatsapp.html.
+  window.addEventListener('message', (ev) => {
+    let host; try { host = new URL(ev.origin).hostname; } catch { return; }
+    if (!/facebook\.com$/.test(host)) return;
+    let d; try { d = JSON.parse(ev.data); } catch { return; }
+    if (d.type !== 'WA_EMBEDDED_SIGNUP') return;
+    if (typeof d.event === 'string' && d.event.indexOf('FINISH') === 0 && d.data) {
+      if (d.data.waba_id)         waData.waba_id = String(d.data.waba_id);
+      if (d.data.phone_number_id) waData.phone_number_id = String(d.data.phone_number_id);
+    }
+  });
+
+  $('btnWA').onclick = () => {
+    const m = $('msgConectar'); m.className = 'msg';
+    if (typeof FB === 'undefined') { m.className = 'msg err'; m.textContent = 'Meta todavía no cargó, probá de nuevo en unos segundos.'; return; }
+
+    waData = { phone_number_id: '', waba_id: '' };
+    m.className = 'msg info'; m.textContent = 'Abriendo la ventana de Meta…';
+
+    FB.login((response) => {
+      const code = response && response.authResponse && response.authResponse.code;
+      if (!code) {
+        m.className = 'msg err';
+        m.textContent = 'La conexión se canceló o no se completó en Meta. Podés volver a intentar con este mismo link.';
+        return;
+      }
+      // Pequeña espera por si el postMessage del número llega un pelín después.
+      setTimeout(() => finalizar(code), 600);
+    }, {
+      config_id: META_CONFIG_ID,
+      response_type: 'code',
+      override_default_response_type: true,
+      extras: {
+        setup: {},
+        featureType: 'whatsapp_business_app_onboarding',  // coexistencia
+        sessionInfoVersion: '3',
+      },
+    });
+  };
+
+  async function finalizar(code) {
+    const m = $('msgConectar'); m.className = 'msg info'; m.textContent = 'Conectando tu número…';
+    $('btnWA').disabled = true;
+    try {
+      const { resp, body } = await llamar({
+        accion: 'conectar', t, code,
+        waba_id: waData.waba_id,
+        phone_number_id: waData.phone_number_id,
+      });
+      $('btnWA').disabled = false;
+      if (resp.ok && body && body.ok) { ver('vistaListo'); return; }
+      if (body && body.estado && body.estado !== 'valido') { mostrarEstado(body.estado); return; }
+      m.className = 'msg err';
+      m.textContent = ((body && body.error) || ('Error ' + resp.status)) + ' Podés volver a intentar con este mismo link.';
+    } catch (e) {
+      $('btnWA').disabled = false;
+      m.className = 'msg err';
+      m.textContent = 'No pudimos contactar al servidor. Podés volver a intentar con este mismo link.';
+    }
+  }
+</script>
+</body>
+</html>
