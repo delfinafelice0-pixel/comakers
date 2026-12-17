@@ -315,6 +315,35 @@
   .fp-acciones { display: flex; justify-content: flex-end; }
   .fp-limpiar { font-size: 12px; color: var(--text-soft); background: none; border: none; text-decoration: underline; cursor: pointer; }
   .lista { overflow-y: auto; flex: 1; }
+
+  /* ── Switch CRM/Panel (arriba del sidebar) ── */
+  .app-switch { display: flex; gap: 2px; background: rgba(255,255,255,0.09); border-radius: 999px; padding: 3px; margin-bottom: 16px; }
+  .app-switch-btn { flex: 1; text-align: center; padding: 6px 0; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: var(--sidebar-text); text-decoration: none; opacity: 0.65; }
+  .app-switch-btn:hover { opacity: 1; }
+  .app-switch-btn.on { background: var(--sidebar-active); color: var(--accent-contrast); opacity: 1; }
+
+  /* ── Dashboard ── */
+  .db-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px 20px; margin-bottom: 16px; }
+  .db-card-head { margin-bottom: 16px; }
+  .db-card-head h2 { font-size: 15px; font-weight: 700; color: var(--text); margin: 0; }
+  .db-card-head p { font-size: 12.5px; color: var(--text-soft); margin: 3px 0 0; }
+  .db-lg { white-space: nowrap; margin-left: 12px; }
+  .db-lg .punto { width: 9px; height: 9px; display: inline-block; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+  .db-dias { display: flex; align-items: flex-end; gap: 3px; min-height: 148px; }
+  .db-dia { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 0; }
+  .db-dia-bar { width: 100%; max-width: 22px; display: flex; flex-direction: column-reverse; border-radius: 4px 4px 0 0; overflow: hidden; }
+  .db-seg { width: 100%; }
+  .db-seg-pauta { background: var(--origen-pauta); }
+  .db-seg-org { background: var(--origen-organico); }
+  .db-dia-lbl { font-size: 10px; color: var(--text-mute); height: 12px; line-height: 12px; }
+  .db-ads { display: flex; flex-direction: column; gap: 15px; }
+  .db-ad-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 5px; }
+  .db-ad-nom { font-size: 13px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .db-ad-n { font-size: 13px; font-weight: 700; color: var(--primary-strong); flex-shrink: 0; }
+  .db-ad-bar { height: 8px; background: var(--surface-2); border-radius: 4px; overflow: hidden; }
+  .db-ad-fill { height: 100%; background: var(--origen-pauta); border-radius: 4px; min-width: 2px; }
+  .db-ad-meta { font-size: 11.5px; color: var(--text-soft); margin-top: 5px; }
+  .db-vacio { font-size: 13px; color: var(--text-soft); text-align: center; padding: 18px; }
   .conv {
     width: 100%; text-align: left; padding: 13px 14px;
     border-bottom: 1px solid var(--surface-2); display: block;
@@ -460,6 +489,10 @@
 <div class="app">
   <!-- ══════════ SIDEBAR ══════════ -->
   <aside class="sidebar">
+    <div class="app-switch">
+      <span class="app-switch-btn on" aria-current="page">CRM</span>
+      <a class="app-switch-btn" id="irPanel" href="#">Panel</a>
+    </div>
     <div class="brand">
       <div class="brand-name"><span class="co">Co</span><span class="mk">Makers</span></div>
       <div class="brand-sub">Panel de cliente</div>
@@ -474,10 +507,8 @@
     </button>
 
     <nav class="nav-group">
-      <div id="navModulos"></div>
-      <div class="nav-label" id="navLabelCliente">—</div>
-      <button class="nav-item active" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>Consultas<span class="badge" id="navBadge">0</span></button>
-      <a class="nav-item" id="navReportes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>Reportes</a>
+      <button class="nav-item active" id="tabConsultas" type="button" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>Consultas<span class="badge" id="navBadge">0</span></button>
+      <button class="nav-item" id="tabDashboard" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="21" x2="21" y2="21"></line><rect x="5" y="11" width="3" height="7"></rect><rect x="10.5" y="6" width="3" height="12"></rect><rect x="16" y="14" width="3" height="4"></rect></svg>Dashboard</button>
     </nav>
 
     <div class="sidebar-footer">
@@ -507,6 +538,7 @@
       </div>
     </div>
 
+    <div id="vistaConsultas">
     <div class="kpi-row">
       <div class="kpi kpi-hero">
         <div class="kpi-label">Reservas cerradas</div>
@@ -714,6 +746,70 @@
           </div>
         </div>
       </div>
+    </div>
+    </div><!-- /vistaConsultas -->
+
+    <div id="vistaDashboard" hidden>
+      <div class="kpi-row">
+        <div class="kpi kpi-hero">
+          <div class="kpi-label">Consultas del mes</div>
+          <div><div class="kpi-value" id="dbTotal">0</div><div class="kpi-sub" id="dbTotalSub">—</div></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Reservas</div>
+          <div><div class="kpi-value" id="dbReservas">0</div><div class="kpi-sub" id="dbTasa">—</div></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Facturado</div>
+          <div><div class="kpi-value" id="dbFacturado">$0</div><div class="kpi-sub">cerrado este mes</div></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">De la pauta</div>
+          <div><div class="kpi-value" id="dbPautaPct">0%</div><div class="kpi-sub">de las consultas</div></div>
+        </div>
+      </div>
+
+      <section class="db-card">
+        <div class="db-card-head">
+          <h2>Cómo entran los mensajes</h2>
+          <p>Consultas nuevas por día.<span class="db-lg"><i class="punto" style="background:var(--origen-pauta)"></i>pauta</span><span class="db-lg"><i class="punto" style="background:var(--origen-organico)"></i>orgánico</span></p>
+        </div>
+        <div class="db-dias" id="dbDias"></div>
+      </section>
+
+      <section class="db-card">
+        <div class="db-card-head">
+          <h2>Qué anuncios traen más consultas</h2>
+          <p>Ordenados por cantidad de mensajes. La conversión es cuántos reservaron.</p>
+        </div>
+        <div class="db-ads" id="dbAds"></div>
+      </section>
+
+      <section class="origenes">
+        <div class="origen-card destacada">
+          <div class="origen-top"><i class="punto" style="background:var(--origen-pauta)"></i><h3>Vinieron de la pauta</h3></div>
+          <div class="origen-tasa" id="dbPTasa">0%</div>
+          <div class="origen-tasa-lbl">reservó</div>
+          <div class="origen-detalle"><div><b id="dbPConsultas">0</b>consultas</div><div><b id="dbPReservas">0</b>reservas</div><div><b id="dbPValor">$0</b>facturado</div></div>
+        </div>
+        <div class="origen-card">
+          <div class="origen-top"><i class="punto" style="background:var(--origen-organico)"></i><h3>Llegaron solos</h3></div>
+          <div class="origen-tasa" id="dbOTasa">0%</div>
+          <div class="origen-tasa-lbl">reservó</div>
+          <div class="origen-detalle"><div><b id="dbOConsultas">0</b>consultas</div><div><b id="dbOReservas">0</b>reservas</div><div><b id="dbOValor">$0</b>facturado</div></div>
+        </div>
+      </section>
+
+      <section class="embudo">
+        <div class="embudo-head"><h2>En qué estado quedaron</h2><p id="dbEmbudoSub">—</p></div>
+        <div class="embudo-barra" id="dbBarra"></div>
+        <div class="embudo-leyenda">
+          <span><i class="punto" style="background:var(--est-reservo)"></i>Reservó</span>
+          <span><i class="punto" style="background:var(--est-interesado)"></i>Interesado, no cerró</span>
+          <span><i class="punto" style="background:var(--est-no)"></i>No reservó</span>
+          <span><i class="punto" style="background:var(--est-sin)"></i>Sin responder</span>
+        </div>
+      </section>
     </div>
   </main>
 </div>
@@ -1132,7 +1228,7 @@
     $('embudoSub').textContent = 'Esto es lo que va al reporte de ' + mesLabel(MES) + '.';
   }
 
-  function renderTodo() { renderLista(); renderHilo(); renderNumeros(); actualizarBadge(); }
+  function renderTodo() { renderLista(); renderHilo(); renderNumeros(); actualizarBadge(); if (vistaActual === 'dashboard') renderDashboard(); }
 
   // ── Carga de datos ───────────────────────────────────────────
   async function cargarCliente() {
@@ -1190,41 +1286,108 @@
   }
 
   // ── Sidebar ──────────────────────────────────────────────────
-  // Mismo menú que el panel: Reportes siempre, más los módulos que el
-  // cliente tenga prendidos (cliente_modulo). Mismo orden e íconos que
-  // panel-modulos.js. Cada ítem lleva a su sección del panel.
-  var NAV_PANEL = [
-    ['servicio', 'Servicio', '<path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line>'],
-    ['one_shot', 'One Shot', '<path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>'],
-    ['estrategia', 'Estrategia', '<circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle>'],
-    ['calendario', 'Calendario', '<rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line>']
-  ];
+  var vistaActual = 'consultas';
 
-  function icoNav(paths) {
-    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + paths + '</svg>';
+  // Cambia entre la vista de Consultas y la de Dashboard (misma página).
+  function switchVista(v) {
+    vistaActual = v;
+    $('vistaConsultas').hidden = v !== 'consultas';
+    $('vistaDashboard').hidden = v !== 'dashboard';
+    $('tabConsultas').classList.toggle('active', v === 'consultas');
+    $('tabDashboard').classList.toggle('active', v === 'dashboard');
+    var h = document.querySelector('.topbar h1');
+    if (v === 'dashboard') { h.innerHTML = 'Resumen de <em>la cuenta</em>'; renderDashboard(); }
+    else { h.innerHTML = 'Consultas de <em>WhatsApp</em>'; }
   }
 
-  // Pinta el menú espejando el del panel y apunta cada ítem a su sección.
-  async function pintarNavPanel() {
-    var cont = $('navModulos');
-    if (!cont || !CLIENTE) return;
-    var slug = encodeURIComponent(CLIENTE.slug || '');
-    var on = {};
-    try {
-      var r = await SB.from('cliente_modulo').select('modulo, activo').eq('cliente_id', CLIENTE.id);
-      (r.data || []).forEach(function (m) { if (m.activo === true) on[m.modulo] = true; });
-    } catch (e) {}
-    var items = NAV_PANEL.filter(function (it) { return on[it[0]]; });
-    cont.innerHTML = (items.length ? '<div class="nav-label">Panel</div>' : '') +
-      items.map(function (it) {
-        return '<a class="nav-item" href="panel.html?c=' + slug + '&seccion=' + it[0] + '">' + icoNav(it[2]) + esc(it[1]) + '</a>';
-      }).join('');
-    var rep = $('navReportes');
-    if (rep) rep.href = 'panel.html?c=' + slug + '&seccion=reportes';
+  // Dashboard: resumen/reporte del mes a partir de las consultas cargadas.
+  function renderDashboard() {
+    var g = contar();
+    var n = g.todo;
+    var total = n.reservo + n.interesado + n.no + n.sin;
+    var facturado = (g.pauta.valor || 0) + (g.organico.valor || 0);
+    $('dbTotal').textContent = total;
+    $('dbTotalSub').textContent = 'entraron en ' + mesLabel(MES);
+    $('dbReservas').textContent = n.reservo;
+    $('dbTasa').textContent = (total ? (n.reservo / total * 100).toFixed(1).replace('.', ',') : '0') + '% reservó';
+    $('dbFacturado').textContent = plata(facturado);
+    $('dbPautaPct').textContent = pct(g.pauta.total, total);
+    $('dbPTasa').textContent = pct(g.pauta.reservo, g.pauta.total);
+    $('dbPConsultas').textContent = g.pauta.total;
+    $('dbPReservas').textContent = g.pauta.reservo;
+    $('dbPValor').textContent = plata(g.pauta.valor);
+    $('dbOTasa').textContent = pct(g.organico.reservo, g.organico.total);
+    $('dbOConsultas').textContent = g.organico.total;
+    $('dbOReservas').textContent = g.organico.reservo;
+    $('dbOValor').textContent = plata(g.organico.valor);
+    var segs = [['reservo', n.reservo], ['interesado', n.interesado], ['no', n.no], ['sin', n.sin]];
+    $('dbBarra').innerHTML = segs.map(function (s) {
+      return '<div class="embudo-seg seg-' + s[0] + '" style="flex-grow:' + s[1] + '">' + (s[1] || '') + '</div>';
+    }).join('');
+    $('dbEmbudoSub').textContent = total ? ('Total: ' + total + ' consultas en ' + mesLabel(MES) + '.') : ('Sin consultas en ' + mesLabel(MES) + '.');
+    renderDias();
+    renderAds();
+  }
+
+  // Barras de consultas nuevas por día del mes (pauta vs orgánico).
+  function renderDias() {
+    var cont = $('dbDias'); if (!cont) return;
+    var p = MES.split('-'), yy = +p[0], mm = +p[1];
+    var nd = new Date(yy, mm, 0).getDate();
+    var dias = [], i, d;
+    for (i = 0; i <= nd; i++) dias[i] = { pauta: 0, org: 0 };
+    CONVS.forEach(function (c) {
+      if (!c.creado_en) return;
+      var dp = diaBA(c.creado_en).split('-');
+      if (+dp[0] === yy && +dp[1] === mm) {
+        var dd = +dp[2];
+        if (dias[dd]) { if (c.origen === 'pauta') dias[dd].pauta++; else dias[dd].org++; }
+      }
+    });
+    var max = 1;
+    for (d = 1; d <= nd; d++) max = Math.max(max, dias[d].pauta + dias[d].org);
+    var html = '';
+    for (d = 1; d <= nd; d++) {
+      var pa = Math.round(dias[d].pauta / max * 120);
+      var or = Math.round(dias[d].org / max * 120);
+      var tot = dias[d].pauta + dias[d].org;
+      html += '<div class="db-dia" title="' + d + ': ' + tot + ' (' + dias[d].pauta + ' pauta, ' + dias[d].org + ' orgánico)">' +
+        '<div class="db-dia-bar">' +
+        (pa ? '<div class="db-seg db-seg-pauta" style="height:' + pa + 'px"></div>' : '') +
+        (or ? '<div class="db-seg db-seg-org" style="height:' + or + 'px"></div>' : '') +
+        '</div>' +
+        '<div class="db-dia-lbl">' + ((d === 1 || d % 5 === 0 || d === nd) ? d : '') + '</div>' +
+        '</div>';
+    }
+    cont.innerHTML = html;
+  }
+
+  // Ranking de anuncios por cantidad de consultas, con su conversión.
+  function renderAds() {
+    var cont = $('dbAds'); if (!cont) return;
+    var m = {};
+    CONVS.forEach(function (c) {
+      if (c.origen !== 'pauta') return;
+      var k = c.ad_id || '_sinid';
+      if (!m[k]) m[k] = { nombre: nombreAnuncio(c), jer: jerarquiaAnuncio(c), consultas: 0, reservas: 0, valor: 0 };
+      m[k].consultas++;
+      if (c.estado === 'reservo') { m[k].reservas++; if (c.valor) m[k].valor += c.valor; }
+    });
+    var arr = Object.keys(m).map(function (k) { return m[k]; }).sort(function (a, b) { return b.consultas - a.consultas; });
+    if (!arr.length) { cont.innerHTML = '<p class="db-vacio">Todavía no entraron consultas desde anuncios este mes.</p>'; return; }
+    var max = arr[0].consultas || 1;
+    cont.innerHTML = arr.slice(0, 8).map(function (a) {
+      var conv = a.consultas ? Math.round(a.reservas / a.consultas * 100) : 0;
+      return '<div class="db-ad">' +
+        '<div class="db-ad-top"><span class="db-ad-nom" title="' + esc(a.jer) + '">' + esc(a.nombre) + '</span><span class="db-ad-n">' + a.consultas + '</span></div>' +
+        '<div class="db-ad-bar"><div class="db-ad-fill" style="width:' + (a.consultas / max * 100) + '%"></div></div>' +
+        '<div class="db-ad-meta">' + a.reservas + ' reserva' + (a.reservas === 1 ? '' : 's') + ' · ' + conv + '% conversión · ' + plata(a.valor) + '</div>' +
+        '</div>';
+    }).join('');
   }
 
   function construirSidebar() {
-    $('navLabelCliente').textContent = CLIENTE ? CLIENTE.nombre : '—';
+    if ($('irPanel') && CLIENTE) $('irPanel').href = 'panel.html?c=' + encodeURIComponent(CLIENTE.slug || '');
     $('greeting').textContent = 'Todo lo que entró al número de ' + (CLIENTE ? CLIENTE.nombre : '—') + ', clasificado.';
     $('userNombre').textContent = YO.nombre || '—';
     $('userRol').textContent = YO.super_admin ? 'Agencia · Admin' : (AGENCIA ? 'Agencia' : 'Cliente');
@@ -1248,7 +1411,6 @@
     } else {
       $('swNombre').textContent = CLIENTE ? CLIENTE.nombre : '—';
     }
-    pintarNavPanel();
   }
 
   function mostrarAviso(titulo, sub) {
@@ -1270,6 +1432,9 @@
   $('volver').addEventListener('click', function () {
     $('crm').classList.remove('viendo-hilo');
   });
+
+  $('tabConsultas').addEventListener('click', function () { switchVista('consultas'); });
+  $('tabDashboard').addEventListener('click', function () { switchVista('dashboard'); });
 
   // ── Panel de filtros ─────────────────────────────────────────
   $('btnFiltros').addEventListener('click', function (e) {
