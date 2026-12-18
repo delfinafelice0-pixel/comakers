@@ -343,6 +343,7 @@
   .db-ad-bar { height: 8px; background: var(--surface-2); border-radius: 4px; overflow: hidden; }
   .db-ad-fill { height: 100%; background: var(--origen-pauta); border-radius: 4px; min-width: 2px; }
   .db-ad-meta { font-size: 11.5px; color: var(--text-soft); margin-top: 5px; }
+  .db-ad-cero .db-ad-n { color: var(--text-soft); }
   .db-vacio { font-size: 13px; color: var(--text-soft); text-align: center; padding: 18px; }
   .conv {
     width: 100%; text-align: left; padding: 13px 14px;
@@ -780,7 +781,7 @@
       <section class="db-card">
         <div class="db-card-head">
           <h2>Qué anuncios traen más consultas</h2>
-          <p>Ordenados por cantidad de mensajes. La conversión es cuántos reservaron.</p>
+          <p>Ordenados por cantidad de mensajes. La conversión es cuántos reservaron. Los anuncios prendidos sin consultas aparecen al final, con 0.</p>
         </div>
         <div class="db-ads" id="dbAds"></div>
       </section>
@@ -840,6 +841,7 @@
   var filtro = 'todas', busqueda = '', selId = null;
   var filtroOrigen = 'todas', filtroAnuncio = '', fDesde = '', fHasta = '';
   var ANUNCIOS = {};           // ad_id → { nombre, conjunto, campania } (anuncio_meta)
+  var PRENDIDOS = [];          // anuncios del mes con estado ACTIVE en Meta: [{ ad_id, nombre, conjunto, campania }]
 
   var TZ = 'America/Argentina/Buenos_Aires';
   var MESES_ES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
@@ -1233,6 +1235,7 @@
   // ── Carga de datos ───────────────────────────────────────────
   async function cargarCliente() {
     $('lista').innerHTML = '<div class="lista-vacia">Cargando…</div>';
+    PRENDIDOS = [];
     $('mesLbl').textContent = mesLabel(MES);
     $('mesNext').disabled = MES >= mesActualBA();
 
@@ -1265,10 +1268,35 @@
 
     // Nombres reales de los anuncios (anuncio_meta). Si la tabla no está
     // poblada o no hay acceso, queda vacío y se cae al headline guardado.
-    var ra = await SB.from('anuncio_meta').select('ad_id, nombre, conjunto, campania').eq('cliente_id', CLIENTE.id);
+    // De paso sale qué anuncios estaban prendidos ese mes (estado =
+    // effective_status, lo trae pull-ads cada noche): el dashboard los
+    // muestra aunque no hayan traído consultas.
+    var ra = await SB.from('anuncio_meta').select('ad_id, mes, nombre, conjunto, campania, estado').eq('cliente_id', CLIENTE.id);
     ANUNCIOS = {};
+    var delMes = [];
     if (ra && ra.data) ra.data.forEach(function (a) {
       if (a.ad_id && !ANUNCIOS[a.ad_id]) ANUNCIOS[a.ad_id] = { nombre: a.nombre, conjunto: a.conjunto, campania: a.campania };
+      if (String(a.mes || '').slice(0, 7) === MES) delMes.push(a);
+    });
+    // El cliente no lee anuncio_meta (50B: solo agencia). Para él, los
+    // anuncios del mes salen del snapshot que sí puede leer
+    // (reporte_publicado, en vivo por la 59). Si no hay, queda vacío.
+    if (!delMes.length) {
+      var rp = await SB.from('reporte_publicado').select('mes, snapshot')
+        .eq('cliente_id', CLIENTE.id).eq('mes', MES + '-01').maybeSingle();
+      var snapAds = (rp && rp.data && rp.data.snapshot && rp.data.snapshot.anuncios) || [];
+      if (Array.isArray(snapAds)) snapAds.forEach(function (a) {
+        if (!a || !a.ad_id) return;
+        if (!ANUNCIOS[a.ad_id]) ANUNCIOS[a.ad_id] = { nombre: a.nombre, conjunto: a.conjunto, campania: a.campania };
+        delMes.push(a);
+      });
+    }
+    var vistosP = {};
+    PRENDIDOS = delMes.filter(function (a) {
+      if (a.estado !== 'ACTIVE' || vistosP[a.ad_id]) return false;
+      vistosP[a.ad_id] = true; return true;
+    }).map(function (a) {
+      return { ad_id: String(a.ad_id), nombre: a.nombre, conjunto: a.conjunto, campania: a.campania };
     });
 
     CONVS = convs.map(function (c) { return mapConv(c, porConv[c.id] || []); });
@@ -1363,6 +1391,8 @@
   }
 
   // Ranking de anuncios por cantidad de consultas, con su conversión.
+  // Suma al final los anuncios prendidos del mes que todavía no trajeron
+  // consultas, con 0, para que se vea qué está corriendo sin resultado.
   function renderAds() {
     var cont = $('dbAds'); if (!cont) return;
     var m = {};
@@ -1374,14 +1404,23 @@
       if (c.estado === 'reservo') { m[k].reservas++; if (c.valor) m[k].valor += c.valor; }
     });
     var arr = Object.keys(m).map(function (k) { return m[k]; }).sort(function (a, b) { return b.consultas - a.consultas; });
+    var sinConsultas = PRENDIDOS.filter(function (a) { return !m[a.ad_id]; }).map(function (a) {
+      var nom = a.nombre || a.campania || 'Anuncio';
+      var jer = [a.campania, a.conjunto, a.nombre].filter(Boolean).join(' › ') || nom;
+      return { nombre: nom, jer: jer, consultas: 0, reservas: 0, valor: 0, prendido: true };
+    }).sort(function (a, b) { return a.nombre.localeCompare(b.nombre, 'es'); });
+    arr = arr.concat(sinConsultas);
     if (!arr.length) { cont.innerHTML = '<p class="db-vacio">Todavía no entraron consultas desde anuncios este mes.</p>'; return; }
     var max = arr[0].consultas || 1;
-    cont.innerHTML = arr.slice(0, 8).map(function (a) {
+    cont.innerHTML = arr.map(function (a) {
       var conv = a.consultas ? Math.round(a.reservas / a.consultas * 100) : 0;
-      return '<div class="db-ad">' +
+      var meta = a.prendido
+        ? 'Prendido · todavía sin consultas este mes'
+        : a.reservas + ' reserva' + (a.reservas === 1 ? '' : 's') + ' · ' + conv + '% conversión · ' + plata(a.valor);
+      return '<div class="db-ad' + (a.prendido ? ' db-ad-cero' : '') + '">' +
         '<div class="db-ad-top"><span class="db-ad-nom" title="' + esc(a.jer) + '">' + esc(a.nombre) + '</span><span class="db-ad-n">' + a.consultas + '</span></div>' +
-        '<div class="db-ad-bar"><div class="db-ad-fill" style="width:' + (a.consultas / max * 100) + '%"></div></div>' +
-        '<div class="db-ad-meta">' + a.reservas + ' reserva' + (a.reservas === 1 ? '' : 's') + ' · ' + conv + '% conversión · ' + plata(a.valor) + '</div>' +
+        '<div class="db-ad-bar">' + (a.consultas ? '<div class="db-ad-fill" style="width:' + (a.consultas / max * 100) + '%"></div>' : '') + '</div>' +
+        '<div class="db-ad-meta">' + meta + '</div>' +
         '</div>';
     }).join('');
   }
