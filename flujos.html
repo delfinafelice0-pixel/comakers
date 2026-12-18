@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Flujos · CoMakers</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23D3FF99'/%3E%3Cpath d='M20.8 9.6A8 8 0 1 0 20.8 20.4' fill='none' stroke='%23FF82FF' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='25.4' cy='25.4' r='3' fill='%23FF82FF'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32">
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -130,6 +131,9 @@
   /* Logo de texto (fijo, no depende de la paleta de esta página): "Co" teal, "Makers" naranja. */
   .brand-name .co { color: #3D8078; }
   .brand-name .mk { color: #FFB040; }
+  /* Logo final (logo/): acá la barra es clara: versión verde. */
+  .brand-name .logo-img { height: 40px; width: auto; display: block; }
+  .puerta-caja .brand-name .logo-img { height: 56px; }
   .brand-sub {
     font-size: 11px; color: var(--ink-mute); letter-spacing: 0.08em;
     text-transform: uppercase; margin-top: 6px;
@@ -454,7 +458,7 @@
      tablas y flechas— pero conviene tenerlo presente. -->
 <div class="puerta" id="puerta" style="display:none">
   <div class="puerta-caja">
-    <div class="brand-name"><span class="co">Co</span><span class="mk">Makers</span></div>
+    <div class="brand-name"><img src="logo/comakers-verde-rosa.svg" alt="CoMakers" class="logo-img"></div>
     <h2>Esta parte es de las socias</h2>
     <p>Acá está el mapa de cómo se conectan los tres paneles: la plata, los
        clientes y los permisos. Tu panel de trabajo está del otro lado.</p>
@@ -469,7 +473,7 @@
   <!-- ═══════════ SIDEBAR ═══════════ -->
   <aside class="sidebar" id="sidebar">
     <div class="brand">
-      <div class="brand-name"><span class="co">Co</span><span class="mk">Makers</span></div>
+      <div class="brand-name"><img src="logo/comakers-verde-rosa.svg" alt="CoMakers" class="logo-img"></div>
       <div class="brand-sub">Mapa de flujos</div>
     </div>
 

@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="facebook-domain-verification" content="y2wkiiux1g48bbqsc8tu6i8kx0ewf8" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>CoMakers · Agencia de marketing en Tandil</title>
 <meta name="description" content="Le ponemos cabeza, cámara y data a tu marca. Agencia de marketing digital para pymes y marcas. Desde Tandil, para todo el país.">
 <!-- Open Graph (WhatsApp, Facebook, LinkedIn, Telegram) -->
@@ -12,8 +15,8 @@
 <meta property="og:title" content="CoMakers · Agencia de marketing en Tandil">
 <meta property="og:description" content="Le ponemos cabeza, cámara y data a tu marca. Marketing digital para pymes y marcas.">
 <meta property="og:url" content="https://comakers.com.ar/">
-<meta property="og:image" content="https://comakers.com.ar/og-comakers-2026.png">
-<meta property="og:image:secure_url" content="https://comakers.com.ar/og-comakers-2026.png">
+<meta property="og:image" content="https://comakers.com.ar/og-comakers-logo.png">
+<meta property="og:image:secure_url" content="https://comakers.com.ar/og-comakers-logo.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -23,7 +26,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="CoMakers · Agencia de marketing en Tandil">
 <meta name="twitter:description" content="Le ponemos cabeza, cámara y data a tu marca. Marketing digital para pymes y marcas.">
-<meta name="twitter:image" content="https://comakers.com.ar/og-comakers-2026.png">
+<meta name="twitter:image" content="https://comakers.com.ar/og-comakers-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500;1,600;1,700&display=swap" rel="stylesheet">
@@ -186,6 +189,7 @@
   .ch-info{display:flex;align-items:center;gap:22px;padding:0 32px 24px;flex-wrap:wrap;}
   .ch-avatar{flex:0 0 auto;width:118px;height:118px;border-radius:50%;background:var(--cream);border:1.5px solid var(--line);margin-top:-46px;display:flex;align-items:center;justify-content:center;position:relative;z-index:2;box-shadow:0 0 0 5px var(--white);}
   .ch-avatar .logo{font-size:17px;}
+  .ch-avatar .ch-iso{height:62%;width:auto;display:block;}
   .ch-meta{flex:1 1 260px;padding-top:16px;}
   .ch-name{font-family:var(--font);font-weight:700;font-size:30px;letter-spacing:-.02em;line-height:1.1;display:flex;align-items:center;gap:8px;}
   .ch-name svg{width:20px;height:20px;fill:var(--orange);}
@@ -263,6 +267,7 @@
   .dash .dh{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.18);padding-bottom:14px;margin-bottom:18px;}
   .dash .dh .dlogo{font-family:var(--font);font-weight:800;font-size:17px;letter-spacing:-.02em;color:var(--white);}
   .dash .dh .dlogo .mk{color:var(--orange);}
+  .dash .dh .dlogo .logo-img{height:36px;width:auto;display:block;}
   .dash .dh .pill{font-size:11px;color:rgba(255,255,255,.92);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 10px;}
   .panel-sec .wrap > *{min-width:0;}
   .stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
@@ -335,6 +340,9 @@
   .logo{display:inline-flex;align-items:center;flex:0 0 auto;font-weight:800;font-size:22px;line-height:1;color:var(--teal);letter-spacing:-.02em;}
   .logo .co{color:var(--teal);}
   .logo .mk{color:var(--orange);}
+  /* Logo final (logo/): en el nav la versión verde con letras rosas, en el footer (fondo verde) la rosa. */
+  .logo .logo-img{height:46px;width:auto;display:block;}
+  .foot-logo .logo-img{height:76px;width:auto;display:block;}
   .navlinks{display:flex;align-items:center;gap:12px;}
   .navpill{display:flex;align-items:center;gap:2px;padding:4px;background:rgba(255,255,255,.72);border:1.5px solid var(--line);border-radius:999px;}
   .navpill a{padding:8px 18px;border-radius:999px;font-weight:500;font-size:14.5px;line-height:1.2;color:var(--ink-soft);transition:background .2s,color .2s;}
@@ -378,7 +386,7 @@
 
 <!-- ===== NAV ===== -->
 <nav>
-  <a href="index.html" class="logo" aria-label="CoMakers inicio"><span class="co">Co</span><span class="mk">Makers</span></a>
+  <a href="index.html" class="logo" aria-label="CoMakers inicio"><img src="logo/comakers-verde-rosa.svg" alt="" class="logo-img"></a>
   <div class="navlinks" id="navlinks">
     <div class="navpill">
       <a href="index.html" class="active" aria-current="page">Inicio</a>
@@ -479,7 +487,7 @@
         <span class="bt">cabeza, cámara <em>y data.</em></span>
       </div>
       <div class="ch-info">
-        <div class="ch-avatar"><span class="logo"><span class="co">Co</span><span class="mk">Makers</span></span></div>
+        <div class="ch-avatar"><img src="logo/comakers-isotipo.svg" alt="CoMakers" class="ch-iso"></div>
         <div class="ch-meta">
           <div class="ch-name">CoMakers <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4C55 38 62 45 96 50C62 55 55 62 50 96C45 62 38 55 4 50C38 45 45 38 50 4Z"/></svg></div>
           <div class="ch-handle"><b>@co.makers_</b> · 4 videos · Tandil</div>
@@ -592,7 +600,7 @@
     </div>
     <div class="dash reveal d2 tilt-dash">
       <div class="dh">
-        <span class="dlogo"><span class="co">Co</span><span class="mk">Makers</span></span>
+        <span class="dlogo"><img src="logo/comakers-rosa-verde.svg" alt="CoMakers" class="logo-img"></span>
         <span class="pill">Panel · tu marca</span>
       </div>
       <div class="stat-grid">
@@ -639,7 +647,7 @@
 <footer>
   <div class="foot-grid">
     <div>
-      <div class="foot-logo"><span class="co">Co</span><span class="mk">Makers</span></div>
+      <div class="foot-logo"><img src="logo/comakers-rosa-verde.svg" alt="CoMakers" class="logo-img"></div>
       <div class="foot-meta">Agencia de marketing digital · Tandil, Buenos Aires</div>
       <div class="foot-meta">© 2026 CoMakers. Hecho en Tandil.</div>
       <div class="foot-legal">Delfina Felice · CUIT 27-39162785-7<br>Quirno Costa 649, B6550 Bolívar, Buenos Aires, Argentina · <a href="privacidad.html">Privacidad</a></div>

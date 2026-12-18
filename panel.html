@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Reportes · CoMakers</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23D3FF99'/%3E%3Cpath d='M20.8 9.6A8 8 0 1 0 20.8 20.4' fill='none' stroke='%23FF82FF' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='25.4' cy='25.4' r='3' fill='%23FF82FF'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet">
@@ -90,6 +91,10 @@
   /* Logo de texto: "Co" teal y "Makers" naranja; en la barra oscura "Co" va en blanco. */
   .brand-name .co { color: var(--primary); }
   .brand-name .mk { color: var(--accent); }
+  /* Logo final (logo/): en la barra oscura la versión rosa; en fondos claros la verde. */
+  .brand-name .logo-img { height: 40px; width: auto; display: block; }
+  .puerta-caja .brand-name .logo-img { height: 56px; }
+  .pdf-encabezado .brand-name .logo-img { height: 44px; }
   .sidebar .brand-name .co { color: #fff; }
 
   /* El cliente se elige en una caja, como en el CRM. Con un solo
@@ -657,7 +662,7 @@
       <span class="app-switch-btn on" aria-current="page">Panel</span>
     </div>
     <div class="brand">
-      <div class="brand-name"><span class="co">Co</span><span class="mk">Makers</span></div>
+      <div class="brand-name"><img src="logo/comakers-rosa-verde.svg" alt="CoMakers" class="logo-img"></div>
     </div>
 
     <label class="cliente-caja" id="clienteCaja"></label>
@@ -2138,7 +2143,7 @@
 
     const [y, mm] = MES.split('-');
     let html = '<div class="pdf-encabezado solo-pdf">' +
-      '<div class="brand-name"><span class="co">Co</span><span class="mk">Makers</span></div>' +
+      '<div class="brand-name"><img src="logo/comakers-verde-rosa.svg" alt="CoMakers" class="logo-img"></div>' +
       '<div class="pdf-tipo">' + (enCurso ? 'Reporte parcial' : 'Reporte mensual') + '</div></div>' +
       '<div class="cabecera"><div>' +
       '<h1>Reporte de <em>' + esc(MESES_ES[parseInt(mm, 10) - 1]) + '</em> ' + esc(y) + '</h1>' +

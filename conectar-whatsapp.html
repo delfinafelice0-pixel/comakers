@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32">
 <title>Conectar WhatsApp · CoMakers</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -59,6 +61,7 @@
   .marca{font-family:var(--font);font-weight:800;font-size:22px;letter-spacing:-.02em;line-height:1;margin-bottom:4px}
   .marca .co{color:var(--primary)}
   .marca .mk{color:var(--accent)}
+  .marca .logo-img{height:52px;width:auto;display:block}
   h1{font-size:21px;font-weight:600;letter-spacing:-.02em;margin:16px 0 6px}
   p.sub{color:var(--text-soft);font-size:14px;line-height:1.5;margin:0 0 20px}
   label{display:block;font-size:11px;font-weight:600;color:var(--text-soft);margin:14px 0 6px;text-transform:uppercase;letter-spacing:.06em}
@@ -93,7 +96,7 @@
 </head>
 <body>
 <div class="card">
-  <div class="marca"><span class="co">Co</span><span class="mk">Makers</span></div>
+  <div class="marca"><img src="logo/comakers-verde-rosa.svg" alt="CoMakers" class="logo-img"></div>
 
   <!-- LOGIN -->
   <div id="vistaLogin">
