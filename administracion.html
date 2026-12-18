@@ -2427,6 +2427,16 @@
   .cu-caja { background: var(--bg); }
   .cu-total { background: var(--surface-2); }
   .cu-principal { border-color: var(--border-strong); }
+  .cu-segun {
+    margin-top: 12px; padding: 12px 14px; border-radius: var(--radius-lg);
+    border: 1px dashed var(--border-strong); font-size: 13px;
+  }
+  .cu-segun-fila { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .cu-segun-fila b { font-size: 20px; font-weight: 500; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .cu-segun-dif { margin-top: 4px; font-size: 12.5px; }
+  .cu-segun-det { margin-top: 6px; font-size: 11px; color: var(--text-soft); line-height: 1.5; }
+  .cu-ok  { color: var(--success-text); }
+  .cu-mal { color: var(--danger-text); }
   .cu-inp {
     width: 100%; margin-top: 7px; border: 1px solid var(--border); border-radius: 8px;
     padding: 7px 9px; font-family: var(--font); font-size: 18px; color: var(--text);
@@ -11734,6 +11744,46 @@
       '/' + String(d.getFullYear()).slice(2);
   }
 
+  // Lo que tendrían que tener entre las tres cuentas según lo cargado en
+  // el panel, desde el primer registro y sin el filtro de período. Cuenta
+  // la plata que se movió de verdad:
+  //   + ingresos (un cobro entra recién cuando se marca cobrado)
+  //   − egresos, salvo los de "Colaboradoras": esos son lo que se les
+  //     debe; lo que sale del banco es la quincena que se les paga
+  //   − pagos a personas (quincenas de socias y colaboradoras)
+  //   − gastos del fondo
+  // Solo hasta hoy: lo que tiene fecha futura todavía no se movió.
+  function saldoSegunPanel() {
+    const hoy = hoyISO();
+    const hasta = f => !f || String(f).slice(0, 10) <= hoy;
+    const suma = (l, f) => l.reduce((a, x) => a + (f(x) ? Number(x.monto || 0) : 0), 0);
+    const ingresos = suma(MOVIMIENTOS, m => m.tipo === 'ingreso' && hasta(m.fecha));
+    const egresos  = suma(MOVIMIENTOS, m => m.tipo === 'egreso' && m.categoria !== 'Colaboradoras' && hasta(m.fecha));
+    const pagos    = suma(PAGOS_PERSONA || [], x => hasta(x.fecha || x.periodo));
+    const gastos   = suma(GASTOS || [], g => hasta(g.fecha));
+    return { ingresos: ingresos, egresos: egresos, pagos: pagos, gastos: gastos,
+             total: ingresos - egresos - pagos - gastos };
+  }
+
+  function lineaSegunPanel(totalBanco) {
+    const sp = saldoSegunPanel();
+    const cargado = CUENTAS.some(c => c.actualizado_en);
+    const dif = totalBanco - sp.total;
+    const difTxt = !cargado ? ''
+      : Math.abs(dif) < 1 ? '<span class="cu-ok">Coincide con lo que cargaste del banco.</span>'
+      : '<span class="' + (dif < 0 ? 'cu-mal' : 'cu-ok') + '">En el banco hay ' + esc(plata(Math.abs(dif))) +
+        (dif < 0 ? ' menos' : ' más') + ' que esto.</span>';
+    return '<div class="cu-segun">' +
+      '<div class="cu-segun-fila"><span>Según lo cargado en el panel deberían tener</span>' +
+        '<b class="' + (sp.total < 0 ? 'cu-mal' : '') + '">' + esc(plata(sp.total)) + '</b></div>' +
+      (difTxt ? '<div class="cu-segun-dif">' + difTxt + '</div>' : '') +
+      '<div class="cu-segun-det">Todo lo cargado hasta hoy, sin importar el período: entró ' + esc(plata(sp.ingresos)) +
+        ' cobrado; salieron ' + esc(plata(sp.pagos)) + ' en pagos a personas, ' + esc(plata(sp.egresos)) +
+        ' en otros egresos y ' + esc(plata(sp.gastos)) + ' en gastos del fondo. ' +
+        'Los trabajos de colaboradoras cuentan cuando se les paga la quincena.</div>' +
+    '</div>';
+  }
+
   function vistaCuentas() {
     if (FALTA_CUENTAS) {
       return '<div class="res-falta">Falta correr <code>claude_migracion-interno-saldo-cuentas.sql</code> en Supabase. ' +
@@ -11780,6 +11830,7 @@
             ? 'Lo que hay en cada cuenta de CoMakers. Lo de Lari y Delfi sale de la cuenta de Marti.'
             : 'Lo que hay en cada cuenta de CoMakers. Se actualiza a mano con lo que muestra el banco.')) + '</div>' +
       '<div class="kpis cu-kpis">' + CUENTAS.map(caja).join('') + cajaTotal + '</div>' +
+      lineaSegunPanel(total) +
     '</div>';
   }
 
