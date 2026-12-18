@@ -2426,6 +2426,7 @@
   .cu-kpis { margin-bottom: 0; }
   .cu-caja { background: var(--bg); }
   .cu-total { background: var(--surface-2); }
+  .cu-principal { border-color: var(--border-strong); }
   .cu-inp {
     width: 100%; margin-top: 7px; border: 1px solid var(--border); border-radius: 8px;
     padding: 7px 9px; font-family: var(--font); font-size: 18px; color: var(--text);
@@ -11711,6 +11712,13 @@
   // Delfi) y el total. El saldo se carga a mano con "Actualizar saldos":
   // los movimientos no guardan de qué cuenta salen, así que no hay de
   // dónde calcularlo. Cada cuenta muestra cuándo se actualizó.
+  //
+  // La cuenta de Marti es la principal: ahí se carga el saldo entero, y
+  // lo que se pone en Lari o Delfi sale de ahí. Si Lari pasa de $10.000 a
+  // $15.000, a Marti se le descuentan $5.000; si Lari baja, esa diferencia
+  // vuelve a Marti. Así el total no cambia por mover plata entre cuentas.
+  const CU_PRINCIPAL = 'marti';
+
   async function recargarCuentas() {
     const r = await SB.from('cuenta_banco').select('*').order('orden');
     if (r.error) { FALTA_CUENTAS = faltaDeVerdad(r.error); CUENTAS = []; return; }
@@ -11734,15 +11742,21 @@
     if (!CUENTAS.length) return '';
 
     const total = CUENTAS.reduce((a, c) => a + Number(c.saldo || 0), 0);
+    const hayPrincipal = CUENTAS.some(c => c.clave === CU_PRINCIPAL);
     const caja = c => {
       const v = Number(c.saldo || 0);
-      return '<div class="kpi cu-caja' + (v < 0 ? ' rojo' : '') + '">' +
-        '<div class="k-lbl">' + esc(c.nombre) + '</div>' +
+      const principal = hayPrincipal && c.clave === CU_PRINCIPAL;
+      const valor = c.actualizado_en || principal ? String(Number(c.saldo || 0)) : '';
+      const sub = CU_EDIT && principal
+        ? '<span id="cuQueda">' + textoQueda(v) + '</span>'
+        : (c.actualizado_en ? 'Actualizado el ' + esc(fechaLocal(c.actualizado_en)) : 'Sin cargar todavía');
+      return '<div class="kpi cu-caja' + (principal ? ' cu-principal' : '') + (v < 0 ? ' rojo' : '') + '">' +
+        '<div class="k-lbl">' + esc(c.nombre) + (principal ? ' · principal' : '') + '</div>' +
         (CU_EDIT
-          ? '<input type="number" class="cu-inp" data-cuclave="' + esc(c.clave) + '" value="' +
-              esc(c.actualizado_en ? String(c.saldo) : '') + '" placeholder="Saldo ($)" inputmode="decimal">'
+          ? '<input type="number" class="cu-inp" data-cuclave="' + esc(c.clave) + '" data-cuorig="' + esc(valor) +
+              '" value="' + esc(valor) + '" placeholder="Saldo ($)" inputmode="decimal">'
           : '<div class="k-val">' + esc(plata(v)) + '</div>') +
-        '<div class="k-sub">' + (c.actualizado_en ? 'Actualizado el ' + esc(fechaLocal(c.actualizado_en)) : 'Sin cargar todavía') + '</div>' +
+        '<div class="k-sub">' + sub + '</div>' +
       '</div>';
     };
     const cajaTotal = '<div class="kpi cu-caja cu-total' + (total < 0 ? ' rojo' : '') + '">' +
@@ -11759,34 +11773,89 @@
     return '<div class="res-card cu-card">' +
       '<div class="cu-cab"><h4>Plata en las cuentas</h4><div class="cu-acc">' + botones + '</div></div>' +
       '<div class="res-sub">' + (CU_EDIT
-        ? 'Poné lo que hay hoy en cada cuenta y tocá Guardar.'
-        : 'Lo que hay en cada cuenta de CoMakers. Se actualiza a mano con lo que muestra el banco.') + '</div>' +
+        ? (hayPrincipal
+            ? 'Cargá el saldo entero en Marti. Lo que pongas en Lari o Delfi se descuenta de Marti; si lo bajás, vuelve a Marti.'
+            : 'Poné lo que hay hoy en cada cuenta y tocá Guardar.')
+        : (hayPrincipal
+            ? 'Lo que hay en cada cuenta de CoMakers. Lo de Lari y Delfi sale de la cuenta de Marti.'
+            : 'Lo que hay en cada cuenta de CoMakers. Se actualiza a mano con lo que muestra el banco.')) + '</div>' +
       '<div class="kpis cu-kpis">' + CUENTAS.map(caja).join('') + cajaTotal + '</div>' +
     '</div>';
   }
 
+  // Lo que va a quedar en Marti según lo escrito en el formulario: lo que
+  // dice su casilla, menos lo que se sumó a las otras cuentas.
+  function textoQueda(v) {
+    return 'Queda en <b>' + esc(plata(v)) + '</b>';
+  }
+  function leerFormCuentas() {
+    return Array.from(document.querySelectorAll('#modPlata .cu-inp')).map(inp => ({
+      clave: inp.dataset.cuclave,
+      orig: inp.dataset.cuorig === '' ? null : Number(inp.dataset.cuorig),
+      txt: inp.value.trim(),
+      val: inp.value.trim() === '' ? null : Number(inp.value),
+      inp: inp
+    }));
+  }
+  function pintarQueda() {
+    const el = $('#cuQueda');
+    if (!el) return;
+    const f = leerFormCuentas();
+    const pr = f.find(x => x.clave === CU_PRINCIPAL);
+    if (!pr) return;
+    let base = pr.val === null || isNaN(pr.val) ? (pr.orig || 0) : pr.val;
+    f.forEach(x => {
+      if (x.clave === CU_PRINCIPAL || x.val === null || isNaN(x.val)) return;
+      base -= x.val - (x.orig || 0);
+    });
+    el.innerHTML = textoQueda(base);
+    el.parentNode.parentNode.classList.toggle('rojo', base < 0);
+  }
+
   async function guardarCuentas() {
-    const inps = Array.from(document.querySelectorAll('#modPlata .cu-inp'));
-    const cambios = [];
-    for (const inp of inps) {
-      const c = CUENTAS.find(x => x.clave === inp.dataset.cuclave);
-      if (!c) continue;
-      if (inp.value.trim() === '') continue;            // vacío: no se toca
-      const v = Number(inp.value);
-      if (isNaN(v)) { toast('Ese saldo no es un número', 'warn'); inp.focus(); return; }
-      if (Number(c.saldo) !== v || !c.actualizado_en) cambios.push({ clave: c.clave, saldo: v });
+    const f = leerFormCuentas();
+    for (const x of f) {
+      if (x.txt !== '' && isNaN(x.val)) { toast('Ese saldo no es un número', 'warn'); x.inp.focus(); return; }
     }
+    // Se lee de nuevo la base antes de calcular: si otra socia tocó un
+    // saldo mientras tenías el formulario abierto, se parte de lo real.
+    await recargarCuentas();
+    const actual = {}; CUENTAS.forEach(c => { actual[c.clave] = c; });
+    const hayPrincipal = !!actual[CU_PRINCIPAL];
+
+    // Qué casillas tocaste: las que difieren de lo que mostraban al abrir.
+    const tocadas = f.filter(x => x.txt !== '' && x.val !== x.orig && actual[x.clave]);
+    const nuevo = {};
+    let aDescontar = 0;
+    tocadas.forEach(x => {
+      if (hayPrincipal && x.clave === CU_PRINCIPAL) return;
+      nuevo[x.clave] = x.val;
+      aDescontar += x.val - Number(actual[x.clave].saldo || 0);
+    });
+    if (hayPrincipal) {
+      const pr = tocadas.find(x => x.clave === CU_PRINCIPAL);
+      const base = pr ? pr.val : Number(actual[CU_PRINCIPAL].saldo || 0);
+      const final = base - aDescontar;
+      if (pr || aDescontar !== 0) nuevo[CU_PRINCIPAL] = final;
+    }
+
+    const claves = Object.keys(nuevo);
     const ahora = new Date().toISOString();
-    for (const ch of cambios) {
+    for (const k of claves) {
       const { error } = await SB.from('cuenta_banco')
-        .update({ saldo: ch.saldo, actualizado_en: ahora }).eq('clave', ch.clave);
-      if (error) { toast('No se pudo guardar: ' + error.message, 'warn'); return; }
+        .update({ saldo: nuevo[k], actualizado_en: ahora }).eq('clave', k);
+      if (error) {
+        toast('No se pudo guardar: ' + error.message, 'warn');
+        await recargarCuentas(); renderPlata();
+        return;
+      }
     }
     CU_EDIT = false;
     await recargarCuentas();
-    toast(cambios.length ? 'Saldos guardados' : 'No cambió ningún saldo', 'ok');
+    toast(claves.length ? 'Saldos guardados' : 'No cambió ningún saldo', 'ok');
     renderPlata();
   }
+
 
   // Gráfico dibujado a mano en SVG: doce meses, dos barras por mes.
   // Sin librerías: son cuatro cuentas y no vale traer 90 KB para esto.
@@ -13268,6 +13337,11 @@
 
     const mv = e.target.closest('[data-mvabrir]');
     if (mv) { abrirMov(MOVIMIENTOS.find(x => x.id === mv.dataset.mvabrir)); return; }
+  });
+
+  // Mientras escribís, la cuenta de Marti muestra con cuánto va a quedar.
+  on('#modPlata', 'input', e => {
+    if (e.target.classList && e.target.classList.contains('cu-inp')) pintarQueda();
   });
 
   // Enter en un saldo guarda; Escape cancela.
