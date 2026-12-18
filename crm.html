@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32">
 <title>CRM · Consultas de WhatsApp — CoMakers</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -137,6 +139,9 @@
   /* Logo de texto: "Co" teal y "Makers" naranja; en la barra oscura "Co" va en blanco. */
   .brand-name .co { color: var(--primary); }
   .brand-name .mk { color: var(--accent); }
+  /* Logo final (logo/): en la barra oscura la versión rosa; en fondos claros la verde. */
+  .brand-name .logo-img { height: 40px; width: auto; display: block; }
+  .puerta-caja .brand-name .logo-img { height: 56px; }
   .sidebar .brand-name .co { color: #fff; }
   .brand-sub { font-size: 11px; color: var(--text-soft); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 6px; }
 
@@ -495,7 +500,7 @@
       <a class="app-switch-btn" id="irPanel" href="#">Panel</a>
     </div>
     <div class="brand">
-      <div class="brand-name"><span class="co">Co</span><span class="mk">Makers</span></div>
+      <div class="brand-name"><img src="logo/comakers-rosa-verde.svg" alt="CoMakers" class="logo-img"></div>
       <div class="brand-sub">Panel de cliente</div>
     </div>
 

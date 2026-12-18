@@ -16,7 +16,7 @@
    eso borra el caché viejo y evita que el SW se quede "pegado".
    ═══════════════════════════════════════════════════════════════ */
 
-const VERSION = 'v4';
+const VERSION = 'v5';
 const CACHE = `comakers-${VERSION}`;
 
 // Lo mínimo para que la pantalla de respaldo se vea aunque no haya red.

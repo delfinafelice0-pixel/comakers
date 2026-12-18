@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>Servicios · CoMakers</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -107,6 +110,9 @@
   .logo{display:inline-flex;align-items:center;flex:0 0 auto;font-weight:800;font-size:22px;line-height:1;color:var(--teal);letter-spacing:-.02em;}
   .logo .co{color:var(--teal);}
   .logo .mk{color:var(--orange);}
+  /* Logo final (logo/): en el nav la versión verde con letras rosas, en el footer (fondo verde) la rosa. */
+  .logo .logo-img{height:46px;width:auto;display:block;}
+  .foot-logo .logo-img{height:76px;width:auto;display:block;}
   .navlinks{display:flex;align-items:center;gap:12px;}
   .navpill{display:flex;align-items:center;gap:2px;padding:4px;background:rgba(255,255,255,.72);border:1.5px solid var(--line);border-radius:999px;}
   .navpill a{padding:8px 18px;border-radius:999px;font-weight:500;font-size:14.5px;line-height:1.2;color:var(--ink-soft);transition:background .2s,color .2s;}
@@ -148,7 +154,7 @@
 <body>
 
 <nav>
-  <a href="index.html" class="logo" aria-label="CoMakers inicio"><span class="co">Co</span><span class="mk">Makers</span></a>
+  <a href="index.html" class="logo" aria-label="CoMakers inicio"><img src="logo/comakers-verde-rosa.svg" alt="" class="logo-img"></a>
   <div class="navlinks" id="navlinks">
     <div class="navpill">
       <a href="index.html">Inicio</a>
@@ -211,7 +217,7 @@
 <footer>
   <div class="foot-grid">
     <div>
-      <div class="foot-logo"><span class="co">Co</span><span class="mk">Makers</span></div>
+      <div class="foot-logo"><img src="logo/comakers-rosa-verde.svg" alt="CoMakers" class="logo-img"></div>
       <div class="foot-meta">Agencia de marketing digital · Tandil, Buenos Aires</div>
       <div class="foot-meta">© 2026 CoMakers. Hecho en Tandil.</div>
       <div class="foot-legal">Delfina Felice · CUIT 27-39162785-7<br>Quirno Costa 649, B6550 Bolívar, Buenos Aires, Argentina · <a href="privacidad.html">Privacidad</a></div>
