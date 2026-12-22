@@ -643,6 +643,70 @@
   }
 
   @media (prefers-reduced-motion: reduce) { .toast, .sidebar, .tapa-menu { transition: none; } }
+
+  /* ── Animaciones del reporte ─────────────────────────────────
+     El título se escribe solo, las tarjetas entran de a una, los
+     números cuentan hasta su valor y las barras se llenan cuando
+     aparecen en pantalla. Todo vive dentro de este @media: en el PDF
+     (print) y con "reducir movimiento" no corre nada y la página se
+     ve como siempre. Las clases las pone animarReporte() en el JS. */
+  @media screen and (prefers-reduced-motion: no-preference) {
+    @keyframes cm-entra   { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+    @keyframes cm-aparece { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes cm-pop     { 0% { opacity: 0; transform: scale(.85); } 70% { transform: scale(1.05); } 100% { opacity: 1; transform: none; } }
+    @keyframes cm-llena   { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+    @keyframes cm-cursor  { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @keyframes cm-latido  { 0% { box-shadow: 0 0 0 0 rgba(61,128,120,.45); } 70% { box-shadow: 0 0 0 7px rgba(61,128,120,0); } 100% { box-shadow: 0 0 0 0 rgba(61,128,120,0); } }
+
+    /* Lo que todavía no apareció en pantalla espera invisible. */
+    .cm-espera { opacity: 0; }
+    .cm-entra {
+      animation: cm-entra .6s cubic-bezier(.2,.7,.2,1) both;
+      animation-delay: calc(var(--i, 0) * 70ms);
+    }
+    .cm-entra .delta {
+      animation: cm-pop .45s cubic-bezier(.2,.7,.2,1) both;
+      animation-delay: calc(var(--i, 0) * 70ms + 900ms);
+    }
+    .cm-aparece { animation: cm-aparece .5s ease both; }
+    .cm-llena {
+      animation: cm-llena 1s cubic-bezier(.2,.7,.2,1) both;
+      animation-delay: calc(var(--i, 0) * 90ms + 150ms);
+    }
+    /* Mientras cuenta, los dígitos tienen todos el mismo ancho: así
+       el número no baila de costado. */
+    .cm-contando { font-variant-numeric: tabular-nums; }
+
+    /* El cursor del título que se escribe solo. */
+    .cm-cursor {
+      display: inline-block; width: 2px; height: .95em; margin-left: 2px;
+      background: currentColor; vertical-align: -0.1em;
+      animation: cm-cursor 1s steps(1) infinite;
+    }
+    .cm-cursor.cm-fuera { animation: none; opacity: 0; transition: opacity .4s; }
+
+    /* Las tarjetas se levantan un poco al pasar el mouse. */
+    .dest-card, .met { transition: transform .2s ease, box-shadow .2s ease; }
+    .dest-card:hover, .met:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(32,48,46,.08); }
+
+    /* Cambiar de solapa: el contenido aparece suave y la línea de
+       abajo se desliza hasta la solapa elegida. */
+    .pane.activa { animation: cm-aparece .35s ease both; }
+    .solapas.cm-con-linea { position: relative; }
+    .solapas.cm-con-linea .solapa.activa { border-bottom-color: transparent; }
+    .solapa-linea {
+      position: absolute; left: 0; bottom: 0; height: 2px; width: 0;
+      background: var(--primary); border-radius: 2px; pointer-events: none;
+      transition: transform .35s cubic-bezier(.2,.7,.2,1), width .35s cubic-bezier(.2,.7,.2,1);
+    }
+
+    /* Datos en vivo: un puntito que late adelante de "datos al…". */
+    .parcial::before {
+      content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--primary); margin-right: 6px; vertical-align: 1px;
+      animation: cm-latido 2s ease-out infinite;
+    }
+  }
 </style>
 </head>
 <body>
@@ -2041,6 +2105,192 @@
       '. No es del mes: Meta solo dice cómo está hoy.</p></section>';
   }
 
+  // ── Animaciones del reporte ─────────────────────────────────
+  //
+  //  El título "Reporte de septiembre 2026" se escribe solo, con un
+  //  cursor que titila. Después, cada bloque se anima recién cuando
+  //  aparece en pantalla: las tarjetas entran de a una, los números
+  //  cuentan desde 0 hasta su valor, la variación contra el mes
+  //  anterior salta al final y las barras se llenan.
+  //
+  //  Reglas para no romper nada:
+  //   · Solo cambia cómo aparece, nunca qué dice. Al terminar, cada
+  //     número vuelve a tener EXACTAMENTE el texto que puso fmt().
+  //   · Corre una vez por cliente y mes. Guardar una nota o editar un
+  //     bloque vuelve a dibujar el reporte, y eso no se anima de nuevo.
+  //   · Con "reducir movimiento" del sistema no corre nada.
+  //   · Antes de imprimir (Descargar PDF) se termina todo de golpe, y
+  //     el CSS de las animaciones es solo de pantalla.
+  const ANIM = { clave: '', obs: null, enCurso: [] };
+  const sinMovimiento = () =>
+    !window.matchMedia || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Termina todo lo que esté corriendo: números, títulos y esperas.
+  function terminarAnimaciones() {
+    ANIM.enCurso.splice(0).forEach(fin => fin());
+    document.querySelectorAll('.cm-espera').forEach(el => el.classList.remove('cm-espera'));
+  }
+  window.addEventListener('beforeprint', terminarAnimaciones);
+
+  // Escribe el texto de un elemento letra por letra, respetando lo que
+  // tenga adentro (el <em> del mes, el <small> de un subtítulo).
+  function escribir(el, msPorLetra, alTerminar) {
+    const nodos = [];
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    while (w.nextNode()) if (w.currentNode.nodeValue) nodos.push([w.currentNode, w.currentNode.nodeValue]);
+    if (!nodos.length) { if (alTerminar) alTerminar(); return; }
+    nodos.forEach(([n]) => { n.nodeValue = ''; });
+    const cursor = document.createElement('span');
+    cursor.className = 'cm-cursor';
+    cursor.setAttribute('aria-hidden', 'true');
+    let i = 0, j = 0, t = null, listo = false;
+    const fin = () => {
+      if (listo) return;
+      listo = true; clearTimeout(t);
+      nodos.forEach(([n, txt]) => { n.nodeValue = txt; });
+      cursor.classList.add('cm-fuera');
+      setTimeout(() => cursor.remove(), 450);
+      if (alTerminar) alTerminar();
+    };
+    ANIM.enCurso.push(fin);
+    const paso = () => {
+      if (listo) return;
+      const [n, txt] = nodos[i];
+      j++;
+      n.nodeValue = txt.slice(0, j);
+      n.parentNode.insertBefore(cursor, n.nextSibling);
+      if (j >= txt.length) { i++; j = 0; }
+      if (i >= nodos.length) { t = setTimeout(fin, 1300); return; }
+      t = setTimeout(paso, msPorLetra);
+    };
+    el.classList.remove('cm-espera');
+    paso();
+  }
+
+  // "$ 1.234.567", "12,5%", "38": cuenta desde 0 hasta ese número con el
+  // mismo formato. Si el texto no es un número simple, no lo toca.
+  const NUMERO = /^([^\d-]*?)(-?\d{1,3}(?:\.\d{3})*(?:,\d+)?|-?\d+(?:,\d+)?)(\s*%?)$/;
+  function contar(el, ms) {
+    if (el.children.length || el.classList.contains('vacio')) return;
+    const original = el.textContent;
+    const m = original.trim().match(NUMERO);
+    if (!m) return;
+    const decimales = (m[2].split(',')[1] || '').length;
+    const meta = parseFloat(m[2].replace(/\./g, '').replace(',', '.'));
+    if (!isFinite(meta) || meta === 0) return;
+    const formato = v => m[1] + v.toLocaleString('es-AR',
+      { minimumFractionDigits: decimales, maximumFractionDigits: decimales }) + m[3];
+    let listo = false, raf = null;
+    const fin = () => {
+      if (listo) return;
+      listo = true; cancelAnimationFrame(raf);
+      el.textContent = original;
+      el.classList.remove('cm-contando');
+    };
+    ANIM.enCurso.push(fin);
+    el.classList.add('cm-contando');
+    el.textContent = formato(0);
+    const t0 = performance.now();
+    const cuadro = ahora => {
+      if (listo) return;
+      const p = Math.min(1, (ahora - t0) / ms);
+      const e = 1 - Math.pow(1 - p, 3);   // arranca rápido y frena al llegar
+      el.textContent = formato(meta * e);
+      if (p < 1) raf = requestAnimationFrame(cuadro); else fin();
+    };
+    raf = requestAnimationFrame(cuadro);
+  }
+
+  // Un bloque que acaba de aparecer en pantalla.
+  function animarBloque(bloque) {
+    const tit = bloque.matches('.bloque') ? bloque.querySelector(':scope > h2') : null;
+    if (tit && tit.classList.contains('cm-espera')) escribir(tit, 28);
+
+    const tarjetas = bloque.querySelectorAll('.cm-espera.cm-tarjeta');
+    tarjetas.forEach((c, k) => {
+      const i = Math.min(k, 10);
+      c.style.setProperty('--i', i);
+      c.classList.remove('cm-espera');
+      c.classList.add('cm-entra');
+      // La clase se saca al terminar: si queda, la animación pisa el
+      // levantarse de la tarjeta al pasar el mouse.
+      setTimeout(() => { c.classList.remove('cm-entra'); c.style.removeProperty('--i'); }, i * 70 + 1500);
+      const val = c.querySelector('.val');
+      if (val) setTimeout(() => contar(val, 1100), i * 70 + 120);
+    });
+
+    bloque.querySelectorAll('.cm-espera.cm-barra').forEach((b, k) => {
+      b.style.setProperty('--i', Math.min(k, 10));
+      b.classList.remove('cm-espera');
+      b.classList.add('cm-llena');
+    });
+
+    bloque.querySelectorAll('.cm-espera').forEach(x => {
+      x.classList.remove('cm-espera');
+      x.classList.add('cm-aparece');
+    });
+  }
+
+  // La línea de las solapas se desliza hasta la elegida.
+  function moverLineaSolapa(main, elegida) {
+    const solapas = main.querySelector('.solapas.cm-con-linea');
+    if (!solapas) return;
+    const linea = solapas.querySelector('.solapa-linea');
+    const act = elegida || solapas.querySelector('.solapa.activa');
+    if (!linea || !act) return;
+    linea.style.width = act.offsetWidth + 'px';
+    linea.style.transform = 'translateX(' + act.offsetLeft + 'px)';
+  }
+
+  function animarReporte(main, clave) {
+    if (sinMovimiento()) return;
+
+    // La línea de las solapas va siempre (también al volver a dibujar).
+    const solapas = main.querySelector('.solapas');
+    if (solapas) {
+      solapas.classList.add('cm-con-linea');
+      const linea = document.createElement('span');
+      linea.className = 'solapa-linea';
+      solapas.appendChild(linea);
+      moverLineaSolapa(main);
+      solapas.querySelectorAll('[data-solapa]').forEach(b =>
+        b.addEventListener('click', () => moverLineaSolapa(main, b)));
+    }
+
+    // Lo demás, una sola vez por cliente y mes.
+    if (clave === ANIM.clave) return;
+    ANIM.clave = clave;
+    terminarAnimaciones();
+    if (ANIM.obs) ANIM.obs.disconnect();
+
+    const h1 = main.querySelector('.cabecera h1');
+    if (h1) escribir(h1, 38);
+
+    // Se marca todo lo que va a animarse y queda esperando a verse.
+    main.querySelectorAll('.dest-card, .met, .destacados li, .demo > div, .formatos tbody tr')
+      .forEach(c => c.classList.add('cm-espera', 'cm-tarjeta'));
+    main.querySelectorAll('.barra .seg, .demo-fila .riel span')
+      .forEach(b => b.classList.add('cm-espera', 'cm-barra'));
+    main.querySelectorAll('.bloque > h2').forEach(h => h.classList.add('cm-espera'));
+
+    const bloques = main.querySelectorAll('.destacadas-fila, .bloque');
+    if (!('IntersectionObserver' in window)) { bloques.forEach(animarBloque); return; }
+    ANIM.obs = new IntersectionObserver(entradas => {
+      entradas.forEach(e => {
+        if (!e.isIntersecting) return;
+        ANIM.obs.unobserve(e.target);
+        animarBloque(e.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
+    bloques.forEach(b => ANIM.obs.observe(b));
+    // Red de seguridad: lo marcado que no quedó dentro de un bloque
+    // observado se muestra ya, para que nada quede invisible.
+    main.querySelectorAll('.cm-espera').forEach(el => {
+      if (!el.closest('.destacadas-fila, .bloque')) el.classList.remove('cm-espera');
+    });
+  }
+  window.addEventListener('resize', () => { const m = $('#main'); if (m) moverLineaSolapa(m); });
+
   function renderReporte() {
     const r = reporteDe(MES);
     const main = $('#main');
@@ -2446,6 +2696,7 @@
     }
 
     main.innerHTML = html;
+    animarReporte(main, (CLIENTE ? CLIENTE.id : '') + '|' + MES);
 
     // ── Bloques: agregar, editar, borrar ───────────────────────
     async function guardarBloques(arr) {
