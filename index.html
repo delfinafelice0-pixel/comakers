@@ -1,168 +1,196 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-AR" class="no-js">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="facebook-domain-verification" content="y2wkiiux1g48bbqsc8tu6i8kx0ewf8" />
+<title>CoMakers · Agencia de marketing digital en Tandil</title>
+<meta name="description" content="Agencia de marketing digital en Tandil para pymes y marcas de todo el país. Estrategia, contenido y pauta en Meta y Google, con un panel propio para ver tus resultados cada mes.">
+<link rel="canonical" href="https://comakers.com.ar/">
+<meta name="theme-color" content="#3D8078">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<title>CoMakers · Agencia de marketing en Tandil</title>
-<meta name="description" content="Le ponemos cabeza, cámara y data a tu marca. Agencia de marketing digital para pymes y marcas. Desde Tandil, para todo el país.">
 <!-- Open Graph (WhatsApp, Facebook, LinkedIn, Telegram) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CoMakers">
-<meta property="og:title" content="CoMakers · Agencia de marketing en Tandil">
-<meta property="og:description" content="Le ponemos cabeza, cámara y data a tu marca. Marketing digital para pymes y marcas.">
+<meta property="og:title" content="CoMakers · Agencia de marketing digital en Tandil">
+<meta property="og:description" content="Le ponemos cabeza, cámara y data a tu marca. Estrategia, contenido y pauta para pymes y marcas.">
 <meta property="og:url" content="https://comakers.com.ar/">
 <meta property="og:image" content="https://comakers.com.ar/og-comakers-logo.png">
 <meta property="og:image:secure_url" content="https://comakers.com.ar/og-comakers-logo.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="CoMakers — agencia de marketing en Tandil">
+<meta property="og:image:alt" content="CoMakers, agencia de marketing en Tandil">
 <meta property="og:locale" content="es_AR">
 <!-- Twitter / X -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="CoMakers · Agencia de marketing en Tandil">
-<meta name="twitter:description" content="Le ponemos cabeza, cámara y data a tu marca. Marketing digital para pymes y marcas.">
+<meta name="twitter:title" content="CoMakers · Agencia de marketing digital en Tandil">
+<meta name="twitter:description" content="Le ponemos cabeza, cámara y data a tu marca. Estrategia, contenido y pauta para pymes y marcas.">
 <meta name="twitter:image" content="https://comakers.com.ar/og-comakers-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500;1,600;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sitio.css">
+<script>!function(h){h.className=h.className.replace("no-js","js");setTimeout(function(){if(!window.CM)h.className=h.className.replace("js","no-js")},3000)}(document.documentElement)</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"ProfessionalService",
+  "@id":"https://comakers.com.ar/#agencia",
+  "name":"CoMakers",
+  "description":"Agencia de marketing digital: estrategia, contenido y pauta en Meta y Google para pymes y marcas.",
+  "url":"https://comakers.com.ar/",
+  "logo":"https://comakers.com.ar/logo/comakers-verde-rosa.png",
+  "image":"https://comakers.com.ar/og-comakers-logo.png",
+  "email":"comakers.tan@gmail.com",
+  "telephone":"+54 9 249 420-9868",
+  "address":{"@type":"PostalAddress","addressLocality":"Tandil","addressRegion":"Buenos Aires","addressCountry":"AR"},
+  "areaServed":{"@type":"Country","name":"Argentina"},
+  "knowsAbout":["Marketing digital","Estrategia de contenido","Instagram","Meta Ads","Google Ads","Email marketing","Tienda Nube","Edición de video"],
+  "sameAs":["https://www.instagram.com/co.makers_/"]
+}
+</script>
 <style>
-  :root{
-    --orange:#FFB040;--pink:#FFD0FC;--teal:#3D8078;--teal-d:#2C625B;
-    --ink:#20302E;--ink-soft:#5F726F;--line:#E7E2E8;--cream:#FFF9F3;--white:#FFFFFF;
-    --on-orange:#3A2600;
-    --font:'Poppins',system-ui,-apple-system,sans-serif;
-    /* movimiento calmo */
-    --float-amp:3px;--float-dur:9s;--spark-op:.45;
-    --sec-y:150px;--sec-y-m:96px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0;}
-  html{scroll-behavior:smooth;}
-  body{font-family:var(--font);background:var(--cream) url("paper-bg.jpg") center top/cover fixed;color:var(--ink);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;position:relative;}
-  .paper-veil{position:fixed;inset:0;z-index:-1;background:rgba(255,249,243,.30);pointer-events:none;}
-  ::selection{background:var(--pink);color:var(--ink);}
-  a{color:inherit;text-decoration:none;}
-  img{max-width:100%;display:block;}
+  /* ================== HOME ================== */
+  em{font-style:italic;}
+  .sec-num{display:flex;align-items:flex-end;gap:18px;margin-bottom:40px;}
+  .sec-num .n{font-weight:700;font-size:clamp(72px,10vw,136px);line-height:.9;letter-spacing:-.04em;color:var(--teal);font-variant-numeric:tabular-nums;}
+  .sec-num .lbl{margin-bottom:10px;}
+  .h2{font-weight:700;font-size:clamp(32px,4.6vw,54px);line-height:1.05;letter-spacing:-.025em;}
+  .h2 em{color:var(--teal);}
 
-
-  /* ---------- buttons ---------- */
-  .btn{display:inline-flex;align-items:center;gap:8px;font-weight:500;font-size:15px;padding:14px 26px;border-radius:999px;transition:background .2s,color .2s,box-shadow .2s;cursor:pointer;will-change:transform;}
-  .btn-dark{background:var(--orange);color:var(--on-orange);font-weight:600;}
-  .btn-dark:hover{background:#F5A02C;}
-  .btn-ghost{border:1.5px solid var(--teal);color:var(--teal);}
-  .btn-ghost:hover{background:var(--teal);color:var(--white);}
-
-  /* ---------- layout helpers ---------- */
-  .wrap{max-width:1120px;margin:0 auto;padding:0 40px;}
-  .eyebrow{display:inline-block;background:var(--pink);color:var(--ink);font-family:var(--font);font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;line-height:1.4;padding:6px 14px;border-radius:999px;}
-  .h2{font-family:var(--font);font-weight:700;font-size:clamp(32px,5vw,54px);line-height:1.03;letter-spacing:-.025em;}
-  .h2 em{font-style:italic;color:var(--teal);}
-  .lead{font-size:18px;color:var(--ink-soft);}
-  section{position:relative;}
-
-  /* ---------- reveal ---------- */
-  .reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease-out,transform .7s ease-out;}
-  .reveal.in{opacity:1;transform:none;}
-  .reveal.d1{transition-delay:.08s;}.reveal.d2{transition-delay:.16s;}.reveal.d3{transition-delay:.24s;}
-
-  /* destello: un guiño sutil por zona como mucho, nunca sobre títulos */
-  .spark{position:absolute;z-index:1;pointer-events:none;color:var(--orange);opacity:var(--spark-op);animation:twinkle 6s ease-in-out infinite;}
+  /* destello */
+  .spark{position:absolute;z-index:1;pointer-events:none;color:var(--orange);opacity:.5;animation:twinkle 6s ease-in-out infinite;}
   .spark svg{display:block;width:100%;height:100%;fill:currentColor;}
-  @keyframes twinkle{0%,100%{transform:scale(.9);opacity:calc(var(--spark-op) * .7);}50%{transform:scale(1);opacity:var(--spark-op);}}
+  @keyframes twinkle{0%,100%{transform:scale(.85) rotate(0);opacity:.35;}50%{transform:scale(1) rotate(45deg);opacity:.6;}}
 
-  /* ---------- hero (limpio, pantalla completa) ---------- */
-  .hero{position:relative;max-width:1200px;margin:0 auto;padding:48px 40px 28px;min-height:calc(100svh - 68px);display:flex;flex-direction:column;}
-  .hero-main{flex:1;display:flex;flex-direction:column;justify-content:center;}
-  .hero .eyebrow{align-self:flex-start;margin-bottom:24px;}
-  .hero h1{font-family:var(--font);font-weight:700;font-size:clamp(38px,6vw,84px);line-height:1.04;letter-spacing:-.03em;max-width:16ch;}
-  .hero h1 em{font-style:italic;color:var(--teal);}
-  .hero h1 .mark{background:linear-gradient(transparent 60%,var(--orange) 60%);padding:0 .04em;}
-  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:48px;}
-  .hero-foot{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:20px;margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:13.5px;color:var(--ink-soft);}
+  /* ---------- hero ---------- */
+  .hero{position:relative;max-width:1240px;margin:0 auto;padding:32px 40px 24px;min-height:calc(100svh - var(--nav-h));display:flex;flex-direction:column;}
+  .hero-main{flex:1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:32px;align-items:center;}
+  .hero-copy{position:relative;z-index:2;}
+  .hero .eyebrow{margin-bottom:24px;display:inline-flex;align-items:center;gap:8px;}
+  .hero .eyebrow .st{width:12px;height:12px;fill:var(--teal);animation:spin 8s linear infinite;}
+  .hero h1{font-weight:700;font-size:clamp(40px,4.9vw,72px);line-height:1.04;letter-spacing:-.03em;max-width:16ch;}
+  .hero h1 em{color:var(--teal);}
+  .hero h1 .mark{position:relative;white-space:nowrap;padding:0 .04em;}
+  .hero h1 .mark::before{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.36em;background:var(--orange);z-index:-1;border-radius:4px;transform-origin:0 50%;transform:scaleX(0);transition:transform .9s var(--ease-out) 1.05s;}
+  .hero h1.in .mark::before,.no-js .hero h1 .mark::before,body.rm .hero h1 .mark::before{transform:none;}
+  .hero-sub{margin-top:26px;font-size:clamp(17px,1.5vw,19px);line-height:1.6;color:var(--ink-soft);max-width:46ch;}
+  .hero-sub b{color:var(--ink);font-weight:600;}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px;}
+  .hero-foot{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:20px;margin-top:36px;padding-top:18px;border-top:1px solid var(--line);font-size:13.5px;color:var(--ink-soft);}
   .hero-foot .r{text-align:right;}
   .hero-foot b{color:var(--ink);font-weight:600;}
-  /* indicador de scroll */
   .scroll-cue{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--ink);}
-  .scroll-cue .mouse{width:28px;height:44px;border:1.5px solid var(--teal);border-radius:999px;background:rgba(255,255,255,.6);position:relative;}
+  .scroll-cue .mouse{width:28px;height:44px;border:1.5px solid var(--teal);border-radius:999px;background:rgba(255,255,255,.6);position:relative;transition:background .2s;}
   .scroll-cue .mouse::after{content:"";position:absolute;left:50%;top:8px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--orange);animation:cue 1.8s cubic-bezier(.6,0,.4,1) infinite;}
   .scroll-cue .lbl{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;line-height:1;color:var(--ink-soft);}
   .scroll-cue:hover .mouse{background:var(--pink);}
   @keyframes cue{0%{transform:translateY(0);opacity:0;}20%{opacity:1;}70%{transform:translateY(17px);opacity:1;}100%{transform:translateY(20px);opacity:0;}}
-  body.rm .scroll-cue .mouse::after{animation:none;opacity:1;}
-  #despues-hero{scroll-margin-top:68px;}
+
+  /* collage del hero: dos videos reales + etiquetas, con parallax suave */
+  .hero-art{position:relative;height:min(600px,68vh);min-height:440px;}
+  .hero-art .layer{position:absolute;inset:0;transition:transform .9s var(--ease-out);will-change:transform;}
+  .phone{position:absolute;width:min(230px,46%);aspect-ratio:9/16;border-radius:26px;overflow:hidden;background:#13201e;border:6px solid var(--white);box-shadow:0 30px 60px -28px rgba(32,48,46,.55),8px 10px 0 rgba(32,48,46,.10);}
+  .phone img{width:100%;height:100%;object-fit:cover;}
+  .phone .tag{position:absolute;left:10px;bottom:10px;right:10px;display:flex;align-items:center;gap:8px;background:rgba(32,48,46,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:var(--white);font-size:12px;font-weight:600;padding:8px 10px;border-radius:12px;line-height:1.25;}
+  .phone .tag i{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:var(--orange);display:flex;align-items:center;justify-content:center;}
+  .phone .tag i svg{width:10px;height:10px;fill:var(--on-orange);margin-left:2px;}
+  .phone.p1{left:6%;top:6%;transform:rotate(-7deg);animation:bob 7s ease-in-out infinite;}
+  .phone.p2{right:4%;top:22%;transform:rotate(6deg);animation:bob 8s ease-in-out -3s infinite;}
+  @keyframes bob{0%,100%{translate:0 0;}50%{translate:0 -10px;}}
+  .chip{position:absolute;z-index:3;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;font-weight:600;font-size:14.5px;box-shadow:0 14px 30px -16px rgba(32,48,46,.5);white-space:nowrap;animation:bob 6s ease-in-out infinite;}
+  .chip svg{width:16px;height:16px;}
+  .chip.c1{left:-2%;top:58%;background:var(--orange);color:var(--on-orange);animation-delay:-1s;}
+  .chip.c2{right:30%;top:2%;background:var(--pink);color:var(--ink);animation-delay:-2.5s;}
+  .chip.c3{right:-2%;bottom:6%;background:var(--teal);color:var(--white);animation-delay:-4s;}
+  .sticker{position:absolute;z-index:4;left:40%;bottom:0;width:104px;height:104px;border-radius:50%;background:var(--cream);border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;box-shadow:0 16px 30px -18px rgba(32,48,46,.5);}
+  .sticker img{width:46%;height:auto;}
+  .sticker svg.ring{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);animation:spin 18s linear infinite;}
+  .sticker svg.ring text{font:600 10.5px var(--font);letter-spacing:.18em;fill:var(--teal-d);text-transform:uppercase;}
+  .hero-art .spark{width:26px;height:26px;}
+
+  @media(max-width:1000px){
+    .hero-main{grid-template-columns:1fr;}
+    .hero-art{display:none;}
+  }
   @media(max-width:760px){
-    .hero{padding:44px 16px 24px;min-height:calc(100svh - 65px);}
-    .hero .eyebrow{margin-bottom:14px;}
-    .hero-cta{margin-top:30px;}
+    .hero{padding:36px 16px 22px;min-height:calc(100svh - var(--nav-h));}
+    .hero .eyebrow{margin-bottom:16px;}
+    .hero-sub{margin-top:18px;}
+    .hero-cta{margin-top:28px;}
     .hero-cta .btn{flex:1 1 auto;justify-content:center;}
-    .hero-foot{display:flex;align-items:center;gap:14px;margin-top:36px;}
+    .hero-foot{display:flex;align-items:center;gap:14px;margin-top:30px;}
     .hero-foot .scroll-cue{order:-1;}
     .hero-foot .r{display:none;}
   }
 
   /* ---------- marquee ---------- */
   .band{background:var(--teal);color:var(--white);overflow:hidden;position:relative;z-index:2;}
-  .band-track{display:flex;gap:42px;white-space:nowrap;width:max-content;align-items:center;animation:scroll 48s linear infinite;padding:13px 0;}
-  .band:hover .band-track{animation-play-state:paused;}
-  .band-track span{font-family:var(--font);font-size:18px;font-weight:600;display:inline-flex;align-items:center;gap:42px;}
-  .band-track .bi{width:18px;height:18px;color:var(--pink);}
+  .band-track{display:flex;gap:42px;white-space:nowrap;width:max-content;align-items:center;padding:13px 0;will-change:transform;}
+  .band-track span{font-size:18px;font-weight:600;display:inline-flex;align-items:center;gap:42px;}
+  .band-track .bi{width:18px;height:18px;color:var(--pink);display:inline-flex;}
   .band-track .bi svg{width:100%;height:100%;fill:currentColor;}
-  @keyframes scroll{to{transform:translateX(-50%);}}
-  /* ---------- encabezado de sección numerada (01 / 02 / 03) ---------- */
-  .sec-num{display:flex;align-items:flex-end;gap:18px;margin-bottom:40px;}
-  .sec-num .n{font-family:var(--font);font-weight:700;font-size:clamp(72px,10vw,136px);line-height:.9;letter-spacing:-.04em;color:var(--teal);}
-  .sec-num .lbl{margin-bottom:10px;}
 
   /* ---------- 01 · quiénes somos ---------- */
-  .about{padding:var(--sec-y) 0;scroll-margin-top:68px;}
+  .about{padding:var(--sec-y) 0;}
   .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:80px;align-items:center;}
-  .about h2{font-family:var(--font);font-weight:700;font-size:clamp(30px,3.8vw,48px);line-height:1.12;letter-spacing:-.025em;max-width:18ch;}
-  .about h2 em{font-style:italic;color:var(--teal);}
+  .about h2{font-weight:700;font-size:clamp(30px,3.8vw,48px);line-height:1.12;letter-spacing:-.025em;max-width:18ch;}
+  .about h2 em{color:var(--teal);}
   .about p.lead{margin-top:28px;max-width:42ch;line-height:1.7;}
-  .about .more{display:inline-flex;align-items:center;gap:8px;margin-top:40px;font-weight:600;color:var(--teal);border-bottom:2px solid var(--orange);padding-bottom:2px;transition:gap .2s,border-color .2s;}
-  .about .more:hover{gap:14px;border-color:var(--teal);}
+  .more{display:inline-flex;align-items:center;gap:8px;margin-top:40px;font-weight:600;color:var(--teal-d);border-bottom:2px solid var(--orange);padding-bottom:2px;transition:gap .3s var(--ease-out),border-color .2s;}
+  .more:hover{gap:14px;border-color:var(--teal);}
   .venn{width:100%;max-width:440px;margin-left:auto;}
   .venn svg{display:block;width:100%;height:auto;overflow:visible;}
-  .venn .c{mix-blend-mode:multiply;transform-box:fill-box;transform-origin:center;animation:vennFloat 11s ease-in-out infinite;}
-  .venn .c2{animation-delay:-2.3s;}.venn .c3{animation-delay:-4.6s;}
-  .venn .lab{font-family:var(--font);font-weight:600;font-size:18px;letter-spacing:-.01em;}
-  .venn .core{font-family:var(--font);font-style:italic;font-size:16px;font-weight:600;}
-  @keyframes vennFloat{0%,100%{transform:translate(0,0);}50%{transform:translate(0,-3px);}}
-  body.rm .venn .c{animation:none;}
+  .venn .c{mix-blend-mode:multiply;transform-box:fill-box;transform-origin:center;transition:transform 1.3s var(--ease-out);}
+  /* los tres círculos llegan desde afuera y se cruzan en "tu marca" */
+  .venn .c1{transform:translate(-40px,-26px) scale(.86);}
+  .venn .c2{transform:translate(40px,-26px) scale(.86);}
+  .venn .c3{transform:translate(0,44px) scale(.86);}
+  .venn .labs,.venn .core-g{opacity:0;transition:opacity .6s ease .7s,transform .8s var(--ease-spring) .7s;}
+  .venn .core-g{transform-box:fill-box;transform-origin:center;transform:scale(.6);}
+  .venn.in .c{transform:none;}
+  .venn.in .labs{opacity:1;}
+  .venn.in .core-g{opacity:1;transform:none;}
+  .venn.in .c1{animation:vf 11s ease-in-out 1.4s infinite;}
+  .venn.in .c2{animation:vf 11s ease-in-out -2s infinite;}
+  .venn.in .c3{animation:vf 11s ease-in-out -4.5s infinite;}
+  @keyframes vf{0%,100%{transform:translate(0,0);}50%{transform:translate(0,-3px);}}
+  .venn .lab{font-weight:600;font-size:18px;letter-spacing:-.01em;}
+  .venn .core{font-style:italic;font-size:16px;font-weight:600;}
+  .no-js .venn .c,.no-js .venn .labs,.no-js .venn .core-g{transform:none;opacity:1;}
 
-  /* ---------- 02 · servicios (bloque oscuro) ---------- */
-  .svc-dark{background:var(--teal);color:var(--white);scroll-margin-top:68px;position:relative;overflow:hidden;}
-  .svc-dark .wrap{padding:var(--sec-y) 40px;}
+  /* ---------- 02 · servicios ---------- */
+  .svc-dark{background:var(--teal);color:var(--white);position:relative;overflow:hidden;}
+  .svc-dark .wrap{padding:var(--sec-y) 40px;position:relative;}
   .svc-dark .sec-num .n{color:var(--pink);}
   .svc-dark-head{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end;margin-bottom:72px;}
-  .svc-dark h2{font-family:var(--font);font-weight:700;font-size:clamp(32px,4.4vw,54px);line-height:1.03;letter-spacing:-.025em;color:var(--white);}
-  .svc-dark h2 em{font-style:italic;color:var(--pink);}
+  .svc-dark h2{font-weight:700;font-size:clamp(32px,4.4vw,54px);line-height:1.03;letter-spacing:-.025em;}
+  .svc-dark h2 em{color:var(--pink);}
   .svc-dark-head p{color:rgba(255,255,255,.92);font-size:17px;line-height:1.7;max-width:40ch;}
   .svc-list{list-style:none;border-top:1px solid rgba(255,255,255,.18);}
   .svc-list li{border-bottom:1px solid rgba(255,255,255,.18);}
   .svc-list li.grp{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--pink);padding:34px 16px 12px;}
   .svc-list li.grp:first-child{padding-top:18px;}
-  .svc-list a{display:grid;grid-template-columns:56px 1fr auto 44px;align-items:center;gap:20px;padding:28px 16px;border-radius:14px;transition:background .25s,color .25s,padding .25s;}
-  .svc-list .i{font-family:var(--font);font-style:italic;font-size:18px;color:var(--pink);}
-  .svc-list .t{font-family:var(--font);font-weight:700;font-size:clamp(22px,3vw,36px);line-height:1.12;letter-spacing:-.02em;color:var(--white);}
-  .svc-list .d{display:block;font-family:var(--font);font-weight:400;font-size:15px;letter-spacing:0;color:rgba(255,255,255,.92);margin-top:4px;}
-  .svc-list .k{font-size:12.5px;font-weight:600;letter-spacing:.02em;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px;color:rgba(255,255,255,.92);white-space:nowrap;}
-  .svc-list .arr{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--cream);transition:transform .25s,background .25s,border-color .25s;}
-  .svc-list a:hover{background:var(--orange);}
-  .svc-list a:hover .t,.svc-list a:hover .i{color:var(--on-orange);}
-  .svc-list a:hover .d{color:var(--on-orange);}
-  .svc-list a:hover .k{color:var(--on-orange);border-color:var(--on-orange);}
-  .svc-list a:hover .arr{background:var(--on-orange);border-color:var(--on-orange);color:var(--white);transform:rotate(-45deg);}
+  .svc-list a{position:relative;display:grid;grid-template-columns:56px 1fr auto 44px;align-items:center;gap:20px;padding:28px 16px;border-radius:14px;overflow:hidden;isolation:isolate;transition:color .3s;}
+  /* el naranja "barre" la fila de izquierda a derecha */
+  .svc-list a::before{content:"";position:absolute;inset:0;background:var(--orange);z-index:-1;transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--ease-out);border-radius:14px;}
+  .svc-list a:hover::before,.svc-list a:focus-visible::before{transform:none;}
+  .svc-list .i{font-style:italic;font-size:18px;font-weight:600;color:var(--pink);transition:color .3s;}
+  .svc-list .t{font-weight:700;font-size:clamp(22px,3vw,36px);line-height:1.12;letter-spacing:-.02em;color:var(--white);transition:color .3s,transform .5s var(--ease-out);}
+  .svc-list .d{display:block;font-weight:400;font-size:15px;letter-spacing:0;color:rgba(255,255,255,.92);margin-top:4px;transition:color .3s;}
+  .svc-list .k{font-size:12.5px;font-weight:600;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px;color:rgba(255,255,255,.92);white-space:nowrap;transition:color .3s,border-color .3s;}
+  .svc-list .arr{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--cream);transition:transform .45s var(--ease-spring),background .3s,border-color .3s,color .3s;}
+  .svc-list a:hover .t,.svc-list a:focus-visible .t{transform:translateX(8px);}
+  .svc-list a:hover .t,.svc-list a:hover .i,.svc-list a:hover .d,.svc-list a:focus-visible .t,.svc-list a:focus-visible .i,.svc-list a:focus-visible .d{color:var(--on-orange);}
+  .svc-list a:hover .k,.svc-list a:focus-visible .k{color:var(--on-orange);border-color:var(--on-orange);}
+  .svc-list a:hover .arr,.svc-list a:focus-visible .arr{background:var(--on-orange);border-color:var(--on-orange);color:var(--white);transform:rotate(-45deg);}
+  .svc-list a:focus-visible{outline-color:var(--pink);}
   .svc-dark-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:60px;}
-  .btn-orange{background:var(--orange);color:var(--on-orange);font-weight:600;}
-  .btn-orange:hover{background:var(--white);}
-  .btn-ghost-light{border:1.5px solid rgba(255,255,255,.6);color:var(--cream);}
-  .btn-ghost-light:hover{background:var(--cream);color:var(--ink);border-color:var(--cream);}
-
+  .svc-dark .deco{position:absolute;right:-90px;top:60px;width:320px;height:320px;color:rgba(255,208,252,.10);pointer-events:none;animation:spin 60s linear infinite;}
+  .svc-dark .deco svg{width:100%;height:100%;fill:currentColor;}
   @media(max-width:860px){
     .about-grid,.svc-dark-head{grid-template-columns:1fr;gap:28px;}
     .venn{margin:0 auto;max-width:360px;}
@@ -176,22 +204,61 @@
     .svc-list a{grid-template-columns:34px 1fr 38px;gap:12px;padding:18px 6px;}
     .svc-list .k{display:none;}
     .svc-list .arr{width:38px;height:38px;font-size:16px;}
+    .svc-list a:hover .t{transform:none;}
     .svc-dark-cta .btn{flex:1 1 auto;justify-content:center;}
   }
 
-  /* ---------- 03 · canal (estilo canal de YouTube, cards tipo Shorts) ---------- */
-  .canal{padding:var(--sec-y) 0 calc(var(--sec-y) * .6);scroll-margin-top:68px;}
+  /* ---------- 03 · cómo trabajamos ---------- */
+  .proceso{padding:var(--sec-y) 0;}
+  .proc-head{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end;margin-bottom:64px;}
+  .proc-head p{color:var(--ink-soft);font-size:17px;line-height:1.7;max-width:42ch;}
+  .steps{position:relative;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;}
+  /* línea que se va llenando mientras bajás */
+  .steps::before,.steps::after{content:"";position:absolute;left:28px;right:28px;top:28px;height:2px;border-radius:2px;}
+  .steps::before{background:var(--line);}
+  .steps::after{background:linear-gradient(90deg,var(--teal),var(--orange));transform-origin:0 50%;transform:scaleX(var(--fill,0));transition:transform .15s linear;}
+  .step{position:relative;z-index:1;}
+  .step .dot{width:56px;height:56px;border-radius:50%;background:var(--white);border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;color:var(--ink-soft);transition:background .4s,border-color .4s,color .4s,transform .5s var(--ease-spring);}
+  .step.on .dot{background:var(--teal);border-color:var(--teal);color:var(--white);transform:scale(1.06);}
+  .step:last-child.on .dot{background:var(--orange);border-color:var(--orange);color:var(--on-orange);}
+  .step .card{margin-top:22px;background:rgba(255,255,255,.78);border:1.5px solid var(--line);border-radius:20px;padding:22px 20px 24px;transition:border-color .3s,transform .4s var(--ease-out),box-shadow .4s;}
+  .step:hover .card{border-color:var(--teal);transform:translateY(-4px);box-shadow:0 18px 34px -24px rgba(32,48,46,.5);}
+  .step h3{font-weight:700;font-size:20px;line-height:1.2;letter-spacing:-.01em;}
+  .step p{margin-top:8px;font-size:15px;color:var(--ink-soft);line-height:1.6;}
+  .step .ic{display:inline-flex;width:38px;height:38px;border-radius:12px;background:var(--pink);align-items:center;justify-content:center;margin-bottom:14px;}
+  .step .ic svg{width:20px;height:20px;stroke:var(--teal-d);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  @media(max-width:980px){
+    .proc-head{grid-template-columns:1fr;gap:20px;}
+    .steps{grid-template-columns:1fr;gap:18px;}
+    .steps::before,.steps::after{left:27px;right:auto;top:28px;bottom:28px;width:2px;height:auto;}
+    .steps::after{transform-origin:50% 0;transform:scaleY(var(--fill,0));}
+    .step{display:grid;grid-template-columns:56px 1fr;gap:18px;align-items:start;}
+    .step .card{margin-top:0;}
+  }
+  @media(max-width:760px){
+    .proceso{padding:var(--sec-y-m) 0;}
+    .proc-head{margin-bottom:40px;}
+    .step{gap:14px;grid-template-columns:48px 1fr;}
+    .step .dot{width:48px;height:48px;font-size:15px;}
+    .steps::before,.steps::after{left:23px;top:24px;bottom:24px;}
+    .step .card{padding:18px 16px 20px;}
+  }
+
+  /* ---------- 04 · videos (canal) ---------- */
+  .canal{padding:calc(var(--sec-y) * .4) 0 var(--sec-y);}
+  .canal-head{margin-bottom:36px;}
+  .canal-head .h2{max-width:17ch;}
   .ch{background:var(--white);border:1.5px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:6px 8px 0 rgba(32,48,46,.10);}
   .ch-banner{position:relative;height:150px;background:var(--pink);border-bottom:1.5px solid var(--line);overflow:hidden;display:flex;align-items:center;justify-content:flex-end;padding:0 44px;}
-  .ch-banner .bt{font-family:var(--font);font-style:italic;font-weight:600;font-size:clamp(26px,4vw,48px);letter-spacing:-.02em;color:var(--ink);}
+  .ch-banner .bt{font-style:italic;font-weight:600;font-size:clamp(26px,4vw,48px);letter-spacing:-.02em;color:var(--ink);position:relative;z-index:2;}
   .ch-banner .bt em{color:var(--teal-d);}
-  .ch-banner .spark{position:absolute;}
+  .ch-banner .spark{width:22px;height:22px;color:var(--teal);opacity:.55;}
   .ch-info{display:flex;align-items:center;gap:22px;padding:0 32px 24px;flex-wrap:wrap;}
   .ch-avatar{flex:0 0 auto;width:118px;height:118px;border-radius:50%;background:var(--cream);border:1.5px solid var(--line);margin-top:-46px;display:flex;align-items:center;justify-content:center;position:relative;z-index:2;box-shadow:0 0 0 5px var(--white);}
-  .ch-avatar .logo{font-size:17px;}
-  .ch-avatar .ch-iso{height:62%;width:auto;display:block;}
+  .ch-avatar .ch-iso{height:62%;width:auto;display:block;transition:transform .6s var(--ease-spring);}
+  .ch:hover .ch-avatar .ch-iso{transform:rotate(-8deg) scale(1.05);}
   .ch-meta{flex:1 1 260px;padding-top:16px;}
-  .ch-name{font-family:var(--font);font-weight:700;font-size:30px;letter-spacing:-.02em;line-height:1.1;display:flex;align-items:center;gap:8px;}
+  .ch-name{font-weight:700;font-size:30px;letter-spacing:-.02em;line-height:1.1;display:flex;align-items:center;gap:8px;}
   .ch-name svg{width:20px;height:20px;fill:var(--orange);}
   .ch-handle{font-size:14.5px;color:var(--ink-soft);margin-top:4px;}
   .ch-handle b{color:var(--ink);font-weight:600;}
@@ -199,116 +266,177 @@
   .ch-follow{display:inline-flex;align-items:center;gap:9px;background:var(--teal);color:var(--white);border-radius:999px;padding:12px 22px;font-weight:600;font-size:15px;margin-top:16px;transition:background .2s;}
   .ch-follow svg{width:18px;height:18px;}
   .ch-follow:hover{background:var(--teal-d);}
-  .ch-tabs{display:flex;gap:6px;padding:0 24px;border-top:1px solid var(--line);overflow-x:auto;scrollbar-width:none;}
+  .ch-tabs{position:relative;display:flex;gap:6px;padding:0 24px;border-top:1px solid var(--line);overflow-x:auto;scrollbar-width:none;}
   .ch-tabs::-webkit-scrollbar{display:none;}
   .ch-tab{position:relative;background:none;border:none;cursor:pointer;font:600 15px/1 var(--font);color:var(--ink-soft);padding:18px 14px 17px;white-space:nowrap;transition:color .2s;}
-  .ch-tab .cnt{font-weight:500;font-size:12px;color:var(--ink-soft);background:var(--cream);border-radius:999px;padding:2px 7px;margin-left:6px;}
-  .ch-tab::after{content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:3px;border-radius:3px;background:transparent;transition:background .2s;}
-  .ch-tab:hover{color:var(--ink);}
-  .ch-tab[aria-selected="true"]{color:var(--ink);}
-  .ch-tab[aria-selected="true"]::after{background:var(--orange);}
+  .ch-tab .cnt{font-weight:500;font-size:12px;color:var(--ink-soft);background:var(--cream);border-radius:999px;padding:2px 7px;margin-left:6px;transition:background .2s,color .2s;}
+  .ch-tab:hover,.ch-tab[aria-selected="true"]{color:var(--ink);}
   .ch-tab[aria-selected="true"] .cnt{background:var(--pink);color:var(--ink);}
-  .ch-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:22px;padding:32px 28px 38px;border-top:1px solid var(--line);background:var(--cream);}
-  .short{flex:0 1 calc((100% - 22px) / 2);min-width:0;}
+  .ch-tabs .ink{position:absolute;bottom:0;left:0;width:0;height:3px;border-radius:3px;background:var(--orange);transition:transform .45s var(--ease-out),width .45s var(--ease-out);pointer-events:none;}
+  .no-js .ch-tab[aria-selected="true"]{box-shadow:inset 0 -3px 0 var(--orange);}
+  .ch-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;padding:30px 28px 34px;border-top:1px solid var(--line);background:var(--cream);}
+  .short{min-width:0;}
   .short[hidden]{display:none;}
-  .short .vreel{aspect-ratio:16/9;border-radius:16px;box-shadow:0 10px 24px rgba(32,48,46,.1);transition:transform .25s;}
-  .short .vreel video{object-fit:contain;background:#13201e;}
-  .short:hover .vreel{transform:translateY(-3px);}
-  .short .vreel .vplay .circle{width:56px;height:56px;}
-  .short .dur{position:absolute;right:10px;bottom:10px;z-index:2;pointer-events:none;background:rgba(32,48,46,.86);color:var(--white);font:600 12px/1 var(--font);letter-spacing:.02em;padding:5px 7px;border-radius:6px;transition:opacity .2s;}
-  .short .vreel.playing .dur{opacity:0;}
-  .short h3{font-family:var(--font);font-weight:600;font-size:15.5px;line-height:1.3;margin:12px 2px 3px;color:var(--ink);}
+  .short.pop{animation:pop .5s var(--ease-out);}
+  @keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98);}to{opacity:1;transform:none;}}
+  .short .vreel{border-radius:18px;transition:transform .45s var(--ease-out),box-shadow .45s;}
+  .short:hover .vreel{transform:translateY(-4px) rotate(-.6deg);box-shadow:8px 12px 0 rgba(32,48,46,.14);}
+  .short .dur{position:absolute;right:10px;top:10px;z-index:2;pointer-events:none;background:rgba(32,48,46,.86);color:var(--white);font:600 12px/1 var(--font);padding:5px 7px;border-radius:6px;transition:opacity .2s;}
+  .short .cat{position:absolute;left:10px;top:10px;z-index:2;pointer-events:none;background:var(--pink);color:var(--ink);font:600 11px/1 var(--font);letter-spacing:.06em;text-transform:uppercase;padding:6px 8px;border-radius:999px;transition:opacity .2s;}
+  .short .vreel.playing .dur,.short .vreel.playing .cat{opacity:0;}
+  .short h3{font-weight:600;font-size:15px;line-height:1.3;margin:12px 2px 3px;color:var(--ink);}
   .short p{font-size:13px;color:var(--ink-soft);margin:0 2px;}
-  .short p a:hover{color:var(--teal);text-decoration:underline;}
+  .short p a{color:var(--teal-d);font-weight:500;}
+  .short p a:hover{text-decoration:underline;}
+  .vreel{position:relative;aspect-ratio:9/16;border-radius:20px;overflow:hidden;border:1.5px solid var(--line);background:#13201e;box-shadow:5px 7px 0 rgba(32,48,46,.14);}
+  .vreel video{width:100%;height:100%;object-fit:cover;display:block;}
+  .vreel video:focus{outline:none;}
+  .vreel .vplay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border:none;background:linear-gradient(180deg,rgba(32,48,46,0) 40%,rgba(32,48,46,.35));cursor:pointer;transition:opacity .3s;}
+  .vreel .vplay .circle{width:58px;height:58px;border-radius:50%;background:var(--orange);display:flex;align-items:center;justify-content:center;transition:transform .45s var(--ease-spring);box-shadow:0 6px 18px rgba(32,48,46,.3);}
+  .vreel .vplay .circle svg{width:20px;height:20px;margin-left:3px;fill:var(--on-orange);}
+  .vreel .vplay:hover .circle,.vreel .vplay:focus-visible .circle{transform:scale(1.14);}
+  .vreel .vplay:focus-visible{outline:3px solid var(--orange);outline-offset:-6px;border-radius:18px;}
+  .vreel.playing .vplay{opacity:0;pointer-events:none;}
+  @media(max-width:980px){
+    .ch-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  }
   @media(max-width:760px){
-    .canal{padding:var(--sec-y-m) 0 calc(var(--sec-y-m) * .6);}
+    .canal{padding:calc(var(--sec-y-m) * .3) 0 var(--sec-y-m);}
+    .canal-head{margin-bottom:28px;}
     .ch{border-radius:20px;}
     .ch-banner{height:96px;padding:0 18px;}
     .ch-info{padding:0 18px 18px;gap:14px;}
     .ch-avatar{width:84px;height:84px;margin-top:-34px;}
-    .ch-avatar .logo{font-size:12.5px;}
     .ch-meta{padding-top:0;flex-basis:100%;}
     .ch-name{font-size:25px;}
     .ch-follow{width:100%;justify-content:center;}
     .ch-tabs{padding:0 6px;gap:0;justify-content:space-between;}
     .ch-tab{font-size:14.5px;padding:16px 10px 15px;}
     .ch-tab .cnt{display:none;}
-    .ch-grid{gap:28px;padding:20px 18px 26px;}
-    .short{flex-basis:100%;}
+    /* en el celular, los videos se deslizan de costado como en Instagram */
+    .ch-grid{display:flex;gap:14px;padding:18px 18px 22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:18px;scrollbar-width:none;}
+    .ch-grid::-webkit-scrollbar{display:none;}
+    .short{flex:0 0 66%;scroll-snap-align:start;}
   }
 
-  /* ---------- video reels (self-hosted) ---------- */
-  .ig-grid{display:flex;gap:30px;flex-wrap:wrap;justify-content:center;}
-  .ig-card{flex:0 1 320px;max-width:320px;width:100%;}
-  .ig-card .igtag{display:inline-block;font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 12px 4px;}
-  .vreel{position:relative;aspect-ratio:9/16;border-radius:20px;overflow:hidden;border:1.5px solid var(--line);background:#13201e;box-shadow:5px 7px 0 rgba(32,48,46,.14);}
-  .vreel video{width:100%;height:100%;object-fit:cover;display:block;}
-  .vreel .vplay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border:none;background:linear-gradient(180deg,rgba(32,48,46,.05),rgba(32,48,46,.28));cursor:pointer;transition:opacity .3s;}
-  .vreel .vplay .circle{width:64px;height:64px;border-radius:50%;background:var(--orange);display:flex;align-items:center;justify-content:center;transition:transform .25s;box-shadow:0 6px 18px rgba(32,48,46,.3);}
-  .vreel .vplay .circle svg{width:22px;height:22px;margin-left:3px;fill:var(--on-orange);}
-  .vreel .vplay:hover .circle{transform:scale(1.12);}
-  .vreel.playing .vplay{opacity:0;pointer-events:none;}
-  .vreel .poster-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(150deg,#1c2e2b,#2C625B);color:rgba(255,255,255,.92);font-size:13px;text-align:center;padding:20px;}
-  .ig-card .iglink{display:inline-block;margin:10px 0 0 4px;font-size:13px;color:var(--ink-soft);}
-  .ig-card .iglink:hover{color:var(--teal);}
-
-  /* ---------- reviews ---------- */
-  .reviews{padding:calc(var(--sec-y) * .6) 0 var(--sec-y);}
-  .reviews .head{max-width:640px;margin-bottom:64px;}
-  .reviews .head p{margin-top:22px;line-height:1.7;}
-
   /* ---------- panel ---------- */
-  .panel-sec{background:var(--teal);color:var(--white);overflow:hidden;}
+  .panel-sec{background:var(--teal);color:var(--white);overflow:hidden;position:relative;}
   .panel-sec .wrap{padding:var(--sec-y) 40px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
-  .panel-sec h2{font-family:var(--font);font-weight:700;font-size:clamp(32px,4.6vw,50px);color:var(--white);letter-spacing:-.025em;line-height:1.08;margin:14px 0 28px;}
-  .panel-sec h2 em{font-style:italic;color:var(--pink);}
-  .panel-sec p{color:rgba(255,255,255,.92);font-size:17px;line-height:1.7;max-width:400px;margin-bottom:40px;}
-  .dash{background:var(--teal-d);border:1px solid rgba(255,255,255,.18);border-radius:22px;padding:24px;will-change:transform;}
-  .dash .dh{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.18);padding-bottom:14px;margin-bottom:18px;}
-  .dash .dh .dlogo{font-family:var(--font);font-weight:800;font-size:17px;letter-spacing:-.02em;color:var(--white);}
-  .dash .dh .dlogo .mk{color:var(--orange);}
-  .dash .dh .dlogo .logo-img{height:36px;width:auto;display:block;}
-  .dash .dh .pill{font-size:11px;color:rgba(255,255,255,.92);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 10px;}
   .panel-sec .wrap > *{min-width:0;}
-  .stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
-  .stat{background:rgba(255,255,255,.1);border-radius:14px;padding:16px 14px;}
-  .stat .v{font-family:var(--font);font-weight:700;font-size:28px;color:var(--white);line-height:1;}
+  .panel-sec h2{font-weight:700;font-size:clamp(32px,4.6vw,50px);letter-spacing:-.025em;line-height:1.08;margin:14px 0 24px;}
+  .panel-sec h2 em{color:var(--pink);}
+  .panel-sec p{color:rgba(255,255,255,.92);font-size:17px;line-height:1.7;max-width:42ch;}
+  .feat{list-style:none;margin:26px 0 38px;display:grid;gap:12px;}
+  .feat li{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:500;}
+  .feat li i{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:rgba(255,208,252,.2);display:flex;align-items:center;justify-content:center;}
+  .feat li i svg{width:13px;height:13px;stroke:var(--pink);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;}
+  .panel-ctas{display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+  .panel-ctas small{font-size:13.5px;color:rgba(255,255,255,.85);}
+  .dash-wrap{perspective:1200px;}
+  .dash{background:var(--teal-d);border:1px solid rgba(255,255,255,.18);border-radius:22px;padding:24px;transform-style:preserve-3d;transition:transform .6s var(--ease-out);box-shadow:0 40px 80px -40px rgba(0,0,0,.45);}
+  .dash .dh{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.18);padding-bottom:18px;}
+  .dash .dh .logo-img{height:36px;width:auto;display:block;}
+  .dash .dh .pill{font-size:11px;color:rgba(255,255,255,.92);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 10px;}
+  .dash .tabs{display:flex;gap:6px;margin:16px 0 14px;flex-wrap:wrap;}
+  .dash .tabs span{font-size:11.5px;font-weight:600;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.85);}
+  .dash .tabs span.on{background:var(--pink);color:var(--ink);}
+  .stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+  .stat{background:rgba(255,255,255,.1);border-radius:14px;padding:16px 14px;transition:transform .5s var(--ease-out);}
+  .dash:hover .stat:nth-child(1){transform:translateZ(30px);}
+  .dash:hover .stat:nth-child(2){transform:translateZ(45px);}
+  .dash:hover .stat:nth-child(3){transform:translateZ(30px);}
+  .stat .v{font-weight:700;font-size:28px;color:var(--white);line-height:1;font-variant-numeric:tabular-nums;}
   .stat .l{font-size:12.5px;color:rgba(255,255,255,.92);margin-top:6px;}
   .stat:nth-child(2) .v{color:var(--pink);}
-  .stat:nth-child(3) .v{color:var(--white);}
-  .bars{display:flex;align-items:flex-end;gap:7px;height:60px;margin-top:18px;}
-  .bars i{flex:1;background:var(--orange);border-radius:5px 5px 0 0;transition:height .9s cubic-bezier(.4,0,.2,1);height:8%;}
+  .chart{margin-top:16px;background:rgba(255,255,255,.06);border-radius:14px;padding:14px 14px 10px;}
+  .chart .ct{display:flex;justify-content:space-between;font-size:11.5px;color:rgba(255,255,255,.8);margin-bottom:6px;}
+  .chart svg{display:block;width:100%;height:auto;overflow:visible;}
+  .chart .line{fill:none;stroke:var(--orange);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:var(--len,600);stroke-dashoffset:var(--len,600);transition:stroke-dashoffset 1.8s var(--ease-out) .2s;}
+  .chart .area{fill:url(#gArea);opacity:0;transition:opacity 1s ease 1.1s;}
+  .chart .pt{fill:var(--orange);stroke:var(--teal-d);stroke-width:3;opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(0);transition:opacity .3s ease 1.7s,transform .5s var(--ease-spring) 1.7s;}
+  .dash.in .chart .line{stroke-dashoffset:0;}
+  .dash.in .chart .area{opacity:1;}
+  .dash.in .chart .pt{opacity:1;transform:none;}
+  .no-js .chart .line{stroke-dashoffset:0;}
+  .no-js .chart .area,.no-js .chart .pt{opacity:1;transform:none;}
+  .bars{display:flex;align-items:flex-end;gap:7px;height:52px;margin-top:14px;}
+  .bars i{flex:1;background:rgba(255,176,64,.85);border-radius:5px 5px 0 0;height:8%;transition:height 1s var(--ease-out);}
+  .bars i:nth-child(odd){background:rgba(255,208,252,.75);}
+  .dash.in .bars i{height:var(--h);}
+  .bars i:nth-child(2){transition-delay:.05s;}.bars i:nth-child(3){transition-delay:.1s;}.bars i:nth-child(4){transition-delay:.15s;}
+  .bars i:nth-child(5){transition-delay:.2s;}.bars i:nth-child(6){transition-delay:.25s;}.bars i:nth-child(7){transition-delay:.3s;}.bars i:nth-child(8){transition-delay:.35s;}
+  .no-js .bars i{height:var(--h);}
+  @media(max-width:980px){.panel-sec .wrap{grid-template-columns:1fr;gap:48px;}}
+  @media(max-width:760px){
+    .panel-sec .wrap{padding:var(--sec-y-m) 16px;}
+    .dash{padding:18px;}
+    .stat-grid{gap:8px;}
+    .stat{padding:12px 10px;}
+    .stat .v{font-size:22px;}
+    .panel-ctas .btn{width:100%;justify-content:center;}
+  }
 
-
+  /* ---------- preguntas ---------- */
+  .faq{padding:var(--sec-y) 0 calc(var(--sec-y) * .5);}
+  .faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:72px;align-items:start;}
+  .faq-side{position:sticky;top:calc(var(--nav-h) + 30px);}
+  .faq-side p{margin-top:20px;color:var(--ink-soft);font-size:17px;line-height:1.7;max-width:34ch;}
+  .faq-side .btn{margin-top:28px;}
+  .qa{border-top:1.5px solid var(--teal);}
+  .qa details{border-bottom:1.5px solid var(--teal);}
+  .qa summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 6px;cursor:pointer;font-weight:600;font-size:clamp(18px,2vw,22px);line-height:1.3;letter-spacing:-.01em;transition:color .2s,padding .3s var(--ease-out);}
+  .qa summary::-webkit-details-marker{display:none;}
+  .qa summary:hover{color:var(--teal-d);padding-left:12px;}
+  .qa summary .pm{flex:0 0 auto;position:relative;width:40px;height:40px;border-radius:50%;background:var(--pink);transition:background .3s,transform .45s var(--ease-spring);}
+  .qa summary .pm::before,.qa summary .pm::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2px;margin:-1px 0 0 -7px;background:var(--ink);border-radius:2px;transition:transform .35s var(--ease-out);}
+  .qa summary .pm::after{transform:rotate(90deg);}
+  .qa details[open] summary .pm{background:var(--orange);transform:rotate(180deg);}
+  .qa details[open] summary .pm::after{transform:rotate(0);}
+  .qa .ans{overflow:hidden;}
+  .qa .ans p{padding:0 56px 26px 6px;color:var(--ink-soft);font-size:16px;line-height:1.7;max-width:62ch;}
+  .qa .ans a{color:var(--teal-d);font-weight:600;border-bottom:1.5px solid var(--orange);}
+  @media(max-width:860px){
+    .faq-grid{grid-template-columns:1fr;gap:36px;}
+    .faq-side{position:static;}
+  }
+  @media(max-width:760px){
+    .faq{padding:var(--sec-y-m) 0 calc(var(--sec-y-m) * .5);}
+    .qa summary{padding:20px 2px;}
+    .qa summary:hover{padding-left:2px;}
+    .qa .ans p{padding:0 8px 22px 2px;}
+  }
 
   /* ---------- filas de acción (final) ---------- */
   .acciones{padding:var(--sec-y) 0 calc(var(--sec-y) + 10px);}
   .acc-head{text-align:center;margin-bottom:72px;}
-  .acc-head h2{font-family:var(--font);font-weight:700;font-size:clamp(34px,5.5vw,66px);line-height:1.08;letter-spacing:-.03em;margin-top:18px;}
-  .acc-head h2 em{font-style:italic;color:var(--teal);}
+  .acc-head h2{font-weight:700;font-size:clamp(34px,5.5vw,66px);line-height:1.08;letter-spacing:-.03em;margin-top:18px;}
+  .acc-head h2 em{color:var(--teal);}
   .acc-list{border-top:1.5px solid var(--teal);}
-  .acc-row{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:32px 20px;border-bottom:1.5px solid var(--teal);border-radius:0;transition:background .25s,padding .25s;}
-  a.acc-row:hover{background:var(--pink);padding-left:30px;}
-  .acc-q{font-family:var(--font);font-weight:700;font-size:clamp(24px,3.6vw,46px);line-height:1.1;letter-spacing:-.025em;}
-  .acc-q em{font-style:italic;color:var(--teal);}
+  .acc-row{position:relative;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:32px 20px;border-bottom:1.5px solid var(--teal);isolation:isolate;overflow:hidden;transition:padding .35s var(--ease-out);}
+  a.acc-row::before{content:"";position:absolute;inset:0;background:var(--pink);z-index:-1;transform:translateY(101%);transition:transform .45s var(--ease-out);}
+  a.acc-row:hover::before,a.acc-row:focus-visible::before{transform:none;}
+  a.acc-row:hover{padding-left:34px;}
+  .acc-q{font-weight:700;font-size:clamp(24px,3.6vw,46px);line-height:1.1;letter-spacing:-.025em;}
+  .acc-q em{color:var(--teal);}
   .acc-go{display:inline-flex;align-items:center;gap:14px;font-weight:600;font-size:16px;white-space:nowrap;}
-  .acc-arr{width:54px;height:54px;flex:0 0 auto;border-radius:50%;background:var(--orange);color:var(--on-orange);display:flex;align-items:center;justify-content:center;font-size:22px;transition:transform .25s,background .25s;}
-  a.acc-row:hover .acc-arr{transform:rotate(-45deg);background:var(--teal);color:var(--white);}
+  .acc-arr{width:54px;height:54px;flex:0 0 auto;border-radius:50%;background:var(--orange);color:var(--on-orange);display:flex;align-items:center;justify-content:center;font-size:22px;transition:transform .45s var(--ease-spring),background .3s,color .3s;}
+  a.acc-row:hover .acc-arr{transform:rotate(-45deg) scale(1.06);background:var(--teal);color:var(--white);}
   .acc-icons{display:flex;gap:12px;}
-  .acc-ic{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 20px 0 8px;border:1.5px solid var(--line);border-radius:999px;background:var(--white);font-weight:600;font-size:15px;transition:background .2s,color .2s;}
-  .acc-ic .b{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--pink);color:var(--ink);}
+  .acc-ic{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 20px 0 8px;border:1.5px solid var(--line);border-radius:999px;background:var(--white);font-weight:600;font-size:15px;transition:background .2s,color .2s,border-color .2s;}
+  .acc-ic .b{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--pink);color:var(--ink);transition:transform .45s var(--ease-spring);}
+  .acc-ic:hover .b{transform:rotate(-12deg) scale(1.08);}
   .acc-ic.wa .b{background:var(--orange);color:var(--on-orange);}
   .acc-ic svg{width:20px;height:20px;}
-  .acc-ic:hover{background:var(--teal);color:var(--white);}
+  .acc-ic:hover{background:var(--teal);color:var(--white);border-color:var(--teal);}
   .acc-mail{text-align:center;margin-top:52px;font-size:16px;color:var(--ink-soft);}
   .acc-mail a{color:var(--ink);font-weight:600;border-bottom:2px solid var(--orange);padding-bottom:1px;}
-  .acc-mail a:hover{color:var(--teal);border-color:var(--teal);}
+  .acc-mail a:hover{color:var(--teal-d);border-color:var(--teal);}
   @media(max-width:760px){
     .acciones{padding:var(--sec-y-m) 0;}
     .acc-head{margin-bottom:44px;}
     .acc-row{padding:22px 4px;gap:14px;}
     .acc-q{flex:1;min-width:0;font-size:23px;}
-    a.acc-row:hover{padding-left:10px;}
+    a.acc-row:hover{padding-left:12px;}
     .acc-go .t{display:none;}
     .acc-arr{width:46px;height:46px;font-size:19px;}
     .acc-row.follow{flex-direction:column;align-items:flex-start;}
@@ -317,99 +445,78 @@
     .acc-mail{margin-top:28px;font-size:15px;}
   }
 
-  /* ---------- reduced motion / mobile neutralizers ---------- */
-  body.rm .spark{animation:none!important;}
-  body.rm .reveal{transition:opacity .3s ease!important;transform:none!important;}
-  body.rm .band-track{animation:none!important;}
-
-  @media(max-width:980px){
-    .panel-sec .wrap{grid-template-columns:1fr;gap:40px;}
-  }
-  @media(max-width:760px){
-    .wrap{padding-left:16px;padding-right:16px;}
-    .panel-sec .wrap{padding:var(--sec-y-m) 16px;gap:48px;}
-    .reviews{padding:calc(var(--sec-y-m) * .6) 0 var(--sec-y-m);}
-    .dash{padding:18px;}
-    .stat-grid{gap:8px;}
-    .stat{padding:12px 10px;}
-    .stat .v{font-size:24px;}
-  }
-
-  /* ===== nav (pills) + footer — bloque compartido: igual en index, servicios, nosotras y privacidad ===== */
-  nav{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px 40px;background:rgba(255,249,243,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);}
-  .logo{display:inline-flex;align-items:center;flex:0 0 auto;font-weight:800;font-size:22px;line-height:1;color:var(--teal);letter-spacing:-.02em;}
-  .logo .co{color:var(--teal);}
-  .logo .mk{color:var(--orange);}
-  /* Logo final (logo/): en el nav la versión verde con letras rosas, en el footer (fondo verde) la rosa. */
-  .logo .logo-img{height:46px;width:auto;display:block;}
-  .foot-logo .logo-img{height:76px;width:auto;display:block;}
-  .navlinks{display:flex;align-items:center;gap:12px;}
-  .navpill{display:flex;align-items:center;gap:2px;padding:4px;background:rgba(255,255,255,.72);border:1.5px solid var(--line);border-radius:999px;}
-  .navpill a{padding:8px 18px;border-radius:999px;font-weight:500;font-size:14.5px;line-height:1.2;color:var(--ink-soft);transition:background .2s,color .2s;}
-  .navpill a:hover{color:var(--ink);background:rgba(255,208,252,.5);}
-  .navpill a.active{background:var(--pink);color:var(--ink);font-weight:600;}
-  .navcta{background:var(--teal);color:var(--white);padding:11px 22px;border:1.5px solid var(--teal);border-radius:999px;font-weight:500;font-size:14.5px;line-height:1.2;transition:background .2s,border-color .2s;}
-  .navcta:hover{background:var(--teal-d);border-color:var(--teal-d);}
-  .burger{display:none;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;align-items:center;background:var(--white);border:1.5px solid var(--teal);border-radius:50%;cursor:pointer;}
-  .burger span{width:18px;height:2px;background:var(--teal);border-radius:2px;transition:transform .25s,opacity .2s;}
-  .navlinks.open ~ .burger span:nth-child(1){transform:translateY(7px) rotate(45deg);}
-  .navlinks.open ~ .burger span:nth-child(2){opacity:0;}
-  .navlinks.open ~ .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
-
-  footer{background:var(--teal);color:var(--white);}
-  .foot-grid{max-width:1120px;margin:0 auto;padding:54px 40px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;}
-  .foot-logo{font-weight:800;font-size:28px;line-height:1;color:var(--white);letter-spacing:-.02em;}
-  /* Footer oscuro: "Co" en blanco, "Makers" en naranja. */
-  .foot-logo .co{color:var(--white);}
-  .foot-logo .mk{color:var(--orange);}
-  .foot-meta{font-size:13px;color:rgba(255,255,255,.92);margin-top:8px;}
-  .foot-legal{font-size:11.5px;color:rgba(255,255,255,.92);margin-top:14px;line-height:1.5;}
-  .foot-legal a{color:rgba(255,255,255,.92);text-decoration:underline;text-underline-offset:2px;}
-  .foot-legal a:hover{color:var(--pink);}
-  .foot-links{display:flex;gap:22px;font-size:14px;color:rgba(255,255,255,.92);flex-wrap:wrap;}
-  .foot-links a:hover{color:var(--pink);}
-
-  @media(max-width:760px){
-    nav{padding:10px 16px;}
-    .burger{display:flex;}
-    .navlinks{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:12px;padding:16px;background:var(--cream);border-bottom:1px solid var(--line);box-shadow:0 14px 24px rgba(32,48,46,.10);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .2s,transform .2s,visibility 0s .2s;}
-    .navlinks.open{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s;}
-    .navpill{flex-direction:column;align-items:stretch;border-radius:22px;padding:6px;}
-    .navpill a{text-align:center;padding:12px 18px;font-size:16px;}
-    .navcta{text-align:center;padding:14px 22px;font-size:16px;}
-    .foot-grid{flex-direction:column;align-items:flex-start;padding:48px 16px 96px;}
-  }
+  /* reducir movimiento: todo quieto y visible */
+  body.rm .spark,body.rm .phone,body.rm .chip,body.rm .sticker svg.ring,body.rm .svc-dark .deco{animation:none!important;}
+  body.rm .venn .c,body.rm .venn .labs,body.rm .venn .core-g{transform:none!important;opacity:1!important;animation:none!important;}
+  body.rm .dash .bars i{height:var(--h);}
+  body.rm .chart .line{stroke-dashoffset:0;}
+  body.rm .chart .area,body.rm .chart .pt{opacity:1;transform:none;}
+  body.rm .scroll-cue .mouse::after{animation:none;opacity:1;}
 </style>
 </head>
 <body>
-<div class="paper-veil"></div>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <symbol id="st" viewBox="0 0 100 100"><path d="M50 0C55 36 64 45 100 50C64 55 55 64 50 100C45 64 36 55 0 50C36 45 45 36 50 0Z"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 4 L20 12 L6 20 Z"/></symbol>
+  <symbol id="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="wa" viewBox="0 0 32 32"><path d="M16 .4C7.4.4.4 7.4.4 16c0 2.8.7 5.5 2.1 7.9L.3 31.7l8-2.1c2.3 1.3 4.9 1.9 7.6 1.9h.1c8.6 0 15.6-7 15.6-15.6C31.6 7.4 24.6.4 16 .4zm0 28.5h-.1c-2.4 0-4.8-.6-6.8-1.9l-.5-.3-4.7 1.2 1.3-4.6-.3-.5C3.5 20.5 2.8 18.3 2.8 16 2.8 8.7 8.7 2.8 16 2.8 23.3 2.8 29.2 8.7 29.2 16S23.3 28.9 16 28.9zm7.3-9.6c-.4-.2-2.4-1.2-2.7-1.3-.4-.1-.6-.2-.9.2-.3.4-1 1.3-1.3 1.6-.2.2-.5.3-.9.1-.4-.2-1.7-.6-3.2-2-1.2-1.1-2-2.4-2.2-2.8-.2-.4 0-.6.2-.8.2-.2.4-.5.6-.7.2-.3.3-.4.4-.7.1-.3.1-.5 0-.7-.1-.2-.9-2.2-1.3-3-.3-.8-.7-.7-.9-.7h-.8c-.3 0-.7.1-1.1.5-.4.4-1.5 1.4-1.5 3.5s1.5 4.1 1.7 4.3c.2.3 3 4.6 7.3 6.4 1 .4 1.8.7 2.4.9 1 .3 1.9.3 2.7.2.8-.1 2.4-1 2.8-1.9.3-.9.3-1.7.2-1.9-.1-.2-.4-.3-.8-.5z"/></symbol>
+  <symbol id="tick" viewBox="0 0 24 24"><path d="M5 12l4 4L19 7"/></symbol>
+</defs></svg>
 
 <!-- ===== NAV ===== -->
-<nav>
-  <a href="index.html" class="logo" aria-label="CoMakers inicio"><img src="logo/comakers-verde-rosa.svg" alt="" class="logo-img"></a>
+<nav class="site" aria-label="Principal">
+  <a href="./" class="logo" aria-label="CoMakers, inicio"><img src="logo/comakers-verde-rosa.svg" alt="" class="logo-img" width="95" height="46"></a>
   <div class="navlinks" id="navlinks">
     <div class="navpill">
-      <a href="index.html" class="active" aria-current="page">Inicio</a>
+      <a href="./" class="active" aria-current="page">Inicio</a>
       <a href="servicios.html">Servicios</a>
       <a href="nosotras.html">Nosotras</a>
     </div>
-    <a class="navcta" href="https://wa.me/5492494209868?text=Hola%20CoMakers!%20Quiero%20potenciar%20mi%20marca%20%E2%9C%A8" target="_blank" rel="noopener">Trabajemos juntas</a>
+    <a class="navcta" href="https://wa.me/5492494209868?text=Hola%20CoMakers!%20Quiero%20potenciar%20mi%20marca%20%E2%9C%A8" data-wa target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>Trabajemos juntas</a>
   </div>
-  <button class="burger" id="burger" aria-label="Menú"><span></span><span></span><span></span></button>
+  <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span></button>
 </nav>
 
+<main id="contenido">
+
 <!-- ===== HERO ===== -->
-<section class="hero">
-  <div class="spark" style="top:18%;right:8%;width:26px;"><svg viewBox="0 0 100 100"><path d="M50 0C55 36 64 45 100 50C64 55 55 64 50 100C45 64 36 55 0 50C36 45 45 36 50 0Z"/></svg></div>
+<section class="hero" aria-labelledby="h-hero">
   <div class="hero-main">
-    <span class="eyebrow reveal">marketing que se nota</span>
-    <h1 class="reveal d1">Una marca con identidad no depende de la <em>suerte</em>: se construye con <span class="mark">estrategia</span>.</h1>
-    <div class="hero-cta reveal d2">
-      <a class="btn btn-dark mag" href="https://wa.me/5492494209868?text=Hola%20CoMakers!%20Quiero%20potenciar%20mi%20marca%20%E2%9C%A8" target="_blank" rel="noopener">Trabajemos juntas →</a>
-      <a class="btn btn-ghost mag" href="servicios.html">Ver servicios</a>
+    <div class="hero-copy">
+      <span class="eyebrow reveal"><svg class="st" aria-hidden="true"><use href="#st"/></svg>marketing que se nota</span>
+      <h1 id="h-hero" class="words">Una marca con identidad no depende de la <em>suerte</em>: se construye con <span class="mark">estrategia</span>.</h1>
+      <p class="hero-sub reveal d3">Somos una agencia de Tandil que piensa, crea y mide: <b>estrategia, contenido y pauta</b> para pymes y marcas de todo el país. Y cada mes, tus resultados en un panel propio.</p>
+      <div class="hero-cta reveal d4">
+        <a class="btn btn-dark mag" href="https://wa.me/5492494209868?text=Hola%20CoMakers!%20Quiero%20potenciar%20mi%20marca%20%E2%9C%A8" data-wa target="_blank" rel="noopener">Trabajemos juntas <span class="ar" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost mag" href="servicios.html">Ver servicios</a>
+      </div>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <div class="layer" data-depth="10">
+        <div class="phone p1"><img src="estrategia.webp" alt="" width="540" height="960" fetchpriority="high"><span class="tag"><i><svg><use href="#play"/></svg></i>Por qué tu marca necesita una estrategia</span></div>
+      </div>
+      <div class="layer" data-depth="22">
+        <div class="phone p2"><img src="edicion.webp" alt="" width="540" height="960"><span class="tag"><i><svg><use href="#play"/></svg></i>Así editamos el contenido de tu marca</span></div>
+      </div>
+      <div class="layer" data-depth="34">
+        <span class="chip c1"><svg fill="currentColor"><use href="#st"/></svg>Estrategia</span>
+        <span class="chip c2"><svg fill="currentColor"><use href="#play"/></svg>Contenido</span>
+        <span class="chip c3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6 4 4 6-7"/><path d="M15 8h5v5"/></svg>Pauta</span>
+        <span class="spark" style="left:2%;top:12%"><svg><use href="#st"/></svg></span>
+        <span class="spark" style="right:8%;bottom:28%;width:18px;height:18px;animation-delay:-3s"><svg><use href="#st"/></svg></span>
+      </div>
+      <div class="layer" data-depth="16">
+        <span class="sticker">
+          <svg class="ring" viewBox="0 0 100 100"><defs><path id="circ" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><text><textPath href="#circ" textLength="232" lengthAdjust="spacing">cabeza · cámara · data ·</textPath></text></svg>
+          <img src="logo/comakers-isotipo.svg" alt="" width="48" height="51">
+        </span>
+      </div>
     </div>
   </div>
-  <div class="hero-foot reveal d3">
+  <div class="hero-foot reveal d4">
     <span><b>Agencia de marketing digital</b><br>Estrategia · Contenido · Pauta</span>
     <a class="scroll-cue" href="#despues-hero" aria-label="Bajar a la siguiente sección"><span class="mouse"></span><span class="lbl">scroll</span></a>
     <span class="r">Desde <b>Tandil</b>,<br>para todo el país</span>
@@ -417,213 +524,290 @@
 </section>
 
 <!-- ===== MARQUEE ===== -->
-<div class="band" id="despues-hero">
+<div class="band" id="despues-hero" aria-hidden="true">
   <div class="band-track" id="bandTrack"></div>
 </div>
 
 <!-- ===== 01 · QUIÉNES SOMOS ===== -->
-<section class="about" id="quienes">
+<section class="about" id="quienes" aria-labelledby="h-quienes">
   <div class="wrap about-grid">
     <div>
-      <div class="sec-num reveal"><span class="n">01</span><span class="lbl eyebrow">quiénes somos</span></div>
-      <h2 class="reveal d1">Somos una agencia de marketing de Tandil que piensa, <em>crea y mide.</em></h2>
-      <p class="lead reveal d2">Estrategia, contenido y pauta trabajando juntos — no por separado. Así tu marca se ve, se entiende y vende.</p>
+      <div class="sec-num reveal"><span class="n" aria-hidden="true">01</span><span class="lbl eyebrow">quiénes somos</span></div>
+      <h2 id="h-quienes" class="words">Somos una agencia de marketing de Tandil que piensa, <em>crea</em> <em>y</em> <em>mide.</em></h2>
+      <p class="lead reveal d2">Estrategia, contenido y pauta trabajando juntos, no por separado. Así tu marca se ve, se entiende y vende.</p>
       <a class="more reveal d3" href="nosotras.html">Conocé al equipo <span aria-hidden="true">→</span></a>
     </div>
-    <div class="venn reveal d2">
+    <div class="venn reveal" id="venn">
       <svg viewBox="0 0 420 400" role="img" aria-label="Estrategia, Contenido y Pauta se cruzan en el centro: tu marca">
         <circle class="c c1" cx="152" cy="150" r="118" fill="#FFB040" stroke="#3D8078" stroke-width="2"/>
         <circle class="c c2" cx="268" cy="150" r="118" fill="#FFD0FC" stroke="#3D8078" stroke-width="2"/>
         <circle class="c c3" cx="210" cy="250" r="118" fill="#3D8078" fill-opacity=".9" stroke="#3D8078" stroke-width="2"/>
-        <text class="lab" x="108" y="118" text-anchor="middle" fill="#20302E">Estrategia</text>
-        <text class="lab" x="312" y="118" text-anchor="middle" fill="#20302E">Contenido</text>
-        <text class="lab" x="210" y="318" text-anchor="middle" fill="#FFFFFF">Pauta</text>
-        <rect x="160" y="166" width="100" height="40" rx="20" fill="#FFF9F3" stroke="#3D8078" stroke-width="2"/>
-        <text class="core" x="210" y="194" text-anchor="middle" fill="#20302E">tu marca</text>
+        <g class="labs">
+          <text class="lab" x="108" y="118" text-anchor="middle" fill="#20302E">Estrategia</text>
+          <text class="lab" x="312" y="118" text-anchor="middle" fill="#20302E">Contenido</text>
+          <text class="lab" x="210" y="318" text-anchor="middle" fill="#FFFFFF">Pauta</text>
+        </g>
+        <g class="core-g">
+          <rect x="160" y="166" width="100" height="40" rx="20" fill="#FFF9F3" stroke="#3D8078" stroke-width="2"/>
+          <text class="core" x="210" y="194" text-anchor="middle" fill="#20302E">tu marca</text>
+        </g>
         <path d="M378 44C379.5 54 382 56.5 392 58C382 59.5 379.5 62 378 72C376.5 62 374 59.5 364 58C374 56.5 376.5 54 378 44Z" fill="#FFB040" opacity=".7"/>
       </svg>
     </div>
   </div>
 </section>
 
-<!-- ===== 02 · SERVICIOS (bloque oscuro) ===== -->
-<section class="svc-dark" id="servicios">
+<!-- ===== 02 · SERVICIOS ===== -->
+<section class="svc-dark" id="servicios" aria-labelledby="h-servicios">
+  <span class="deco" aria-hidden="true"><svg><use href="#st"/></svg></span>
   <div class="wrap">
     <div class="svc-dark-head">
       <div>
-        <div class="sec-num reveal"><span class="n">02</span><span class="lbl eyebrow">servicios</span></div>
-        <h2 class="reveal d1">Lo que hacemos, <em>bien hecho.</em></h2>
+        <div class="sec-num reveal"><span class="n" aria-hidden="true">02</span><span class="lbl eyebrow">servicios</span></div>
+        <h2 id="h-servicios" class="words">Lo que hacemos, <em>bien</em> <em>hecho.</em></h2>
       </div>
       <p class="reveal d2">Desde optimizar tu perfil hasta gestionar tu marca entera. Elegís cuánto delegás y cuánto hacés vos.</p>
     </div>
-    <ol class="svc-list">
+    <ul class="svc-list">
       <li class="grp" aria-hidden="true">Orgánico</li>
-      <li><a href="servicios.html#one-shot"><span class="i">01</span><span class="t">Reunión One Shot<span class="d">Tu Instagram, sin fricciones</span></span><span class="k">Consultá</span><span class="arr" aria-hidden="true">→</span></a></li>
-      <li><a href="servicios.html#co-creacion"><span class="i">02</span><span class="t">Co-Creación<span class="d">La estrategia es nuestra, el protagonismo tuyo</span></span><span class="k">Consultá</span><span class="arr" aria-hidden="true">→</span></a></li>
-      <li><a href="servicios.html#creacion-completa"><span class="i">03</span><span class="t">Creación Completa<span class="d">Nosotras nos encargamos de todo</span></span><span class="k">Consultá</span><span class="arr" aria-hidden="true">→</span></a></li>
-      <li><a href="servicios.html#plan-despegue"><span class="i">04</span><span class="t">Plan Despegue 🚀<span class="d">3 meses para encaminar tu marca</span></span><span class="k">Consultá</span><span class="arr" aria-hidden="true">→</span></a></li>
-      <li><a href="servicios.html#landing"><span class="i">05</span><span class="t">Creación de sitio / landing<span class="d">Una página que convierte</span></span><span class="k">Consultá</span><span class="arr" aria-hidden="true">→</span></a></li>
-      <li><a href="servicios.html#tienda-nube"><span class="i">06</span><span class="t">Tienda Nube<span class="d">Tu tienda online lista para vender</span></span><span class="k">Consultá</span><span class="arr" aria-hidden="true">→</span></a></li>
-      <li><a href="servicios.html#edicion-video"><span class="i">07</span><span class="t">Edición de video<span class="d">Nos mandás el crudo, te lo devolvemos listo</span></span><span class="k">Consultá</span><span class="arr" aria-hidden="true">→</span></a></li>
+      <li><a href="servicios.html#one-shot"><span class="i" aria-hidden="true">01</span><span class="t">Reunión One Shot<span class="d">Tu Instagram, sin fricciones</span></span><span class="k" aria-hidden="true">Consultá</span><span class="arr" aria-hidden="true">→</span></a></li>
+      <li><a href="servicios.html#co-creacion"><span class="i" aria-hidden="true">02</span><span class="t">Co-Creación<span class="d">La estrategia es nuestra, el protagonismo tuyo</span></span><span class="k" aria-hidden="true">Consultá</span><span class="arr" aria-hidden="true">→</span></a></li>
+      <li><a href="servicios.html#creacion-completa"><span class="i" aria-hidden="true">03</span><span class="t">Creación Completa<span class="d">Nosotras nos encargamos de todo</span></span><span class="k" aria-hidden="true">Consultá</span><span class="arr" aria-hidden="true">→</span></a></li>
+      <li><a href="servicios.html#plan-despegue"><span class="i" aria-hidden="true">04</span><span class="t">Plan Despegue <span aria-hidden="true">🚀</span><span class="d">3 meses para encaminar tu marca</span></span><span class="k" aria-hidden="true">Consultá</span><span class="arr" aria-hidden="true">→</span></a></li>
+      <li><a href="servicios.html#landing"><span class="i" aria-hidden="true">05</span><span class="t">Creación de sitio / landing<span class="d">Una página que convierte</span></span><span class="k" aria-hidden="true">Consultá</span><span class="arr" aria-hidden="true">→</span></a></li>
+      <li><a href="servicios.html#tienda-nube"><span class="i" aria-hidden="true">06</span><span class="t">Tienda Nube<span class="d">Tu tienda online lista para vender</span></span><span class="k" aria-hidden="true">Consultá</span><span class="arr" aria-hidden="true">→</span></a></li>
+      <li><a href="servicios.html#edicion-video"><span class="i" aria-hidden="true">07</span><span class="t">Edición de video<span class="d">Nos mandás el crudo, te lo devolvemos listo</span></span><span class="k" aria-hidden="true">Consultá</span><span class="arr" aria-hidden="true">→</span></a></li>
       <li class="grp" aria-hidden="true">Pauta</li>
-      <li><a href="servicios.html#pauta-meta"><span class="i">08</span><span class="t">Meta Ads<span class="d">Facebook + Instagram</span></span><span class="k">Consultá</span><span class="arr" aria-hidden="true">→</span></a></li>
-      <li><a href="servicios.html#pauta-google"><span class="i">09</span><span class="t">Google Ads<span class="d">Search, Performance Max y Display</span></span><span class="k">Consultá</span><span class="arr" aria-hidden="true">→</span></a></li>
-      <li><a href="servicios.html#email-marketing"><span class="i">10</span><span class="t">Email Marketing<span class="d">Newsletters y promos</span></span><span class="k">Consultá</span><span class="arr" aria-hidden="true">→</span></a></li>
-      <li><a href="servicios.html#combo-pauta"><span class="i">11</span><span class="t">Combo · los 3 juntos<span class="d">Meta + Google + Email</span></span><span class="k">Consultá</span><span class="arr" aria-hidden="true">→</span></a></li>
-    </ol>
+      <li><a href="servicios.html#pauta-meta"><span class="i" aria-hidden="true">08</span><span class="t">Meta Ads<span class="d">Facebook + Instagram</span></span><span class="k" aria-hidden="true">Consultá</span><span class="arr" aria-hidden="true">→</span></a></li>
+      <li><a href="servicios.html#pauta-google"><span class="i" aria-hidden="true">09</span><span class="t">Google Ads<span class="d">Search, Performance Max y Display</span></span><span class="k" aria-hidden="true">Consultá</span><span class="arr" aria-hidden="true">→</span></a></li>
+      <li><a href="servicios.html#email-marketing"><span class="i" aria-hidden="true">10</span><span class="t">Email Marketing<span class="d">Newsletters y promos</span></span><span class="k" aria-hidden="true">Consultá</span><span class="arr" aria-hidden="true">→</span></a></li>
+      <li><a href="servicios.html#combo-pauta"><span class="i" aria-hidden="true">11</span><span class="t">Combo · los 3 juntos<span class="d">Meta + Google + Email</span></span><span class="k" aria-hidden="true">Consultá</span><span class="arr" aria-hidden="true">→</span></a></li>
+    </ul>
     <div class="svc-dark-cta reveal">
-      <a class="btn btn-orange mag" href="servicios.html">Ver servicios →</a>
-      <a class="btn btn-ghost-light mag" href="https://wa.me/5492494209868?text=Hola%20CoMakers!%20Quiero%20potenciar%20mi%20marca%20%E2%9C%A8" target="_blank" rel="noopener">Trabajemos juntas</a>
+      <a class="btn btn-orange mag" href="servicios.html">Ver todos los servicios <span class="ar" aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost-light mag" href="https://wa.me/5492494209868?text=Hola%20CoMakers!%20Quiero%20potenciar%20mi%20marca%20%E2%9C%A8" data-wa target="_blank" rel="noopener">Trabajemos juntas</a>
     </div>
   </div>
 </section>
 
-<!-- ===== 03 · CANAL (estilo canal de YouTube) ===== -->
-<section class="canal" id="canal">
+<!-- ===== 03 · CÓMO TRABAJAMOS ===== -->
+<section class="proceso" id="como" aria-labelledby="h-como">
   <div class="wrap">
-    <div class="sec-num reveal"><span class="n">03</span><span class="lbl eyebrow">nuestro canal</span></div>
+    <div class="proc-head">
+      <div>
+        <div class="sec-num reveal"><span class="n" aria-hidden="true">03</span><span class="lbl eyebrow">cómo trabajamos</span></div>
+        <h2 id="h-como" class="h2 words">De la primera charla <em>a</em> <em>los</em> <em>resultados.</em></h2>
+      </div>
+      <p class="reveal d2">Sin vueltas y sin humo. Cuatro pasos claros, y en cada uno sabés qué estamos haciendo y por qué.</p>
+    </div>
+    <ol class="steps" id="steps">
+      <li class="step reveal">
+        <span class="dot" aria-hidden="true">1</span>
+        <div class="card">
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span>
+          <h3>Charlamos</h3>
+          <p>Nos contás de tu marca, qué vendés y a dónde querés llegar. Por WhatsApp o en una reunión.</p>
+        </div>
+      </li>
+      <li class="step reveal d1">
+        <span class="dot" aria-hidden="true">2</span>
+        <div class="card">
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4M8 14h3"/></svg></span>
+          <h3>Armamos la estrategia</h3>
+          <p>Pilares, calendario y el combo de servicios que tenga sentido para tu negocio y tu presupuesto.</p>
+        </div>
+      </li>
+      <li class="step reveal d2">
+        <span class="dot" aria-hidden="true">3</span>
+        <div class="card">
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="M16 10l6-3v10l-6-3"/></svg></span>
+          <h3>Producimos y pautamos</h3>
+          <p>Pensamos, filmamos y editamos el contenido. Si suma, lo potenciamos con anuncios en Meta y Google.</p>
+        </div>
+      </li>
+      <li class="step reveal d3">
+        <span class="dot" aria-hidden="true">4</span>
+        <div class="card">
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg></span>
+          <h3>Medimos y ajustamos</h3>
+          <p>Cada mes ves los resultados en tu panel, y ajustamos lo que haga falta para el mes siguiente.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===== 04 · VIDEOS (estilo canal) ===== -->
+<section class="canal" id="canal" aria-labelledby="h-canal">
+  <div class="wrap">
+    <div class="canal-head">
+      <div class="sec-num reveal"><span class="n" aria-hidden="true">04</span><span class="lbl eyebrow">en video</span></div>
+      <h2 id="h-canal" class="h2 words">Mirá cómo trabajamos <em>y</em> <em>lo</em> <em>que</em> <em>cuentan</em> <em>las</em> <em>marcas.</em></h2>
+    </div>
     <div class="ch reveal d1">
       <div class="ch-banner">
+        <span class="spark" style="left:8%;top:30%" aria-hidden="true"><svg><use href="#st"/></svg></span>
+        <span class="spark" style="left:30%;bottom:18%;width:14px;height:14px;animation-delay:-2s" aria-hidden="true"><svg><use href="#st"/></svg></span>
         <span class="bt">cabeza, cámara <em>y data.</em></span>
       </div>
       <div class="ch-info">
-        <div class="ch-avatar"><img src="logo/comakers-isotipo.svg" alt="CoMakers" class="ch-iso"></div>
+        <div class="ch-avatar"><img src="logo/comakers-isotipo.svg" alt="" class="ch-iso" width="69" height="73"></div>
         <div class="ch-meta">
-          <div class="ch-name">CoMakers <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4C55 38 62 45 96 50C62 55 55 62 50 96C45 62 38 55 4 50C38 45 45 38 50 4Z"/></svg></div>
+          <div class="ch-name">CoMakers <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#st"/></svg></div>
           <div class="ch-handle"><b>@co.makers_</b> · 4 videos · Tandil</div>
           <p class="ch-desc">Detrás de escena de cómo trabajamos y lo que cuentan las marcas que confían en nosotras.</p>
         </div>
-        <a class="ch-follow mag" href="https://www.instagram.com/co.makers_/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg> Seguinos</a>
+        <a class="ch-follow mag" href="https://www.instagram.com/co.makers_/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#ig"/></svg> Seguinos en Instagram</a>
       </div>
-      <div class="ch-tabs" role="tablist" aria-label="Filtrar videos">
-        <button class="ch-tab" role="tab" aria-selected="true" data-filter="todos">Todos<span class="cnt">4</span></button>
-        <button class="ch-tab" role="tab" aria-selected="false" data-filter="detras">Detrás de escena<span class="cnt">2</span></button>
-        <button class="ch-tab" role="tab" aria-selected="false" data-filter="resenas">Reseñas<span class="cnt">2</span></button>
+      <div class="ch-tabs" role="tablist" aria-label="Filtrar videos" id="chTabs">
+        <button class="ch-tab" type="button" role="tab" id="t-todos" aria-selected="true" aria-controls="chGrid" data-filter="todos">Todos<span class="cnt">4</span></button>
+        <button class="ch-tab" type="button" role="tab" id="t-detras" aria-selected="false" aria-controls="chGrid" tabindex="-1" data-filter="detras">Detrás de escena<span class="cnt">2</span></button>
+        <button class="ch-tab" type="button" role="tab" id="t-resenas" aria-selected="false" aria-controls="chGrid" tabindex="-1" data-filter="resenas">Reseñas<span class="cnt">2</span></button>
+        <span class="ink" aria-hidden="true"></span>
       </div>
-      <div class="ch-grid" id="chGrid">
-      <article class="short reveal" data-cat="detras">
-        <div class="vreel">
-          <video preload="none" playsinline poster="edicion.jpg">
-            <source src="edicion.mp4" type="video/mp4">
-            <div class="poster-fallback">Subí edicion.mp4</div>
-          </video>
-          <button class="vplay" aria-label="Reproducir: Así editamos el contenido de tu marca"><span class="circle">__PLAY__</span></button>
-          <span class="dur">0:36</span>
-        </div>
-        <h3>Así editamos el contenido de tu marca</h3>
-        <p>CoMakers · Detrás de escena</p>
-      </article>
-      <article class="short reveal d1" data-cat="detras">
-        <div class="vreel">
-          <video preload="none" playsinline poster="estrategia.jpg">
-            <source src="estrategia.mp4" type="video/mp4">
-            <div class="poster-fallback">Subí estrategia.mp4</div>
-          </video>
-          <button class="vplay" aria-label="Reproducir: Por qué tu marca necesita una estrategia"><span class="circle">__PLAY__</span></button>
-          <span class="dur">0:45</span>
-        </div>
-        <h3>Por qué tu marca necesita una estrategia</h3>
-        <p>CoMakers · Detrás de escena</p>
-      </article>
-      <article class="short reveal d2" data-cat="resenas">
-        <div class="vreel">
-          <video preload="none" playsinline poster="resena-1.jpg">
-            <source src="resena-1.mp4" type="video/mp4">
-            <div class="poster-fallback">Subí resena-1.mp4</div>
-          </video>
-          <button class="vplay" aria-label="Reproducir: Lo que cuentan las marcas · Reseña 1"><span class="circle">__PLAY__</span></button>
-          <span class="dur">0:29</span>
-        </div>
-        <h3>Lo que cuentan las marcas · Reseña 1</h3>
-        <p>CoMakers · Reseña</p>
-      </article>
-      <article class="short reveal d3" data-cat="resenas">
-        <div class="vreel">
-          <video preload="none" playsinline poster="resena-2.jpg">
-            <source src="resena-2.mp4" type="video/mp4">
-            <div class="poster-fallback">Subí resena-2.mp4</div>
-          </video>
-          <button class="vplay" aria-label="Reproducir: Lo que cuentan las marcas · Reseña 2"><span class="circle">__PLAY__</span></button>
-          <span class="dur">1:13</span>
-        </div>
-        <h3>Lo que cuentan las marcas · Reseña 2</h3>
-        <p>CoMakers · Reseña</p>
-      </article>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== REVIEWS ===== -->
-<section class="reviews">
-  <div class="wrap">
-    <div class="head">
-      <span class="eyebrow reveal">reseñas</span>
-      <h2 class="h2 reveal d1" style="margin-top:10px;">Lo que dicen <em>de nosotras.</em></h2>
-      <p class="lead reveal d2">No lo decimos solo nosotras. Mirá lo que cuentan las marcas con las que trabajamos.</p>
-    </div>
-    <div class="ig-grid">
-      <div class="ig-card reveal">
-        <span class="igtag">Reseña</span>
-        <div class="vreel">
-          <video preload="none" playsinline poster="resena-1.jpg">
-            <source src="resena-1.mp4" type="video/mp4">
-            <div class="poster-fallback">Subí resena-1.mp4</div>
-          </video>
-          <button class="vplay" aria-label="Reproducir"><span class="circle">__PLAY__</span></button>
-        </div>
-        <a class="iglink" href="https://www.instagram.com/reel/DZoCFMUPkdT/" target="_blank" rel="noopener">↗ Ver en Instagram</a>
-      </div>
-      <div class="ig-card reveal d1">
-        <span class="igtag">Reseña</span>
-        <div class="vreel">
-          <video preload="none" playsinline poster="resena-2.jpg">
-            <source src="resena-2.mp4" type="video/mp4">
-            <div class="poster-fallback">Subí resena-2.mp4</div>
-          </video>
-          <button class="vplay" aria-label="Reproducir"><span class="circle">__PLAY__</span></button>
-        </div>
-        <a class="iglink" href="https://www.instagram.com/reel/DYVe5UauwfA/" target="_blank" rel="noopener">↗ Ver en Instagram</a>
+      <div class="ch-grid" id="chGrid" role="tabpanel" aria-labelledby="t-todos">
+        <article class="short" data-cat="detras">
+          <div class="vreel">
+            <video preload="none" playsinline poster="edicion.webp" aria-label="Video: Así editamos el contenido de tu marca">
+              <source src="edicion.mp4" type="video/mp4">
+            </video>
+            <button class="vplay" type="button" aria-label="Reproducir: Así editamos el contenido de tu marca (0:36)"><span class="circle"><svg aria-hidden="true"><use href="#play"/></svg></span></button>
+            <span class="cat" aria-hidden="true">Detrás de escena</span>
+            <span class="dur" aria-hidden="true">0:36</span>
+          </div>
+          <h3>Así editamos el contenido de tu marca</h3>
+          <p>CoMakers · Detrás de escena</p>
+        </article>
+        <article class="short" data-cat="detras">
+          <div class="vreel">
+            <video preload="none" playsinline poster="estrategia.webp" aria-label="Video: Por qué tu marca necesita una estrategia">
+              <source src="estrategia.mp4" type="video/mp4">
+            </video>
+            <button class="vplay" type="button" aria-label="Reproducir: Por qué tu marca necesita una estrategia (0:45)"><span class="circle"><svg aria-hidden="true"><use href="#play"/></svg></span></button>
+            <span class="cat" aria-hidden="true">Detrás de escena</span>
+            <span class="dur" aria-hidden="true">0:45</span>
+          </div>
+          <h3>Por qué tu marca necesita una estrategia</h3>
+          <p>CoMakers · Detrás de escena</p>
+        </article>
+        <article class="short" data-cat="resenas">
+          <div class="vreel">
+            <video preload="none" playsinline poster="resena-1.webp" aria-label="Video: reseña de una marca que trabaja con CoMakers">
+              <source src="resena-1.mp4" type="video/mp4">
+            </video>
+            <button class="vplay" type="button" aria-label="Reproducir: Lo que cuentan las marcas, reseña 1 (0:29)"><span class="circle"><svg aria-hidden="true"><use href="#play"/></svg></span></button>
+            <span class="cat" aria-hidden="true">Reseña</span>
+            <span class="dur" aria-hidden="true">0:29</span>
+          </div>
+          <h3>Lo que cuentan las marcas · Reseña 1</h3>
+          <p><a href="https://www.instagram.com/reel/DZoCFMUPkdT/" target="_blank" rel="noopener">Ver en Instagram ↗</a></p>
+        </article>
+        <article class="short" data-cat="resenas">
+          <div class="vreel">
+            <video preload="none" playsinline poster="resena-2.webp" aria-label="Video: reseña de una marca que trabaja con CoMakers">
+              <source src="resena-2.mp4" type="video/mp4">
+            </video>
+            <button class="vplay" type="button" aria-label="Reproducir: Lo que cuentan las marcas, reseña 2 (1:13)"><span class="circle"><svg aria-hidden="true"><use href="#play"/></svg></span></button>
+            <span class="cat" aria-hidden="true">Reseña</span>
+            <span class="dur" aria-hidden="true">1:13</span>
+          </div>
+          <h3>Lo que cuentan las marcas · Reseña 2</h3>
+          <p><a href="https://www.instagram.com/reel/DYVe5UauwfA/" target="_blank" rel="noopener">Ver en Instagram ↗</a></p>
+        </article>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ===== PANEL ===== -->
-<section class="panel-sec">
+<section class="panel-sec" aria-labelledby="h-panel">
   <div class="wrap">
     <div>
       <span class="eyebrow reveal">así trabajás con nosotras</span>
-      <h2 class="reveal d1">No te mandamos un PDF. <em>Te damos un panel.</em></h2>
-      <p class="reveal d2">Cada mes ves la performance de tu marca en un panel web propio: alcance, campañas, contenido y el plan del mes siguiente. Cuando quieras, desde donde quieras.</p>
-      <a class="btn btn-orange mag reveal d3" href="login-comakers.html">Ver el panel →</a>
+      <h2 id="h-panel" class="words">No te mandamos un PDF. <em>Te</em> <em>damos</em> <em>un</em> <em>panel.</em></h2>
+      <p class="reveal d2">Cada mes ves la performance de tu marca en un panel web propio. Cuando quieras, desde donde quieras.</p>
+      <ul class="feat">
+        <li class="reveal d2"><i aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#tick"/></svg></i>Alcance y resultados de tus campañas</li>
+        <li class="reveal d3"><i aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#tick"/></svg></i>El contenido que publicamos</li>
+        <li class="reveal d4"><i aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#tick"/></svg></i>El plan del mes siguiente</li>
+      </ul>
+      <div class="panel-ctas reveal d4">
+        <a class="btn btn-orange mag" href="login-comakers.html">Entrar al panel <span class="ar" aria-hidden="true">→</span></a>
+        <small>Para marcas que ya trabajan con nosotras.</small>
+      </div>
     </div>
-    <div class="dash reveal d2 tilt-dash">
-      <div class="dh">
-        <span class="dlogo"><img src="logo/comakers-rosa-verde.svg" alt="CoMakers" class="logo-img"></span>
-        <span class="pill">Panel · tu marca</span>
-      </div>
-      <div class="stat-grid">
-        <div class="stat"><div class="v" data-count="38" data-prefix="+" data-suffix="%">+0%</div><div class="l">Alcance</div></div>
-        <div class="stat"><div class="v" data-count="1200" data-format="k">0</div><div class="l">Interacciones</div></div>
-        <div class="stat"><div class="v" data-count="24" data-prefix="+">+0</div><div class="l">Mensajes</div></div>
-      </div>
-      <div class="bars" id="bars">
-        <i style="--h:38%"></i><i style="--h:52%"></i><i style="--h:44%"></i><i style="--h:67%"></i><i style="--h:58%"></i><i style="--h:79%"></i><i style="--h:71%"></i><i style="--h:92%"></i>
+    <div class="dash-wrap reveal d2">
+      <div class="dash" id="dash" role="img" aria-label="Ejemplo ilustrativo del panel de CoMakers">
+        <div class="dh">
+          <img src="logo/comakers-rosa-verde.svg" alt="" class="logo-img" width="74" height="36">
+          <span class="pill">Ejemplo ilustrativo</span>
+        </div>
+        <div class="tabs"><span class="on">Resumen</span><span>Campañas</span><span>Contenido</span><span>Plan</span></div>
+        <div class="stat-grid">
+          <div class="stat"><div class="v" data-count="38" data-prefix="+" data-suffix="%">+38%</div><div class="l">Alcance</div></div>
+          <div class="stat"><div class="v" data-count="1200" data-format="k">1.2k</div><div class="l">Interacciones</div></div>
+          <div class="stat"><div class="v" data-count="24" data-prefix="+">+24</div><div class="l">Mensajes</div></div>
+        </div>
+        <div class="chart">
+          <div class="ct"><span>Alcance del mes</span><span>semana a semana</span></div>
+          <svg viewBox="0 0 320 90" preserveAspectRatio="none">
+            <defs><linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB040" stop-opacity=".35"/><stop offset="1" stop-color="#FFB040" stop-opacity="0"/></linearGradient></defs>
+            <path class="area" d="M4 74 C40 70 60 58 92 60 S150 40 180 44 S240 22 268 24 S300 10 316 8 L316 90 L4 90 Z"/>
+            <path class="line" id="chartLine" d="M4 74 C40 70 60 58 92 60 S150 40 180 44 S240 22 268 24 S300 10 316 8"/>
+            <circle class="pt" cx="316" cy="8" r="6"/>
+          </svg>
+        </div>
+        <div class="bars">
+          <i style="--h:38%"></i><i style="--h:52%"></i><i style="--h:44%"></i><i style="--h:67%"></i><i style="--h:58%"></i><i style="--h:79%"></i><i style="--h:71%"></i><i style="--h:92%"></i>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
+<!-- ===== PREGUNTAS ===== -->
+<section class="faq" id="preguntas" aria-labelledby="h-faq">
+  <div class="wrap faq-grid">
+    <div class="faq-side">
+      <span class="eyebrow reveal">preguntas frecuentes</span>
+      <h2 id="h-faq" class="h2 words" style="margin-top:14px">Lo que nos <em>preguntan</em> <em>siempre.</em></h2>
+      <p class="reveal d2">¿Te quedó otra duda? Escribinos y te respondemos nosotras.</p>
+      <a class="btn btn-teal mag reveal d3" href="https://wa.me/5492494209868?text=Hola%20CoMakers!%20Tengo%20una%20pregunta" data-wa="Hola CoMakers! Tengo una pregunta" target="_blank" rel="noopener"><svg width="18" height="18" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg>Preguntar por WhatsApp</a>
+    </div>
+    <div class="qa reveal d1">
+      <details>
+        <summary>¿Trabajan solo con marcas de Tandil?<span class="pm" aria-hidden="true"></span></summary>
+        <div class="ans"><p>No. Estamos en Tandil y trabajamos con marcas de todo el país: a distancia, pero siempre cerca de tu marca.</p></div>
+      </details>
+      <details>
+        <summary>¿Cuánto cuesta trabajar con ustedes?<span class="pm" aria-hidden="true"></span></summary>
+        <div class="ans"><p>Depende de lo que necesite tu marca. No publicamos precios porque armamos cada propuesta según tu negocio y tu presupuesto. <a href="https://wa.me/5492494209868?text=Hola%20CoMakers!%20Quiero%20saber%20precios" data-wa="Hola CoMakers! Quiero saber precios" target="_blank" rel="noopener">Escribinos por WhatsApp</a> y te pasamos el detalle.</p></div>
+      </details>
+      <details>
+        <summary>¿Por dónde conviene empezar?<span class="pm" aria-hidden="true"></span></summary>
+        <div class="ans"><p>Si querés ordenar tu Instagram, la <a href="servicios.html#one-shot">Reunión One Shot</a> es el primer paso. Si buscás que te acompañemos un tiempo, el <a href="servicios.html#plan-despegue">Plan Despegue</a> son 3 meses para encaminar tu marca.</p></div>
+      </details>
+      <details>
+        <summary>¿Ustedes graban el contenido?<span class="pm" aria-hidden="true"></span></summary>
+        <div class="ans"><p>Con <a href="servicios.html#creacion-completa">Creación Completa</a>, sí: lo pensamos, filmamos y editamos nosotras. Con <a href="servicios.html#co-creacion">Co-Creación</a> la estrategia y las fichas con tomas y guiones son nuestras, el protagonismo es tuyo, y editamos cada pieza.</p></div>
+      </details>
+      <details>
+        <summary>¿Cómo sé si está funcionando?<span class="pm" aria-hidden="true"></span></summary>
+        <div class="ans"><p>Cada mes ves los resultados en tu panel web: alcance, campañas, contenido y el plan del mes siguiente. Te mostramos las métricas que mueven tu negocio, no las que quedan lindas en una captura.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
 <!-- ===== FILAS DE ACCIÓN ===== -->
-<section class="acciones">
+<section class="acciones" aria-labelledby="h-acc">
   <div class="wrap">
     <div class="acc-head">
       <span class="eyebrow reveal">¿arrancamos?</span>
-      <h2 class="reveal d1">Hagamos algo que <em>se note.</em></h2>
+      <h2 id="h-acc" class="words">Hagamos algo que <em>se</em> <em>note.</em></h2>
     </div>
     <div class="acc-list">
-      <a class="acc-row reveal" href="https://wa.me/5492494209868?text=Hola%20CoMakers!%20Quiero%20potenciar%20mi%20marca%20%E2%9C%A8" target="_blank" rel="noopener">
+      <a class="acc-row reveal" href="https://wa.me/5492494209868?text=Hola%20CoMakers!%20Quiero%20potenciar%20mi%20marca%20%E2%9C%A8" data-wa target="_blank" rel="noopener">
         <span class="acc-q">Tengo una marca</span>
         <span class="acc-go"><span class="t">Trabajemos juntas</span><span class="acc-arr" aria-hidden="true">→</span></span>
       </a>
@@ -632,10 +816,10 @@
         <span class="acc-go"><span class="t">Ver servicios</span><span class="acc-arr" aria-hidden="true">→</span></span>
       </a>
       <div class="acc-row follow reveal d2">
-        <span class="acc-q">Seguinos →</span>
+        <span class="acc-q">Seguinos <span aria-hidden="true">→</span></span>
         <div class="acc-icons">
-          <a class="acc-ic" href="https://www.instagram.com/co.makers_/" target="_blank" rel="noopener"><span class="b"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg></span>@co.makers_</a>
-          <a class="acc-ic wa" href="https://wa.me/5492494209868?text=Hola%20CoMakers!%20Quiero%20potenciar%20mi%20marca%20%E2%9C%A8" target="_blank" rel="noopener"><span class="b"><svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M16 .4C7.4.4.4 7.4.4 16c0 2.8.7 5.5 2.1 7.9L.3 31.7l8-2.1c2.3 1.3 4.9 1.9 7.6 1.9h.1c8.6 0 15.6-7 15.6-15.6C31.6 7.4 24.6.4 16 .4zm0 28.5h-.1c-2.4 0-4.8-.6-6.8-1.9l-.5-.3-4.7 1.2 1.3-4.6-.3-.5C3.5 20.5 2.8 18.3 2.8 16 2.8 8.7 8.7 2.8 16 2.8 23.3 2.8 29.2 8.7 29.2 16S23.3 28.9 16 28.9zm7.3-9.6c-.4-.2-2.4-1.2-2.7-1.3-.4-.1-.6-.2-.9.2-.3.4-1 1.3-1.3 1.6-.2.2-.5.3-.9.1-.4-.2-1.7-.6-3.2-2-1.2-1.1-2-2.4-2.2-2.8-.2-.4 0-.6.2-.8.2-.2.4-.5.6-.7.2-.3.3-.4.4-.7.1-.3.1-.5 0-.7-.1-.2-.9-2.2-1.3-3-.3-.8-.7-.7-.9-.7h-.8c-.3 0-.7.1-1.1.5-.4.4-1.5 1.4-1.5 3.5s1.5 4.1 1.7 4.3c.2.3 3 4.6 7.3 6.4 1 .4 1.8.7 2.4.9 1 .3 1.9.3 2.7.2.8-.1 2.4-1 2.8-1.9.3-.9.3-1.7.2-1.9-.1-.2-.4-.3-.8-.5z"/></svg></span>WhatsApp</a>
+          <a class="acc-ic" href="https://www.instagram.com/co.makers_/" target="_blank" rel="noopener"><span class="b"><svg aria-hidden="true"><use href="#ig"/></svg></span>@co.makers_</a>
+          <a class="acc-ic wa" href="https://wa.me/5492494209868?text=Hola%20CoMakers!%20Quiero%20potenciar%20mi%20marca%20%E2%9C%A8" data-wa target="_blank" rel="noopener"><span class="b"><svg aria-hidden="true" fill="currentColor"><use href="#wa"/></svg></span>WhatsApp</a>
         </div>
       </div>
     </div>
@@ -643,129 +827,159 @@
   </div>
 </section>
 
+</main>
+
 <!-- ===== FOOTER ===== -->
-<footer>
+<footer class="site">
+  <span class="foot-spark" aria-hidden="true"><svg><use href="#st"/></svg></span>
   <div class="foot-grid">
     <div>
-      <div class="foot-logo"><img src="logo/comakers-rosa-verde.svg" alt="CoMakers" class="logo-img"></div>
+      <div class="foot-logo"><img src="logo/comakers-rosa-verde.svg" alt="CoMakers" class="logo-img" width="157" height="76" loading="lazy"></div>
       <div class="foot-meta">Agencia de marketing digital · Tandil, Buenos Aires</div>
-      <div class="foot-meta">© 2026 CoMakers. Hecho en Tandil.</div>
+      <div class="foot-meta">© <span data-year>2026</span> CoMakers. Hecho en Tandil.</div>
       <div class="foot-legal">Delfina Felice · CUIT 27-39162785-7<br>Quirno Costa 649, B6550 Bolívar, Buenos Aires, Argentina · <a href="privacidad.html">Privacidad</a></div>
     </div>
-    <div class="foot-links">
+    <nav class="foot-links" aria-label="Pie de página">
       <a href="servicios.html">Servicios</a>
       <a href="nosotras.html">Nosotras</a>
-      <a href="https://wa.me/5492494209868?text=Hola%20CoMakers!%20Quiero%20potenciar%20mi%20marca%20%E2%9C%A8" target="_blank" rel="noopener">Contacto</a>
+      <a href="https://wa.me/5492494209868?text=Hola%20CoMakers!%20Quiero%20potenciar%20mi%20marca%20%E2%9C%A8" data-wa target="_blank" rel="noopener">Contacto</a>
       <a href="https://www.instagram.com/co.makers_/" target="_blank" rel="noopener">Instagram</a>
-    </div>
+    </nav>
   </div>
 </footer>
 
-<!-- ===== ENERGY TOGGLE removed — locked to Lúdico ===== -->
-
-<script>
-/* ============ íconos SVG ============ */
-const SVGS = {
-  PLAY:`<svg viewBox="0 0 24 24"><path d="M6 4 L20 12 L6 20 Z"/></svg>`,
-  SPARK_S:`<svg viewBox="0 0 100 100"><path d="M50 0C55 36 64 45 100 50C64 55 55 64 50 100C45 64 36 55 0 50C36 45 45 36 50 0Z"/></svg>`
-};
-document.querySelectorAll('.vplay .circle').forEach(el=>{
-  el.innerHTML = el.innerHTML.replace('__PLAY__',SVGS.PLAY);
-});
-
-/* ============ marquee build ============ */
-const words=['contenido','pauta','producción','data','marca','comunidad'];
-const bi=`<span class="bi">${SVGS.SPARK_S}</span>`;
-const oneSet=words.map(w=>`<span>${w} ${bi}</span>`).join('');
-document.getElementById('bandTrack').innerHTML=oneSet+oneSet; // doubled for seamless loop
-
-/* ============ state ============ */
-const RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(RM) document.body.classList.add('rm');
-
-/* ============ reveal on scroll ============ */
-const io=new IntersectionObserver((es)=>{
-  es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-},{threshold:.14});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-
-/* ============ stat counters ============ */
-function animateCount(el){
-  const target=+el.dataset.count, fmt=el.dataset.format, pre=el.dataset.prefix||'', suf=el.dataset.suffix||'';
-  if(RM){ el.textContent = pre + (fmt==='k' ? (target/1000)+'k' : target) + suf; return; }
-  const dur=1100, t0=performance.now();
-  function step(t){
-    const p=Math.min((t-t0)/dur,1), e=1-Math.pow(1-p,3), val=Math.round(target*e);
-    el.textContent = pre + (fmt==='k' ? (val/1000).toFixed(val>=1000?1:1)+'k' : val) + suf;
-    if(p<1) requestAnimationFrame(step);
-  }
-  requestAnimationFrame(step);
-}
-const statIO=new IntersectionObserver((es)=>{
-  es.forEach(e=>{ if(e.isIntersecting){ animateCount(e.target); statIO.unobserve(e.target); } });
-},{threshold:.6});
-document.querySelectorAll('[data-count]').forEach(el=>statIO.observe(el));
-
-/* bars grow */
-const barsIO=new IntersectionObserver((es)=>{
-  es.forEach(e=>{ if(e.isIntersecting){ e.target.querySelectorAll('i').forEach(i=>{ i.style.height=i.style.getPropertyValue('--h'); }); barsIO.unobserve(e.target); } });
-},{threshold:.5});
-const barsEl=document.getElementById('bars'); if(barsEl) barsIO.observe(barsEl);
-
-/* ============ self-hosted video reels (click to play) ============ */
-document.querySelectorAll('.vreel').forEach(card=>{
-  const v=card.querySelector('video');
-  const btn=card.querySelector('.vplay');
-  if(!v||!btn) return;
-  btn.addEventListener('click',()=>{
-    v.setAttribute('controls','');     // native controls once playing
-    card.classList.add('playing');
-    const p=v.play();
-    if(p&&p.catch) p.catch(()=>{});    // ignore autoplay-block errors
-  });
-  // if it ends, bring back the big play button
-  v.addEventListener('ended',()=>{ card.classList.remove('playing'); v.removeAttribute('controls'); });
-});
-
-/* ============ un solo video a la vez (en toda la página) ============ */
-document.addEventListener('play',(ev)=>{
-  document.querySelectorAll('video').forEach(v=>{ if(v!==ev.target && !v.paused) v.pause(); });
-},true);
-
-/* ============ canal: pestañas que filtran ============ */
-const chTabs=document.querySelectorAll('.ch-tab');
-chTabs.forEach(tab=>tab.addEventListener('click',()=>{
-  const f=tab.dataset.filter;
-  chTabs.forEach(t=>t.setAttribute('aria-selected',t===tab?'true':'false'));
-  document.querySelectorAll('#chGrid .short').forEach(card=>{
-    const show = f==='todos' || card.dataset.cat===f;
-    if(!show){ const v=card.querySelector('video'); if(v && !v.paused) v.pause(); }
-    card.hidden=!show;
-    if(show) card.classList.add('in');
-  });
-}));
-
-/* ============ burger ============ */
-const burger=document.getElementById('burger'), navlinks=document.getElementById('navlinks');
-burger.addEventListener('click',()=>navlinks.classList.toggle('open'));
-
-</script>
-<!-- WhatsApp flotante -->
-<style>
-  .wa-fab{position:fixed;right:22px;bottom:22px;z-index:90;width:58px;height:58px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.18);transition:transform .18s,box-shadow .18s;}
-  .wa-fab:hover{transform:scale(1.07);box-shadow:0 8px 26px rgba(0,0,0,.24);}
-  .wa-fab svg{width:32px;height:32px;}
-  .wa-fab::after{content:"";position:absolute;inset:0;border-radius:50%;animation:wa-pulse 2.8s ease-out infinite;}
-  @keyframes wa-pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.45);}70%{box-shadow:0 0 0 15px rgba(37,211,102,0);}100%{box-shadow:0 0 0 0 rgba(37,211,102,0);}}
-  @media(max-width:760px){.wa-fab{right:16px;bottom:16px;width:54px;height:54px;}}
-</style>
-<a class="wa-fab" id="waFab" href="#" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
-  <svg viewBox="0 0 32 32" fill="#fff"><path d="M16 .4C7.4.4.4 7.4.4 16c0 2.8.7 5.5 2.1 7.9L.3 31.7l8-2.1c2.3 1.3 4.9 1.9 7.6 1.9h.1c8.6 0 15.6-7 15.6-15.6C31.6 7.4 24.6.4 16 .4zm0 28.5h-.1c-2.4 0-4.8-.6-6.8-1.9l-.5-.3-4.7 1.2 1.3-4.6-.3-.5C3.5 20.5 2.8 18.3 2.8 16 2.8 8.7 8.7 2.8 16 2.8 23.3 2.8 29.2 8.7 29.2 16S23.3 28.9 16 28.9zm7.3-9.6c-.4-.2-2.4-1.2-2.7-1.3-.4-.1-.6-.2-.9.2-.3.4-1 1.3-1.3 1.6-.2.2-.5.3-.9.1-.4-.2-1.7-.6-3.2-2-1.2-1.1-2-2.4-2.2-2.8-.2-.4 0-.6.2-.8.2-.2.4-.5.6-.7.2-.3.3-.4.4-.7.1-.3.1-.5 0-.7-.1-.2-.9-2.2-1.3-3-.3-.8-.7-.7-.9-.7h-.8c-.3 0-.7.1-1.1.5-.4.4-1.5 1.4-1.5 3.5s1.5 4.1 1.7 4.3c.2.3 3 4.6 7.3 6.4 1 .4 1.8.7 2.4.9 1 .3 1.9.3 2.7.2.8-.1 2.4-1 2.8-1.9.3-.9.3-1.7.2-1.9-.1-.2-.4-.3-.8-.5z"/></svg>
+<a class="wa-fab" href="https://wa.me/5492494209868?text=Hola%20CoMakers!%20Quiero%20potenciar%20mi%20marca%20%E2%9C%A8" data-wa target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+  <svg aria-hidden="true"><use href="#wa"/></svg><span class="tip" aria-hidden="true">¿Charlamos?</span>
 </a>
+
+<script src="sitio.js"></script>
 <script>
-  const WA_NUMBER = "5492494209868";
-  const WA_MSG = encodeURIComponent("Hola CoMakers! Quiero potenciar mi marca ✨");
-  document.getElementById('waFab').href = "https://wa.me/" + WA_NUMBER + "?text=" + WA_MSG;
+(function(){
+  'use strict';
+  var d=document, RM=window.CM.RM, FINE=window.CM.FINE;
+
+  /* ---------- marquee que acelera cuando scrolleás ---------- */
+  var track=d.getElementById('bandTrack');
+  var words=['contenido','pauta','producción','data','marca','comunidad'];
+  var one=words.map(function(w){ return '<span>'+w+' <span class="bi"><svg><use href="#st"/></svg></span></span>'; }).join('');
+  track.innerHTML=one+one;
+  if(!RM){
+    var x=0, last=window.scrollY, boost=0, half=0, visible=true;
+    function measure(){ half=track.scrollWidth/2; }
+    measure(); window.addEventListener('resize',measure);
+    if(d.fonts&&d.fonts.ready) d.fonts.ready.then(measure);
+    if('IntersectionObserver' in window) new IntersectionObserver(function(es){ visible=es[0].isIntersecting; }).observe(track);
+    (function loop(){
+      var y=window.scrollY, dy=y-last; last=y;
+      boost+=(Math.min(Math.abs(dy),60)*.06-boost)*.08;
+      if(visible){
+        x-=.45+boost*1.6;
+        if(half && -x>=half) x+=half;
+        track.style.transform='translate3d('+x.toFixed(2)+'px,0,0)';
+      }
+      requestAnimationFrame(loop);
+    })();
+  }
+
+  /* ---------- parallax del collage del hero (mouse + scroll) ---------- */
+  var art=d.querySelector('.hero-art');
+  if(art && !RM){
+    var layers=art.querySelectorAll('.layer'), mx=0, my=0, sy=0;
+    function paint(){
+      layers.forEach(function(l){
+        var k=+l.dataset.depth;
+        l.style.transform='translate3d('+(mx*k).toFixed(1)+'px,'+(my*k - sy*k*.04).toFixed(1)+'px,0)';
+      });
+    }
+    if(FINE) window.addEventListener('pointermove',function(e){
+      mx=(e.clientX/window.innerWidth-.5)*-.9; my=(e.clientY/window.innerHeight-.5)*-.9; requestAnimationFrame(paint);
+    },{passive:true});
+    window.addEventListener('scroll',function(){ sy=Math.min(window.scrollY,900); requestAnimationFrame(paint); },{passive:true});
+  }
+
+  /* ---------- cómo trabajamos: la línea se llena al bajar ---------- */
+  var steps=d.getElementById('steps'), stepEls=steps.querySelectorAll('.step');
+  function fill(){
+    var r=steps.getBoundingClientRect(), vh=window.innerHeight;
+    var p=RM?1:Math.max(0,Math.min(1,(vh*.75-r.top)/(r.height*.9)));
+    steps.style.setProperty('--fill',p.toFixed(3));
+    stepEls.forEach(function(s,i){ s.classList.toggle('on',p>0 && p>=(i/(stepEls.length-1))-.02); });
+  }
+  window.addEventListener('scroll',function(){ requestAnimationFrame(fill); },{passive:true});
+  window.addEventListener('resize',fill); fill();
+
+  /* ---------- panel: números que cuentan + inclinación con el mouse ---------- */
+  var dash=d.getElementById('dash');
+  function count(el){
+    var t=+el.dataset.count, fmt=el.dataset.format, pre=el.dataset.prefix||'', suf=el.dataset.suffix||'';
+    function show(v){ el.textContent=pre+(fmt==='k'?(v/1000).toFixed(1)+'k':v)+suf; }
+    var t0=performance.now(), dur=1400;
+    (function step(n){ var p=Math.min((n-t0)/dur,1), e=1-Math.pow(1-p,3); show(Math.round(t*e)); if(p<1) requestAnimationFrame(step); })(t0);
+  }
+  var line=d.getElementById('chartLine');
+  if(line && line.getTotalLength) dash.style.setProperty('--len',Math.ceil(line.getTotalLength()));
+  if('IntersectionObserver' in window && !RM){
+    dash.querySelectorAll('[data-count]').forEach(function(el){ el.textContent=(el.dataset.prefix||'')+'0'+(el.dataset.suffix||''); });
+    var dio=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ dash.classList.add('in'); dash.querySelectorAll('[data-count]').forEach(count); dio.disconnect(); } }); },{threshold:.45});
+    dio.observe(dash);
+  } else dash.classList.add('in');
+  if(FINE && !RM){
+    dash.addEventListener('pointermove',function(e){
+      var r=dash.getBoundingClientRect(), px=(e.clientX-r.left)/r.width-.5, py=(e.clientY-r.top)/r.height-.5;
+      dash.style.transform='rotateY('+(px*10).toFixed(2)+'deg) rotateX('+(-py*8).toFixed(2)+'deg)';
+    });
+    dash.addEventListener('pointerleave',function(){ dash.style.transform=''; });
+  }
+
+  /* ---------- canal: pestañas que filtran (con flechas del teclado) ---------- */
+  var tabs=[].slice.call(d.querySelectorAll('.ch-tab')), ink=d.querySelector('.ch-tabs .ink'), grid=d.getElementById('chGrid');
+  function moveInk(t){ if(!t) return; ink.style.width=(t.offsetWidth-20)+'px'; ink.style.transform='translateX('+(t.offsetLeft+10)+'px)'; }
+  function current(){ return d.querySelector('.ch-tab[aria-selected="true"]'); }
+  function select(tab,focus){
+    var f=tab.dataset.filter;
+    tabs.forEach(function(t){ var on=t===tab; t.setAttribute('aria-selected',on?'true':'false'); t.tabIndex=on?0:-1; });
+    grid.setAttribute('aria-labelledby',tab.id);
+    grid.querySelectorAll('.short').forEach(function(card){
+      var show=f==='todos'||card.dataset.cat===f;
+      if(!show){ var v=card.querySelector('video'); if(v&&!v.paused) v.pause(); }
+      card.hidden=!show;
+      if(show&&!RM){ card.classList.remove('pop'); void card.offsetWidth; card.classList.add('pop'); }
+    });
+    grid.scrollLeft=0;
+    moveInk(tab);
+    if(focus) tab.focus();
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){ select(t); });
+    t.addEventListener('keydown',function(e){
+      var k=e.key, n=null;
+      if(k==='ArrowRight') n=tabs[(i+1)%tabs.length];
+      else if(k==='ArrowLeft') n=tabs[(i-1+tabs.length)%tabs.length];
+      else if(k==='Home') n=tabs[0]; else if(k==='End') n=tabs[tabs.length-1];
+      if(n){ e.preventDefault(); select(n,true); }
+    });
+  });
+  moveInk(tabs[0]);
+  window.addEventListener('resize',function(){ moveInk(current()); });
+  if(d.fonts&&d.fonts.ready) d.fonts.ready.then(function(){ moveInk(current()); });
+
+  /* ---------- preguntas: abrir y cerrar con animación de alto ---------- */
+  d.querySelectorAll('.qa details').forEach(function(det){
+    var sum=det.querySelector('summary'), body=det.querySelector('.ans');
+    sum.addEventListener('click',function(e){
+      if(RM || !body.animate) return;
+      e.preventDefault();
+      if(det.open){
+        var h=body.offsetHeight;
+        body.animate([{height:h+'px',opacity:1},{height:'0px',opacity:0}],{duration:280,easing:'cubic-bezier(.22,1,.36,1)'}).onfinish=function(){ det.open=false; };
+      } else {
+        det.open=true;
+        var h2=body.offsetHeight;
+        body.animate([{height:'0px',opacity:0},{height:h2+'px',opacity:1}],{duration:380,easing:'cubic-bezier(.22,1,.36,1)'});
+      }
+    });
+  });
+})();
 </script>
 </body>
 </html>

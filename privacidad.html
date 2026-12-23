@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-AR" class="no-js">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#3D8078">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -18,23 +19,10 @@
 <meta property="og:locale" content="es_AR">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500;1,600;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sitio.css">
+<script>!function(h){h.className=h.className.replace("no-js","js");setTimeout(function(){if(!window.CM)h.className=h.className.replace("js","no-js")},3000)}(document.documentElement)</script>
 <style>
-  :root{
-    --orange:#FFB040;--pink:#FFD0FC;--teal:#3D8078;--teal-d:#2C625B;
-    --ink:#20302E;--ink-soft:#5F726F;--line:#E7E2E8;--cream:#FFF9F3;--white:#FFFFFF;
-    --on-orange:#3A2600;
-    --font:'Poppins',system-ui,-apple-system,sans-serif;
-  }
-  *{box-sizing:border-box;margin:0;padding:0;}
-  html{scroll-behavior:smooth;}
-  body{font-family:var(--font);background:var(--cream) url("paper-bg.jpg") center top/cover fixed;color:var(--ink);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;position:relative;}
-  .paper-veil{position:fixed;inset:0;z-index:-1;background:rgba(255,249,243,.30);pointer-events:none;}
-  ::selection{background:var(--pink);color:var(--ink);}
-  a{color:inherit;text-decoration:none;}
-  img{max-width:100%;display:block;}
-
-
   /* ---------- documento ---------- */
   .doc{max-width:760px;margin:0 auto;padding:60px 40px 80px;}
   .doc .eyebrow{display:inline-block;background:var(--pink);color:var(--ink);font-family:var(--font);font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;line-height:1.4;padding:6px 14px;border-radius:999px;margin-bottom:14px;}
@@ -47,7 +35,7 @@
   .doc ul{margin:12px 0 12px 2px;padding-left:22px;}
   .doc li{margin-top:7px;}
   .doc strong{font-weight:600;color:var(--ink);}
-  .doc a{color:var(--teal);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;}
+  .doc a{color:var(--teal-d);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;}
   .doc a:hover{color:var(--ink);}
   .doc code{font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:.88em;background:var(--white);border:1px solid var(--line);border-radius:5px;padding:1px 5px;}
   .doc .tabla-wrap{overflow-x:auto;margin-top:16px;}
@@ -61,69 +49,26 @@
     .doc{padding:44px 22px 64px;}
   }
 
-  /* ===== nav (pills) + footer — bloque compartido: igual en index, servicios, nosotras y privacidad ===== */
-  nav{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px 40px;background:rgba(255,249,243,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);}
-  .logo{display:inline-flex;align-items:center;flex:0 0 auto;font-weight:800;font-size:22px;line-height:1;color:var(--teal);letter-spacing:-.02em;}
-  .logo .co{color:var(--teal);}
-  .logo .mk{color:var(--orange);}
-  /* Logo final (logo/): en el nav la versión verde con letras rosas, en el footer (fondo verde) la rosa. */
-  .logo .logo-img{height:46px;width:auto;display:block;}
-  .foot-logo .logo-img{height:76px;width:auto;display:block;}
-  .navlinks{display:flex;align-items:center;gap:12px;}
-  .navpill{display:flex;align-items:center;gap:2px;padding:4px;background:rgba(255,255,255,.72);border:1.5px solid var(--line);border-radius:999px;}
-  .navpill a{padding:8px 18px;border-radius:999px;font-weight:500;font-size:14.5px;line-height:1.2;color:var(--ink-soft);transition:background .2s,color .2s;}
-  .navpill a:hover{color:var(--ink);background:rgba(255,208,252,.5);}
-  .navpill a.active{background:var(--pink);color:var(--ink);font-weight:600;}
-  .navcta{background:var(--teal);color:var(--white);padding:11px 22px;border:1.5px solid var(--teal);border-radius:999px;font-weight:500;font-size:14.5px;line-height:1.2;transition:background .2s,border-color .2s;}
-  .navcta:hover{background:var(--teal-d);border-color:var(--teal-d);}
-  .burger{display:none;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;align-items:center;background:var(--white);border:1.5px solid var(--teal);border-radius:50%;cursor:pointer;}
-  .burger span{width:18px;height:2px;background:var(--teal);border-radius:2px;transition:transform .25s,opacity .2s;}
-  .navlinks.open ~ .burger span:nth-child(1){transform:translateY(7px) rotate(45deg);}
-  .navlinks.open ~ .burger span:nth-child(2){opacity:0;}
-  .navlinks.open ~ .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
-
-  footer{background:var(--teal);color:var(--white);}
-  .foot-grid{max-width:1120px;margin:0 auto;padding:54px 40px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;}
-  .foot-logo{font-weight:800;font-size:28px;line-height:1;color:var(--white);letter-spacing:-.02em;}
-  /* Footer oscuro: "Co" en blanco, "Makers" en naranja. */
-  .foot-logo .co{color:var(--white);}
-  .foot-logo .mk{color:var(--orange);}
-  .foot-meta{font-size:13px;color:rgba(255,255,255,.92);margin-top:8px;}
-  .foot-legal{font-size:11.5px;color:rgba(255,255,255,.92);margin-top:14px;line-height:1.5;}
-  .foot-legal a{color:rgba(255,255,255,.92);text-decoration:underline;text-underline-offset:2px;}
-  .foot-legal a:hover{color:var(--pink);}
-  .foot-links{display:flex;gap:22px;font-size:14px;color:rgba(255,255,255,.92);flex-wrap:wrap;}
-  .foot-links a:hover{color:var(--pink);}
-
-  @media(max-width:760px){
-    nav{padding:10px 16px;}
-    .burger{display:flex;}
-    .navlinks{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:12px;padding:16px;background:var(--cream);border-bottom:1px solid var(--line);box-shadow:0 14px 24px rgba(32,48,46,.10);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .2s,transform .2s,visibility 0s .2s;}
-    .navlinks.open{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s;}
-    .navpill{flex-direction:column;align-items:stretch;border-radius:22px;padding:6px;}
-    .navpill a{text-align:center;padding:12px 18px;font-size:16px;}
-    .navcta{text-align:center;padding:14px 22px;font-size:16px;}
-    .foot-grid{flex-direction:column;align-items:flex-start;padding:48px 16px 96px;}
-  }
 </style>
 </head>
 <body>
-<div class="paper-veil"></div>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="st" viewBox="0 0 100 100"><path d="M50 0C55 36 64 45 100 50C64 55 55 64 50 100C45 64 36 55 0 50C36 45 45 36 50 0Z"/></symbol></defs></svg>
 
-<nav>
-  <a href="index.html" class="logo" aria-label="CoMakers inicio"><img src="logo/comakers-verde-rosa.svg" alt="" class="logo-img"></a>
+<nav class="site" aria-label="Principal">
+  <a href="./" class="logo" aria-label="CoMakers, inicio"><img src="logo/comakers-verde-rosa.svg" alt="" class="logo-img" width="95" height="46"></a>
   <div class="navlinks" id="navlinks">
     <div class="navpill">
-      <a href="index.html">Inicio</a>
+      <a href="./">Inicio</a>
       <a href="servicios.html">Servicios</a>
       <a href="nosotras.html">Nosotras</a>
     </div>
-    <a class="navcta" href="https://wa.me/5492494209868?text=Hola%20CoMakers!%20Quiero%20potenciar%20mi%20marca%20%E2%9C%A8" target="_blank" rel="noopener">Trabajemos juntas</a>
+    <a class="navcta" href="https://wa.me/5492494209868?text=Hola%20CoMakers!%20Quiero%20potenciar%20mi%20marca%20%E2%9C%A8" data-wa target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>Trabajemos juntas</a>
   </div>
-  <button class="burger" id="burger" aria-label="Menú"><span></span><span></span><span></span></button>
+  <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span></button>
 </nav>
 
-<main class="doc">
+<main class="doc" id="contenido">
   <span class="eyebrow">la letra chica, clara</span>
   <h1>Política de privacidad</h1>
   <p class="updated"><strong>Última actualización: 7 de octubre de 2026</strong></p>
@@ -243,30 +188,24 @@
   Quirno Costa 649, B6550 Bolívar, Buenos Aires, Argentina</p>
 </main>
 
-<footer>
+<footer class="site">
+  <span class="foot-spark" aria-hidden="true"><svg><use href="#st"/></svg></span>
   <div class="foot-grid">
     <div>
-      <div class="foot-logo"><img src="logo/comakers-rosa-verde.svg" alt="CoMakers" class="logo-img"></div>
+      <div class="foot-logo"><img src="logo/comakers-rosa-verde.svg" alt="CoMakers" class="logo-img" width="157" height="76" loading="lazy"></div>
       <div class="foot-meta">Agencia de marketing digital · Tandil, Buenos Aires</div>
-      <div class="foot-meta">© 2026 CoMakers. Hecho en Tandil.</div>
+      <div class="foot-meta">© <span data-year>2026</span> CoMakers. Hecho en Tandil.</div>
       <div class="foot-legal">Delfina Felice · CUIT 27-39162785-7<br>Quirno Costa 649, B6550 Bolívar, Buenos Aires, Argentina · <a href="privacidad.html">Privacidad</a></div>
     </div>
-    <div class="foot-links">
+    <nav class="foot-links" aria-label="Pie de página">
       <a href="servicios.html">Servicios</a>
       <a href="nosotras.html">Nosotras</a>
-      <a href="https://wa.me/5492494209868?text=Hola%20CoMakers!%20Quiero%20potenciar%20mi%20marca%20%E2%9C%A8" target="_blank" rel="noopener">Contacto</a>
+      <a href="https://wa.me/5492494209868?text=Hola%20CoMakers!%20Quiero%20potenciar%20mi%20marca%20%E2%9C%A8" data-wa target="_blank" rel="noopener">Contacto</a>
       <a href="https://www.instagram.com/co.makers_/" target="_blank" rel="noopener">Instagram</a>
-    </div>
+    </nav>
   </div>
 </footer>
 
-<script>
-  // Mismo toggle de menú mobile que la home.
-  (function () {
-    var b = document.getElementById('burger');
-    var n = document.getElementById('navlinks');
-    if (b && n) b.addEventListener('click', function () { n.classList.toggle('open'); });
-  })();
-</script>
+<script src="sitio.js"></script>
 </body>
 </html>

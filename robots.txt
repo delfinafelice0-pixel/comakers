@@ -1,0 +1,24 @@
+# CoMakers · comakers.com.ar
+# El sitio público son la home, servicios, nosotras y privacidad.
+# Los paneles y herramientas internas piden sesión: no tiene sentido indexarlos.
+User-agent: *
+Allow: /
+Disallow: /administracion.html
+Disallow: /interno.html
+Disallow: /panel.html
+Disallow: /panel-comakers.html
+Disallow: /crm.html
+Disallow: /diagramas.html
+Disallow: /flujos.html
+Disallow: /puente.html
+Disallow: /puente-conectado.html
+Disallow: /conectar.html
+Disallow: /conectar-whatsapp.html
+Disallow: /login-comakers.html
+Disallow: /offline.html
+Disallow: /supabase/
+Disallow: /fuente/
+Disallow: /*.sql$
+Disallow: /*.md$
+
+Sitemap: https://comakers.com.ar/sitemap.xml
