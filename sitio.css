@@ -1,0 +1,155 @@
+/* =========================================================================
+   CoMakers · base compartida del sitio público
+   La usan index, servicios, nosotras, privacidad y 404. Los paneles,
+   el login y las herramientas internas NO la cargan: no tocar acá cosas
+   de ellos. Cada página suma su CSS propio en su <style>.
+   ========================================================================= */
+:root{
+  --orange:#FFB040;--pink:#FFD0FC;--teal:#3D8078;--teal-d:#2C625B;--teal-dd:#23403B;
+  --ink:#20302E;--ink-soft:#5F726F;--line:#E7E2E8;--cream:#FFF9F3;--white:#FFFFFF;
+  --on-orange:#3A2600;
+  --font:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --ease-out:cubic-bezier(.22,1,.36,1);
+  --ease-spring:cubic-bezier(.34,1.56,.64,1);
+  --nav-h:70px;
+  --sec-y:150px;--sec-y-m:96px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;scroll-padding-top:var(--nav-h);-webkit-text-size-adjust:100%;}
+body{font-family:var(--font);background:var(--cream);color:var(--ink);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;position:relative;}
+/* Textura de papel en una capa fija aparte: "background-attachment:fixed"
+   en el body repinta toda la pantalla en cada scroll (y en iPhone ni anda). */
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:var(--cream) url("paper-bg.jpg") center top/cover no-repeat;background-image:image-set(url("paper-bg.webp") type("image/webp"),url("paper-bg.jpg") type("image/jpeg"));pointer-events:none;}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:rgba(255,249,243,.30);pointer-events:none;}
+.paper-veil{display:none;}
+::selection{background:var(--pink);color:var(--ink);}
+a{color:inherit;text-decoration:none;}
+img,video,svg{max-width:100%;}
+img{display:block;}
+button{font-family:inherit;cursor:pointer;color:inherit;}
+
+/* ---------- accesibilidad ---------- */
+.skip{position:fixed;left:16px;top:-80px;z-index:200;background:var(--ink);color:var(--white);padding:12px 18px;border-radius:12px;font-weight:600;font-size:15px;transition:top .2s;}
+.skip:focus{top:12px;}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:8px;}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+
+/* ---------- tipografía y helpers ---------- */
+.wrap{max-width:1120px;margin:0 auto;padding:0 40px;}
+.eyebrow{display:inline-block;background:var(--pink);color:var(--ink);font-family:var(--font);font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;line-height:1.4;padding:6px 14px;border-radius:999px;}
+.lead{font-size:18px;color:var(--ink-soft);}
+
+/* ---------- botones ---------- */
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px;line-height:1.2;padding:15px 26px;border-radius:999px;border:1.5px solid transparent;transition:background .25s,color .25s,border-color .25s,box-shadow .25s,transform .35s var(--ease-out);cursor:pointer;}
+.btn .ar{display:inline-block;transition:transform .35s var(--ease-out);}
+.btn:hover .ar{transform:translateX(4px);}
+.btn-dark,.btn-orange{background:var(--orange);color:var(--on-orange);box-shadow:0 1px 0 rgba(58,38,0,.12),0 8px 22px -10px rgba(255,140,0,.55);}
+.btn-dark:hover,.btn-orange:hover{background:#F5A02C;box-shadow:0 1px 0 rgba(58,38,0,.12),0 14px 28px -12px rgba(255,140,0,.7);}
+.btn-ghost{border-color:var(--teal);color:var(--teal-d);}
+.btn-ghost:hover{background:var(--teal);color:var(--white);}
+.btn-ghost-light{border-color:rgba(255,255,255,.6);color:var(--cream);}
+.btn-ghost-light:hover{background:var(--cream);color:var(--ink);border-color:var(--cream);}
+.btn-teal{background:var(--teal);color:var(--white);}
+.btn-teal:hover{background:var(--teal-d);}
+
+/* ---------- aparición al bajar ---------- */
+/* Solo se esconde algo si hay JS ("js" lo pone el <head> de cada página).
+   Sin JS, o si sitio.js no carga, todo se ve normal. */
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease-out),transform .8s var(--ease-out);}
+.js .reveal.in{opacity:1;transform:none;}
+.reveal.d1{transition-delay:.08s;}.reveal.d2{transition-delay:.16s;}.reveal.d3{transition-delay:.24s;}.reveal.d4{transition-delay:.32s;}
+/* títulos que entran palabra por palabra (sitio.js arma los <span class="w">) */
+.js .words:not(.split){opacity:0;}
+.js .words .w{display:inline-block;opacity:0;transform:translateY(.45em) rotate(2deg);transition:opacity .7s var(--ease-out),transform .8s var(--ease-out);transition-delay:calc(var(--i) * 45ms + .05s);}
+.js .words.in .w{opacity:1;transform:none;}
+
+/* ---------- barra de progreso de lectura ---------- */
+.progress{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,var(--teal),var(--orange));z-index:70;pointer-events:none;}
+
+/* ===== nav (pills) ===== */
+nav.site{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px 40px;background:rgba(255,249,243,.82);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s,padding .3s;}
+nav.site.scrolled{border-bottom-color:var(--line);box-shadow:0 10px 30px -22px rgba(32,48,46,.45);padding-top:8px;padding-bottom:8px;}
+.logo{display:inline-flex;align-items:center;flex:0 0 auto;}
+.logo .logo-img{height:46px;width:auto;display:block;transition:transform .45s var(--ease-spring),height .3s;}
+nav.site.scrolled .logo .logo-img{height:40px;}
+.logo:hover .logo-img{transform:rotate(-4deg) scale(1.04);}
+.navlinks{display:flex;align-items:center;gap:12px;}
+.navpill{position:relative;display:flex;align-items:center;gap:2px;padding:4px;background:rgba(255,255,255,.72);border:1.5px solid var(--line);border-radius:999px;}
+.navpill a{position:relative;z-index:1;padding:8px 18px;border-radius:999px;font-weight:500;font-size:14.5px;line-height:1.2;color:var(--ink-soft);transition:color .25s;}
+.navpill a:hover{color:var(--ink);}
+.navpill a.active{color:var(--ink);font-weight:600;}
+/* la "pastilla" rosa se desliza hasta el link que señalás (sitio.js) */
+.navpill .blob{position:absolute;z-index:0;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:var(--pink);transition:transform .45s var(--ease-out),width .45s var(--ease-out),opacity .2s;pointer-events:none;}
+.no-js .navpill a.active{background:var(--pink);}
+.navcta{display:inline-flex;align-items:center;gap:8px;background:var(--teal);color:var(--white);padding:11px 22px;border:1.5px solid var(--teal);border-radius:999px;font-weight:500;font-size:14.5px;line-height:1.2;transition:background .2s,border-color .2s;}
+.navcta:hover{background:var(--teal-d);border-color:var(--teal-d);}
+.navcta .dot{width:8px;height:8px;border-radius:50%;background:#7CE3A0;box-shadow:0 0 0 0 rgba(124,227,160,.7);animation:dotPulse 2.4s ease-out infinite;}
+@keyframes dotPulse{0%{box-shadow:0 0 0 0 rgba(124,227,160,.7);}70%,100%{box-shadow:0 0 0 7px rgba(124,227,160,0);}}
+.burger{display:none;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;align-items:center;background:var(--white);border:1.5px solid var(--teal);border-radius:50%;cursor:pointer;}
+.burger span{width:18px;height:2px;background:var(--teal);border-radius:2px;transition:transform .3s var(--ease-out),opacity .2s;}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0;}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+/* ===== footer ===== */
+footer.site{background:var(--teal);color:var(--white);position:relative;overflow:hidden;}
+.foot-cta{max-width:1120px;margin:0 auto;padding:64px 40px 0;display:flex;align-items:flex-end;justify-content:space-between;gap:28px;flex-wrap:wrap;}
+.foot-cta .big{font-weight:700;font-size:clamp(30px,4.6vw,56px);line-height:1.04;letter-spacing:-.03em;max-width:14ch;}
+.foot-cta .big em{font-style:italic;color:var(--pink);}
+.foot-grid{max-width:1120px;margin:0 auto;padding:48px 40px 54px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;}
+.foot-cta + .foot-grid{margin-top:48px;border-top:1px solid rgba(255,255,255,.18);}
+.foot-logo .logo-img{height:76px;width:auto;display:block;}
+.foot-meta{font-size:13px;color:rgba(255,255,255,.92);margin-top:8px;}
+.foot-legal{font-size:11.5px;color:rgba(255,255,255,.92);margin-top:14px;line-height:1.5;}
+.foot-legal a{color:rgba(255,255,255,.92);text-decoration:underline;text-underline-offset:2px;}
+.foot-legal a:hover{color:var(--pink);}
+.foot-links{display:flex;gap:22px;font-size:14px;color:rgba(255,255,255,.92);flex-wrap:wrap;}
+.foot-links a{position:relative;}
+.foot-links a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1.5px;background:var(--pink);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease-out);}
+.foot-links a:hover{color:var(--pink);}
+.foot-links a:hover::after{transform:scaleX(1);}
+.foot-spark{position:absolute;right:-40px;top:-50px;width:220px;height:220px;color:rgba(255,208,252,.12);pointer-events:none;animation:spin 40s linear infinite;}
+.foot-spark svg{width:100%;height:100%;fill:currentColor;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* ===== WhatsApp flotante ===== */
+.wa-fab{position:fixed;right:22px;bottom:22px;z-index:90;width:58px;height:58px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.18);transition:transform .3s var(--ease-spring),box-shadow .2s,opacity .3s;}
+.wa-fab:hover{transform:scale(1.08);box-shadow:0 8px 26px rgba(0,0,0,.24);}
+.wa-fab svg{width:32px;height:32px;fill:#fff;}
+.wa-fab::after{content:"";position:absolute;inset:0;border-radius:50%;animation:wa-pulse 2.8s ease-out infinite;}
+.wa-fab .tip{position:absolute;right:calc(100% + 12px);top:50%;transform:translateY(-50%) translateX(6px);white-space:nowrap;background:var(--ink);color:var(--white);font-size:13.5px;font-weight:500;padding:8px 13px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .25s,transform .3s var(--ease-out);}
+.wa-fab:hover .tip,.wa-fab:focus-visible .tip{opacity:1;transform:translateY(-50%);}
+@keyframes wa-pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.45);}70%{box-shadow:0 0 0 15px rgba(37,211,102,0);}100%{box-shadow:0 0 0 0 rgba(37,211,102,0);}}
+/* se esconde mientras se ve el pie (que ya tiene su propio WhatsApp) */
+.wa-fab.away{opacity:0;transform:scale(.6);pointer-events:none;}
+
+@media(max-width:760px){
+  :root{--nav-h:64px;}
+  .wrap{padding-left:16px;padding-right:16px;}
+  nav.site{padding:10px 16px;}
+  nav.site.scrolled{padding-top:8px;padding-bottom:8px;}
+  .burger{display:flex;}
+  .navlinks{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:12px;padding:16px;background:var(--cream);border-bottom:1px solid var(--line);box-shadow:0 14px 24px rgba(32,48,46,.10);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .2s,transform .25s var(--ease-out),visibility 0s .25s;}
+  .navlinks.open{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .25s var(--ease-out);}
+  .navpill{flex-direction:column;align-items:stretch;border-radius:22px;padding:6px;}
+  .navpill .blob{display:none;}
+  .navpill a{text-align:center;padding:13px 18px;font-size:16px;}
+  .navpill a.active{background:var(--pink);}
+  .navcta{justify-content:center;padding:14px 22px;font-size:16px;}
+  .foot-cta{padding:52px 16px 0;}
+  .foot-cta .btn{width:100%;justify-content:center;}
+  .foot-grid{flex-direction:column;align-items:flex-start;padding:40px 16px 96px;}
+  .wa-fab{right:16px;bottom:16px;width:54px;height:54px;}
+  .wa-fab .tip{display:none;}
+}
+
+/* ---------- menos movimiento ---------- */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important;}
+  .reveal,.words .w{opacity:1!important;transform:none!important;}
+}
+@media print{
+  nav.site,.wa-fab,.progress,.skip{display:none!important;}
+  body::before,body::after{display:none;}
+}
