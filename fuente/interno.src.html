@@ -10785,12 +10785,29 @@
         '</div>' +
       '</div>';
 
-    $('#modDist').innerHTML = barra +
+    pintarSinSaltar($('#modDist'), DIST_TAB + '|' + PERIODO, barra +
       (FALTA_M16 ? '<div style="margin-bottom:16px">' + avisoM16() + '</div>' : '') +
       (DIST_TAB === 'pagos' ? vistaPagos()
        : DIST_TAB === 'auditoria' ? vistaAuditoria()
        : DIST_TAB === 'fondo' ? vistaFondo()
-       : vistaTrabajos());
+       : vistaTrabajos()));
+  }
+
+  // Repintar reemplaza la tabla entera, y una tabla nueva arranca con su
+  // scroll en cero. Si se sigue mirando lo mismo (misma solapa y mes), se
+  // deja todo donde estaba: la tabla en los dos sentidos, y la página.
+  function pintarSinSaltar(cont, vista, html) {
+    const misma = cont.dataset.vista === vista;
+    const cajas = () => Array.prototype.slice.call(cont.querySelectorAll('.tabla-ancha'));
+    const antes = misma ? cajas().map(c => [c.scrollTop, c.scrollLeft]) : [];
+    const x = window.scrollX, y = window.scrollY;
+    cont.innerHTML = html;
+    cont.dataset.vista = vista;
+    if (!misma) return;
+    cajas().forEach((c, i) => {
+      if (antes[i]) { c.scrollTop = antes[i][0]; c.scrollLeft = antes[i][1]; }
+    });
+    if (window.scrollX !== x || window.scrollY !== y) window.scrollTo(x, y);
   }
 
   function distTab(id, txt, cuenta) {
@@ -11486,6 +11503,7 @@
     if (data && data[0]) MOVIMIENTOS.unshift(data[0]);
     $('#tdQue').value = ''; $('#tdMonto').value = '';
     pintarTrabDet();
+    repintarSiCerro();
     flashRes();
     $('#tdQue').focus();
   }
@@ -11508,6 +11526,7 @@
     if (error) { toast('No se pudo guardar: ' + error.message, 'warn'); pintarTrabDet(); return; }
     Object.assign(m, patch);
     pintarTrabDet();
+    repintarSiCerro();
     flashRes();
   }
 
@@ -11519,6 +11538,7 @@
     if (error) { toast('No se pudo borrar: ' + error.message, 'warn'); return; }
     MOVIMIENTOS = MOVIMIENTOS.filter(x => x.id !== id);
     pintarTrabDet();
+    repintarSiCerro();
     flashRes();
   }
 
@@ -11526,6 +11546,11 @@
     TD_ABIERTO = null;
     cerrar('ovTrabDet');
     renderDist();
+  }
+  // Si se cerró el detalle antes de que terminara de guardar, la grilla
+  // se pintó con los números de antes: se repinta.
+  function repintarSiCerro() {
+    if (!TD_ABIERTO && MODULO === 'dist' && CELDA === null) renderDist();
   }
 
   async function borrarTrabajo(id) {
@@ -17723,8 +17748,10 @@
   });
 
   // ── Eventos del detalle de una celda «Pago …» ────────────────
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && TD_ABIERTO) cerrarTrabDet(); });
   on('#ovTrabDet', 'click', e => {
-    if (e.target.closest('[data-tdcerrar]')) { cerrarTrabDet(); return; }
+    // Tocar afuera cierra igual que la cruz: con la grilla al día.
+    if (e.target.id === 'ovTrabDet' || e.target.closest('[data-tdcerrar]')) { cerrarTrabDet(); return; }
     const d = e.target.closest('[data-tddel]');
     if (d) { borrarTrabDet(d.dataset.tddel); return; }
   });
