@@ -15153,6 +15153,9 @@
     };
     const { error } = await SB.from('cobro').update(patch).eq('id', CB_EDIT.id);
     if (error) { toast('No se pudo guardar: ' + error.message, 'warn'); return; }
+    // Lo que se guarda acá manda sobre lo escrito en la tabla.
+    delete COBRO_CORREGIDO[CB_EDIT.id];
+    delete COBRO_DESMARCADO[CB_EDIT.id];
 
     const antes = COBRO_EJ[CB_EDIT.id] || [];
     const sacar = antes.filter(u => CB_EJECUTAN.indexOf(u) === -1);
@@ -15230,14 +15233,59 @@
     cont.style.display = html ? '' : 'none';
 /*@@FIN*/
 /*@@ADMIN*/
+  // Montos escritos en la tabla sobre un cobro ya cobrado: se aplican
+  // cuando se lo vuelve a marcar. { cobro_id: monto }
+  let COBRO_CORREGIDO = {};
+  // La fecha que tenía un cobro al desmarcarlo. Volver a marcarlo el
+  // mismo día es corregirlo, no cobrarlo de nuevo: conserva su fecha, y
+  // así el ingreso no se muda de mes. { cobro_id: { fecha, dia } }
+  let COBRO_DESMARCADO = {};
+
+  // Por cuánto se marca cobrado. Si recién corregiste el monto en la
+  // tabla, por ese. Si el cobro y el servicio no coinciden por otra cosa
+  // (un mes viejo con otro precio, un cobro cargado a mano), se pregunta:
+  // pisarlo en silencio cambiaría un número que puede estar bien.
+  function montoAlMarcar(cb) {
+    const actual = Number(cb.monto || 0);
+    const ct = contratoDe(cb.contrato_id);
+    if (!ct) return actual;
+    const servicio = Number(ct.monto || 0);
+    if (servicio === actual || COBRO_CORREGIDO[cb.id] === servicio) return servicio;
+    return confirm(nombreCliente(cb.cliente_id) + ' · ' + ct.nombre + '\n\n' +
+      'El servicio está en ' + plata(servicio) + ', pero el cobro de ' + mesCorto(cb.periodo) +
+      ' está cargado por ' + plata(actual) + '.\n\n' +
+      'Aceptar: marcarlo cobrado por ' + plata(servicio) + '.\n' +
+      'Cancelar: marcarlo cobrado por ' + plata(actual) + '.') ? servicio : actual;
+  }
+
   // El click rápido desde la tabla: pendiente → cobrado → pendiente.
-  async function alternarCobro(id) {
+  // De a uno por vez y después de que termine de guardarse la celda que
+  // se estaba escribiendo: si no, el cobro se marca con el monto viejo.
+  let COBRO_COLA = Promise.resolve();
+  function alternarCobro(id) {
+    const turno = COBRO_COLA.then(() => CELDA_GUARDANDO).then(() => alternarCobroYa(id));
+    COBRO_COLA = turno.catch(() => {});
+    return turno;
+  }
+  async function alternarCobroYa(id) {
     const cb = COBROS.find(c => c.id === id);
     if (!cb) return;
-    const nuevo = cb.estado === 'cobrado' ? 'pendiente' : 'cobrado';
-    const patch = { estado: nuevo, fecha_cobro: nuevo === 'cobrado' ? hoyISO() : null };
+    const marcar = cb.estado !== 'cobrado';
+    const patch = { estado: marcar ? 'cobrado' : 'pendiente', fecha_cobro: null };
+    if (marcar) {
+      const des = COBRO_DESMARCADO[id];
+      patch.fecha_cobro = des && des.dia === hoyISO() ? des.fecha : hoyISO();
+      patch.monto = montoAlMarcar(cb);
+    }
     const { error } = await SB.from('cobro').update(patch).eq('id', id);
     if (error) { toast('No se pudo: ' + error.message, 'warn'); return; }
+    if (marcar) {
+      delete COBRO_DESMARCADO[id];
+      delete COBRO_CORREGIDO[id];
+      if (patch.monto !== Number(cb.monto || 0)) toast('Cobrado por ' + plata(patch.monto));
+    } else if (cb.fecha_cobro) {
+      COBRO_DESMARCADO[id] = { fecha: cb.fecha_cobro, dia: hoyISO() };
+    }
     await sincronizarIngreso(Object.assign({}, cb, patch));
     await refrescarPlata();
 /*@@FIN*/
@@ -15449,6 +15497,8 @@
     inp.addEventListener('blur', () => { if (CELDA === el) cerrarCelda(true); });
   }
 
+  // El guardado de la última celda, por si hay que esperarlo.
+  let CELDA_GUARDANDO = Promise.resolve();
   function cerrarCelda(guardar) {
     if (!CELDA) return;
     const el = CELDA, inp = el.querySelector('input');
@@ -15456,7 +15506,7 @@
     CELDA = null;
     const cambio = guardar && nuevo !== null && nuevo !== el.dataset.edv;
     pintarCelda(el);
-    if (cambio) guardarCelda(el, nuevo);
+    if (cambio) CELDA_GUARDANDO = guardarCelda(el, nuevo);
   }
 
   function moverCelda(el, hacia) {
@@ -15595,12 +15645,20 @@
       Object.assign(ct, patch);
 
       // Si cambiaste el monto, el cobro del mes se actualiza SOLO si
-      // sigue pendiente. Lo que ya cobraste no se toca: eso ya pasó.
+      // sigue pendiente. Lo que ya cobraste no se toca con solo escribir:
+      // puede ser el precio nuevo para el mes que viene. Si era una
+      // corrección, se aplica al desmarcar y volver a marcar «Cobrado».
       if (campo === 'monto') {
         const cb = cobroDe(id, PERIODO);
         if (cb && cb.estado === 'pendiente') {
           await SB.from('cobro').update({ monto: patch.monto }).eq('id', cb.id);
           cb.monto = patch.monto;
+        } else if (cb && cb.estado === 'cobrado') {
+          COBRO_CORREGIDO[cb.id] = patch.monto;
+          if (Number(cb.monto || 0) !== patch.monto) {
+            toast(mesCorto(cb.periodo) + ' sigue cobrado por ' + plata(cb.monto) +
+              '. Para corregirlo, tocá «Cobrado» dos veces.');
+          }
         }
 /*@@FIN*/
       }
